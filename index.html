@@ -79,12 +79,12 @@
       width: 100%;
       max-width: 440px;
       height: 100%;
-      max-height: 820px;
+      max-height: 750px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      padding: max(10px, env(safe-area-inset-top)) 14px max(12px, env(safe-area-inset-bottom));
-      gap: 8px;
+      justify-content: center;
+      padding: max(14px, env(safe-area-inset-top)) 14px max(16px, env(safe-area-inset-bottom));
+      gap: 10px;
     }
 
     /* Header */
@@ -294,48 +294,64 @@
       50% { opacity: 1; box-shadow: 0 0 16px rgba(229, 255, 79, 0.35); }
     }
 
-    /* iOS Camera-Style Horizontal Swipeable Template Wheel (Glued 10px below card) */
-    .tpl-wheel-wrap {
+    /* Sleek Swipeable Template Capsule (10px below card) */
+    .tpl-switcher {
       flex: 0 0 auto;
-      width: 100%;
-      position: relative;
       display: flex;
       align-items: center;
-    }
-
-    .tpl-wheel {
-      width: 100%;
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      scrollbar-width: none;
-      padding: 2px 32%;
-      -webkit-overflow-scrolling: touch;
-    }
-    .tpl-wheel::-webkit-scrollbar { display: none; }
-
-    .tpl-chip {
-      flex: 0 0 auto;
-      scroll-snap-align: center;
-      background: rgba(16, 16, 20, 0.78);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: var(--muted);
+      justify-content: center;
+      gap: 10px;
+      background: rgba(14, 14, 18, 0.84);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 6px 13px;
+      padding: 5px 12px;
+      touch-action: pan-y;
+      user-select: none;
+      cursor: ew-resize;
+    }
+
+    .tpl-arrow {
+      background: transparent;
+      border: none;
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 700;
+      padding: 2px 6px;
+      cursor: pointer;
+      line-height: 1;
+      opacity: 0.78;
+    }
+    .tpl-arrow:hover { opacity: 1; color: var(--accent); }
+
+    .tpl-dots {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .tpl-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.24);
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .tpl-dot.active {
+      width: 16px;
+      background: var(--accent);
+    }
+
+    .tpl-name {
       font-size: 11px;
       font-weight: 700;
-      cursor: pointer;
-      font-family: inherit;
+      color: var(--text);
+      min-width: 86px;
+      text-align: center;
       white-space: nowrap;
-      transition: all 0.18s ease;
-    }
-    .tpl-chip.active {
-      background: var(--accent);
-      color: var(--accent-text);
-      border-color: var(--accent);
-      transform: scale(1.04);
     }
 
     /* Sleek Popover Drawer + 1-Row Camera Bar */
@@ -620,9 +636,12 @@
         </div>
       </div>
 
-      <!-- Swipeable Template Wheel (10px below card) -->
-      <div class="tpl-wheel-wrap">
-        <div class="tpl-wheel" id="tplWheel" role="listbox" aria-label="템플릿 선택"></div>
+      <!-- Swipeable Template Capsule (10px below card) -->
+      <div class="tpl-switcher" id="tplSwitcher">
+        <button class="tpl-arrow" id="prevTplBtn" aria-label="이전 템플릿">‹</button>
+        <div class="tpl-dots" id="tplDots"></div>
+        <span class="tpl-name" id="tplName">VOGUE 에디토리얼</span>
+        <button class="tpl-arrow" id="nextTplBtn" aria-label="다음 템플릿">›</button>
       </div>
     </main>
 
@@ -806,65 +825,67 @@
     const headlineInput = document.getElementById('headlineInput');
     const sublineInput = document.getElementById('sublineInput');
     const issueInput = document.getElementById('issueInput');
-    const tplWheelEl = document.getElementById('tplWheel');
+    const tplSwitcherEl = document.getElementById('tplSwitcher');
+    const tplDotsEl = document.getElementById('tplDots');
+    const tplNameEl = document.getElementById('tplName');
     const stageAreaEl = document.querySelector('.stage-area');
 
-    // Render horizontal swipeable template chips
+    // Render template dots
     TEMPLATES.forEach(t => {
-      const chip = document.createElement('button');
-      chip.className = `tpl-chip ${t.id === state.template ? 'active' : ''}`;
-      chip.dataset.tpl = t.id;
-      chip.textContent = t.label;
-      chip.addEventListener('click', () => selectTemplate(t.id, true));
-      tplWheelEl.appendChild(chip);
+      const dot = document.createElement('button');
+      dot.className = `tpl-dot ${t.id === state.template ? 'active' : ''}`;
+      dot.dataset.tpl = t.id;
+      dot.setAttribute('aria-label', t.label);
+      dot.addEventListener('click', () => selectTemplate(t.id, true));
+      tplDotsEl.appendChild(dot);
     });
 
-    let isProgrammaticScroll = false;
-    function selectTemplate(tplId, isManual = true, scrollIntoCenter = true) {
+    function selectTemplate(tplId, isManual = true) {
       const found = TEMPLATES.find(t => t.id === tplId);
       if (!found) return;
       state.template = found.id;
       if (isManual) state.userPickedTemplate = true;
-      document.querySelectorAll('.tpl-chip').forEach(c => {
-        const isOn = c.dataset.tpl === found.id;
-        c.classList.toggle('active', isOn);
-        if (isOn && scrollIntoCenter) {
-          isProgrammaticScroll = true;
-          c.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-          setTimeout(() => { isProgrammaticScroll = false; }, 320);
-        }
+      tplNameEl.textContent = found.label;
+      document.querySelectorAll('.tpl-dot').forEach(d => {
+        d.classList.toggle('active', d.dataset.tpl === found.id);
       });
       render();
     }
 
-    // Auto-select centered template when user swipes/slides the wheel horizontally
-    let wheelScrollTimer = null;
-    tplWheelEl.addEventListener('scroll', () => {
-      if (isProgrammaticScroll) return;
-      clearTimeout(wheelScrollTimer);
-      wheelScrollTimer = setTimeout(() => {
-        const centerX = tplWheelEl.getBoundingClientRect().left + tplWheelEl.clientWidth / 2;
-        let closest = null;
-        let minDist = Infinity;
-        tplWheelEl.querySelectorAll('.tpl-chip').forEach(chip => {
-          const r = chip.getBoundingClientRect();
-          const dist = Math.abs((r.left + r.width / 2) - centerX);
-          if (dist < minDist) {
-            minDist = dist;
-            closest = chip;
-          }
-        });
-        if (closest && closest.dataset.tpl !== state.template) {
-          selectTemplate(closest.dataset.tpl, true, false);
-        }
-      }, 90);
-    }, { passive: true });
+    function stepTemplate(dir) {
+      const idx = TEMPLATES.findIndex(t => t.id === state.template);
+      const next = (idx + dir + TEMPLATES.length) % TEMPLATES.length;
+      selectTemplate(TEMPLATES[next].id, true);
+    }
+
+    document.getElementById('prevTplBtn').addEventListener('click', () => stepTemplate(-1));
+    document.getElementById('nextTplBtn').addEventListener('click', () => stepTemplate(1));
+
+    // Smooth horizontal swipe gesture directly on the template capsule
+    let swStartX = 0, swActive = false;
+    tplSwitcherEl.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('button')) return;
+      swStartX = e.clientX;
+      swActive = true;
+      tplSwitcherEl.setPointerCapture(e.pointerId);
+    });
+    tplSwitcherEl.addEventListener('pointermove', (e) => {
+      if (!swActive) return;
+      const dx = e.clientX - swStartX;
+      if (Math.abs(dx) >= 26) {
+        stepTemplate(dx < 0 ? 1 : -1);
+        swStartX = e.clientX;
+      }
+    });
+    const endSw = () => { swActive = false; };
+    tplSwitcherEl.addEventListener('pointerup', endSw);
+    tplSwitcherEl.addEventListener('pointercancel', endSw);
 
     let lastStageW = 0, lastStageH = 0;
     function fitStage() {
       const areaRect = stageAreaEl.getBoundingClientRect();
       if (!areaRect.width || !areaRect.height) return;
-      const wheelH = tplWheelEl.parentElement.offsetHeight || 32;
+      const wheelH = tplSwitcherEl.offsetHeight || 32;
       const availH = Math.max(120, areaRect.height - wheelH - 12);
       const availW = areaRect.width;
 
@@ -2188,7 +2209,6 @@
 
     syncInputs();
     fitStage();
-    setTimeout(() => selectTemplate(state.template, false, true), 60);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => render());
     createSampleImage();
   </script>
