@@ -505,13 +505,13 @@
     /* Option 1 Empty Studio Dropzone */
     .empty-dropzone {
       position: absolute;
-      left: 20px;
-      right: 20px;
-      top: 24%;
-      bottom: 24%;
-      border: 1.5px dashed rgba(255, 255, 255, 0.24);
+      left: 5%;
+      right: 5%;
+      top: 21.5%;
+      bottom: 24.5%;
+      border: 1.5px dashed rgba(255, 255, 255, 0.22);
       border-radius: 12px;
-      background: rgba(255, 255, 255, 0.025);
+      background: rgba(255, 255, 255, 0.02);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -910,10 +910,11 @@
       off.height = 1200;
       const octx = off.getContext('2d');
 
-      // Clean matte dark studio background (Option 1 — no fake light blobs)
-      const bg = octx.createRadialGradient(480, 500, 60, 480, 600, 720);
-      bg.addColorStop(0, '#1e1e24');
-      bg.addColorStop(1, '#0f0f12');
+      // Clean matte dark studio background (Option 1 — exact match)
+      const bg = octx.createRadialGradient(480, 504, 40, 480, 504, 720);
+      bg.addColorStop(0, '#1d1d22');
+      bg.addColorStop(0.75, '#101013');
+      bg.addColorStop(1, '#101013');
       octx.fillStyle = bg;
       octx.fillRect(0, 0, 960, 1200);
 
