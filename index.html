@@ -2397,27 +2397,36 @@ Reply ONLY with JSON:
     stageAreaEl.addEventListener('pointerup', endPointer);
     stageAreaEl.addEventListener('pointercancel', endPointer);
 
-    // Mouse Wheel Zoom (vertical / trackpad pinch) & Horizontal Swipe (Magic Mouse / trackpad)
+    // Trackpad Pinch Zoom (ctrlKey/metaKey) & Magic Mouse / Trackpad Horizontal Swipe
     let lastWheelTplAt = 0;
+    let wheelAccX = 0;
+    let wheelResetTimer = null;
     stageAreaEl.addEventListener('wheel', (e) => {
-      // Horizontal slide on Magic Mouse / trackpad -> switch template
-      if (!e.ctrlKey && Math.abs(e.deltaX) > Math.abs(e.deltaY) * 1.3 && Math.abs(e.deltaX) >= 8) {
+      // Trackpad pinch-to-zoom (browsers set e.ctrlKey = true) or Cmd/Ctrl + wheel -> zoom photo
+      if (e.ctrlKey || e.metaKey) {
+        if (!state.hasCustomImage || !e.target.closest('#stageWrap')) return;
         e.preventDefault();
-        const now = Date.now();
-        if (now - lastWheelTplAt > 280) {
-          lastWheelTplAt = now;
-          stepTemplate(e.deltaX > 0 ? 1 : -1);
-        }
+        const delta = e.deltaY < 0 ? 0.08 : -0.08;
+        state.zoom = Math.max(0.6, Math.min(3.5, +(state.zoom + delta).toFixed(2)));
+        render();
         return;
       }
 
-      // Vertical wheel / trackpad pinch inside card -> zoom photo
-      if (!state.hasCustomImage || !e.target.closest('#stageWrap')) return;
-      if (!e.ctrlKey && (Math.abs(e.deltaY) < 4 || Math.abs(e.deltaY) <= Math.abs(e.deltaX))) return;
-      e.preventDefault();
-      const delta = e.deltaY < 0 ? 0.1 : -0.1;
-      state.zoom = Math.max(0.6, Math.min(3.5, +(state.zoom + delta).toFixed(2)));
-      render();
+      // Plain Magic Mouse / trackpad horizontal slide -> switch template (never resize photo)
+      if (Math.abs(e.deltaX) >= 3 && Math.abs(e.deltaX) >= Math.abs(e.deltaY) * 0.75) {
+        e.preventDefault();
+        wheelAccX += e.deltaX;
+        clearTimeout(wheelResetTimer);
+        wheelResetTimer = setTimeout(() => { wheelAccX = 0; }, 180);
+
+        const now = Date.now();
+        if (Math.abs(wheelAccX) >= 22 && now - lastWheelTplAt > 280) {
+          lastWheelTplAt = now;
+          const dir = wheelAccX > 0 ? 1 : -1;
+          wheelAccX = 0;
+          stepTemplate(dir);
+        }
+      }
     }, { passive: false });
 
     stageWrap.addEventListener('dblclick', () => {
