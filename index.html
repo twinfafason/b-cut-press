@@ -656,13 +656,6 @@
           <div class="resuscitate-badge" id="statusBadge"></div>
         </div>
       </div>
-      <div class="diag-bar" id="diagBar">
-        <span class="diag-chip" id="diagText">진단 대기 중</span>
-        <span>·</span>
-        <span>드래그 구도</span>
-        <span>·</span>
-        <span>꾹 눌러 원본</span>
-      </div>
     </main>
 
     <!-- Compact Tabbed Controls -->
@@ -879,7 +872,6 @@
     const stageWrap = document.getElementById('stageWrap');
     const shutterFlash = document.getElementById('shutterFlash');
     const statusBadge = document.getElementById('statusBadge');
-    const diagText = document.getElementById('diagText');
     const headlineInput = document.getElementById('headlineInput');
     const sublineInput = document.getElementById('sublineInput');
     const issueInput = document.getElementById('issueInput');
@@ -984,7 +976,6 @@
       }
 
       state.diagnosis = diag;
-      diagText.textContent = diag;
       return diag;
     }
 
@@ -1011,7 +1002,6 @@
       img.onload = () => {
         state.img = img;
         state.diagnosis = '사진을 올리면 AI가 자동 분석합니다';
-        diagText.textContent = state.diagnosis;
         render();
       };
       img.src = off.toDataURL();
