@@ -161,6 +161,16 @@
       cursor: grab;
     }
 
+    .stage-wrap.is-empty::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0);
+      background-size: 4px 4px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
     .stage-wrap:active {
       cursor: grabbing;
     }
@@ -576,7 +586,7 @@
     <!-- Pure Magazine Stage -->
     <main class="stage-area">
       <div class="stage-box-outer" id="stageOuter">
-        <div class="stage-wrap" id="stageWrap">
+        <div class="stage-wrap is-empty" id="stageWrap">
           <canvas id="previewCanvas"></canvas>
           <div class="empty-dropzone" id="emptyDropzone">
             <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#e5ff4f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
@@ -1913,6 +1923,7 @@
         img.onload = () => {
           state.img = img;
           state.hasCustomImage = true;
+          stageWrap.classList.remove('is-empty');
           emptyDropzone.classList.add('hidden');
           state.panX = 0;
           state.panY = 0;
