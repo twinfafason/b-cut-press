@@ -9,7 +9,7 @@ function buildPrompt(spice) {
 첨부된 사진 속 상황, 표정, 배경, 사물을 관찰해서 아래 톤에 가장 잘 어울리는 템플릿·필터·카피를 JSON으로만 출력해라.
 톤: ${toneDesc}
 
-선택 가능한 template: "editorial", "breaking", "player", "ott", "receipt", "wanted"
+선택 가능한 template: "editorial", "breaking", "graffiti", "player", "ott", "receipt", "wanted"
 선택 가능한 filter: "auto", "mono", "film", "flash"
 
 규칙:

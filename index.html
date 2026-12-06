@@ -65,6 +65,8 @@
     }
 
     .app-shell {
+      position: relative;
+      z-index: 2;
       width: 100%;
       max-width: 440px;
       height: 100%;
@@ -73,6 +75,32 @@
       flex-direction: column;
       padding: max(10px, env(safe-area-inset-top)) 14px max(12px, env(safe-area-inset-bottom));
       gap: 8px;
+    }
+
+    /* Outer Street Stencil Background (Option A) */
+    .bg-stencil-layer {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .stencil-word {
+      position: absolute;
+      font-family: 'Space Mono', monospace;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.065);
+      white-space: nowrap;
+      user-select: none;
+      letter-spacing: 0.08em;
+    }
+    .stencil-cross {
+      position: absolute;
+      font-family: 'Space Mono', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      color: rgba(229, 255, 79, 0.35);
+      user-select: none;
     }
 
     /* Header */
@@ -584,6 +612,15 @@
   </style>
 </head>
 <body>
+  <div class="bg-stencil-layer" aria-hidden="true">
+    <div class="stencil-word" style="top:6%; left:-6%; font-size:58px; transform:rotate(-12deg);">NO A-CUTS</div>
+    <div class="stencil-word" style="top:44%; right:-10%; font-size:50px; transform:rotate(-12deg);">RAW // B-CUT</div>
+    <div class="stencil-word" style="bottom:10%; left:-4%; font-size:54px; transform:rotate(-12deg);">REJECTED 26</div>
+    <div class="stencil-cross" style="top:18px; left:16px;">+</div>
+    <div class="stencil-cross" style="top:18px; right:16px;">+</div>
+    <div class="stencil-cross" style="bottom:18px; left:16px;">+</div>
+    <div class="stencil-cross" style="bottom:18px; right:16px;">+</div>
+  </div>
   <div class="app-shell">
     <!-- Clean Top Bar -->
     <header class="topbar">
@@ -678,6 +715,7 @@
         <div class="pill-row" id="templateRow">
           <button class="pill-btn active" data-tpl="editorial">VOGUE 에디토리얼</button>
           <button class="pill-btn" data-tpl="breaking">속보 / 예능 짤</button>
+          <button class="pill-btn" data-tpl="graffiti">스트릿 그래피티</button>
           <button class="pill-btn" data-tpl="player">지금 재생 중</button>
           <button class="pill-btn" data-tpl="ott">OTT 오늘의 1위</button>
           <button class="pill-btn" data-tpl="receipt">인생 영수증</button>
@@ -1522,6 +1560,148 @@
         ctx.fillText('THANK YOU FOR FAILING · B-CUT.PRESS', W / 2, ry + rh - 30);
       }
 
+      else if (state.template === 'graffiti') {
+        // Inception-style Street Editorial + Hand-drawn Scribble Graffiti
+        ctx.fillStyle = '#ebe6dc';
+        ctx.fillRect(0, 0, W, H);
+
+        // Subtle paper grain
+        ctx.fillStyle = 'rgba(0,0,0,0.03)';
+        for (let i = 0; i < 2000; i++) {
+          ctx.fillRect(Math.random() * W, Math.random() * H, 2, 2);
+        }
+
+        // Bold Red Paint Splash behind photo
+        ctx.save();
+        ctx.fillStyle = '#dc2626';
+        ctx.beginPath();
+        ctx.moveTo(120, 210);
+        ctx.lineTo(940, 175);
+        ctx.lineTo(985, 420);
+        ctx.lineTo(910, 740);
+        ctx.lineTo(975, 960);
+        ctx.lineTo(145, 995);
+        ctx.lineTo(88, 680);
+        ctx.lineTo(135, 410);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+
+        // Torn-paper framed photo
+        const padX = 110;
+        const padTop = 210;
+        const padBottom = H === 1350 ? 370 : 560;
+        ctx.save();
+        ctx.translate(W / 2, padTop + (H - padTop - padBottom) / 2);
+        ctx.rotate(-0.02);
+        ctx.translate(-W / 2, -(padTop + (H - padTop - padBottom) / 2));
+
+        // White torn paper backing
+        ctx.fillStyle = '#faf8f3';
+        ctx.shadowColor = 'rgba(0,0,0,0.28)';
+        ctx.shadowBlur = 24;
+        ctx.fillRect(padX - 16, padTop - 16, W - padX * 2 + 32, H - padTop - padBottom + 32);
+        ctx.shadowBlur = 0;
+
+        drawCoverImage(state.img, W, H, padX, padTop, padBottom);
+        ctx.restore();
+
+        // Top Street Header & Scribble Crown
+        ctx.fillStyle = '#111111';
+        ctx.font = '900 32px "Space Mono", monospace';
+        ctx.textAlign = 'left';
+        ctx.fillText('B-CUT // RAW', 56, 86);
+        ctx.textAlign = 'right';
+        ctx.font = '700 20px "Space Mono", monospace';
+        ctx.fillText(state.issue, W - 56, 84);
+
+        // Hand-drawn Crown Doodle (top-right above photo)
+        ctx.save();
+        ctx.strokeStyle = '#dc2626';
+        ctx.lineWidth = 8;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.translate(W - 190, 145);
+        ctx.rotate(0.14);
+        ctx.beginPath();
+        ctx.moveTo(-42, 22);
+        ctx.lineTo(-48, -20);
+        ctx.lineTo(-16, 4);
+        ctx.lineTo(0, -28);
+        ctx.lineTo(18, 4);
+        ctx.lineTo(48, -18);
+        ctx.lineTo(40, 22);
+        ctx.closePath();
+        ctx.stroke();
+        ctx.restore();
+
+        // Hand-drawn Curly Loop Arrow (pointing to photo)
+        ctx.save();
+        ctx.strokeStyle = '#111111';
+        ctx.lineWidth = 7;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(64, 155);
+        ctx.bezierCurveTo(130, 120, 150, 195, 105, 190);
+        ctx.bezierCurveTo(78, 187, 92, 145, 168, 185);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(148, 192);
+        ctx.lineTo(172, 186);
+        ctx.lineTo(160, 162);
+        ctx.stroke();
+        ctx.restore();
+
+        // Hand-drawn Smiley Doodle (right side)
+        ctx.save();
+        ctx.strokeStyle = '#111111';
+        ctx.lineWidth = 6;
+        ctx.lineCap = 'round';
+        ctx.translate(W - 96, H - 365);
+        ctx.rotate(-0.12);
+        ctx.beginPath();
+        ctx.arc(0, 0, 38, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.fillStyle = '#111111';
+        ctx.beginPath();
+        ctx.arc(-13, -10, 4.5, 0, Math.PI * 2);
+        ctx.arc(13, -10, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(0, 4, 18, 0.15 * Math.PI, 0.85 * Math.PI);
+        ctx.stroke();
+        ctx.restore();
+
+        // Tilted Bold Marker Headline + Squiggly Underline
+        ctx.save();
+        ctx.fillStyle = '#111111';
+        ctx.font = '700 58px "GmarketSansBold", "Black Han Sans", sans-serif';
+        const usedH = wrapText(state.headline, 62, H - 240, W - 180, 72, 'left');
+
+        // Squiggly marker underline
+        const underY = H - 240 + usedH - 4;
+        ctx.strokeStyle = '#dc2626';
+        ctx.lineWidth = 7;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(62, underY);
+        for (let wx = 62; wx < 480; wx += 28) {
+          ctx.quadraticCurveTo(wx + 7, underY - 8, wx + 14, underY);
+          ctx.quadraticCurveTo(wx + 21, underY + 8, wx + 28, underY);
+        }
+        ctx.stroke();
+
+        ctx.fillStyle = '#3f3f46';
+        ctx.font = '600 25px "Pretendard", sans-serif';
+        wrapText(state.subline, 62, underY + 42, W - 130, 34, 'left');
+
+        ctx.fillStyle = '#71717a';
+        ctx.font = '700 18px "Space Mono", monospace';
+        ctx.textAlign = 'left';
+        ctx.fillText(`#B-CUT  //  ${state.location}`, 62, H - 46);
+        ctx.restore();
+      }
+
       else if (state.template === 'wanted') {
         // Retro Wanted Poster
         ctx.fillStyle = '#e7dcc4';
@@ -1683,6 +1863,7 @@
 선택 가능한 template:
 - "editorial": 분위기 있는 인물/풍경/야경 (VOGUE 잡지 표지)
 - "breaking": 웃긴 표정/당황/현장 포착 (예능 속보 짤)
+- "graffiti": 개성 있고 자유분방한 스트릿/패션/인물/반항적 컷 (스트릿 그래피티)
 - "player": 감성적이거나 음악과 어울리는 일상/풍경 (음악 플레이어)
 - "ott": 드라마틱하거나 코믹한 인물/사건 (OTT 오늘의 1위)
 - "receipt": 음식/영수증/책상/소소한 일상 사물 (인생 영수증)
@@ -1703,7 +1884,7 @@
     }
 
     function applyTemplateAndFilter(tpl, flt) {
-      const validTpls = ['editorial', 'breaking', 'player', 'ott', 'receipt', 'wanted'];
+      const validTpls = ['editorial', 'breaking', 'graffiti', 'player', 'ott', 'receipt', 'wanted'];
       const validFlts = ['auto', 'mono', 'film', 'flash', 'none'];
       if (tpl && validTpls.includes(tpl)) {
         state.template = tpl;
