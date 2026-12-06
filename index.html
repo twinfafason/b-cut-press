@@ -2195,7 +2195,7 @@ Reply ONLY with JSON:
         }
 
         if (result && result.headline) {
-          applyTemplateAndFilter(result.template, result.filter, silentIfNoKey);
+          applyTemplateAndFilter(result.template, result.filter, false);
           state.headline = result.headline;
           state.subline = result.subline || state.subline;
           state.issue = result.issue || state.issue;
@@ -2271,6 +2271,8 @@ Reply ONLY with JSON:
         img.onload = () => {
           state.img = img;
           state.hasCustomImage = true;
+          state.userPickedTemplate = false;
+          state.userPickedFilter = false;
           stageWrap.classList.remove('is-empty');
           emptyDropzone.classList.add('hidden');
           state.panX = 0; state.panY = 0; state.zoom = 1; state.rotation = 0;
