@@ -2397,10 +2397,10 @@ Reply ONLY with JSON:
     stageAreaEl.addEventListener('pointerup', endPointer);
     stageAreaEl.addEventListener('pointercancel', endPointer);
 
-    // Trackpad Pinch Zoom (ctrlKey/metaKey) & Magic Mouse / Trackpad Horizontal Swipe
-    let lastWheelTplAt = 0;
+    // Trackpad Pinch Zoom (ctrlKey/metaKey) & Magic Mouse / Trackpad Horizontal Swipe (1 flick = 1 step)
     let wheelAccX = 0;
-    let wheelResetTimer = null;
+    let wheelGestureLocked = false;
+    let wheelIdleTimer = null;
     stageAreaEl.addEventListener('wheel', (e) => {
       // Trackpad pinch-to-zoom (browsers set e.ctrlKey = true) or Cmd/Ctrl + wheel -> zoom photo
       if (e.ctrlKey || e.metaKey) {
@@ -2412,18 +2412,22 @@ Reply ONLY with JSON:
         return;
       }
 
-      // Plain Magic Mouse / trackpad horizontal slide -> switch template (never resize photo)
+      // Plain Magic Mouse / trackpad horizontal slide -> strictly 1 template per flick (absorbs macOS inertia)
       if (Math.abs(e.deltaX) >= 3 && Math.abs(e.deltaX) >= Math.abs(e.deltaY) * 0.75) {
         e.preventDefault();
-        wheelAccX += e.deltaX;
-        clearTimeout(wheelResetTimer);
-        wheelResetTimer = setTimeout(() => { wheelAccX = 0; }, 180);
+        clearTimeout(wheelIdleTimer);
+        wheelIdleTimer = setTimeout(() => {
+          wheelAccX = 0;
+          wheelGestureLocked = false;
+        }, 140);
 
-        const now = Date.now();
-        if (Math.abs(wheelAccX) >= 22 && now - lastWheelTplAt > 280) {
-          lastWheelTplAt = now;
+        if (wheelGestureLocked) return;
+
+        wheelAccX += e.deltaX;
+        if (Math.abs(wheelAccX) >= 18) {
           const dir = wheelAccX > 0 ? 1 : -1;
           wheelAccX = 0;
+          wheelGestureLocked = true;
           stepTemplate(dir);
         }
       }
