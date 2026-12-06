@@ -1135,20 +1135,13 @@
 
       if (state.template === 'editorial') {
         if (!state.hasCustomImage) {
-          // Exact Option 1 matte charcoal studio + 4px dot-matrix texture (no black crush)
+          // Clean smooth matte charcoal studio background (no dot grid artifacts)
           const bg = ctx.createRadialGradient(W / 2, H * 0.42, 40, W / 2, H * 0.42, W * 0.85);
           bg.addColorStop(0, '#1f2026');
           bg.addColorStop(0.75, '#111115');
           bg.addColorStop(1, '#0e0e11');
           ctx.fillStyle = bg;
           ctx.fillRect(0, 0, W, H);
-
-          ctx.fillStyle = 'rgba(255,255,255,0.045)';
-          for (let gx = 0; gx < W; gx += 10) {
-            for (let gy = 0; gy < H; gy += 10) {
-              ctx.fillRect(gx, gy, 2, 2);
-            }
-          }
         } else {
           drawCoverImage(state.img, W, H);
 
