@@ -647,7 +647,7 @@
 
     <!-- Bottom Popover + 1-Row Camera Bar -->
     <footer class="bottom-dock-wrap">
-      <!-- Popover Drawer: Filter & Transform -->
+      <!-- Popover Drawer: Filter -->
       <div class="popover-drawer" id="drawer-filter">
         <div class="pill-row" id="filterRow">
           <button class="pill-btn active" data-filter="auto">자동 심폐소생</button>
@@ -655,12 +655,6 @@
           <button class="pill-btn" data-filter="film">필름 그레인</button>
           <button class="pill-btn" data-filter="flash">파파라치 플래시</button>
           <button class="pill-btn" data-filter="none">무보정</button>
-        </div>
-        <div class="pill-row">
-          <button class="pill-btn" id="zoomOutBtn">− 축소</button>
-          <button class="pill-btn" id="zoomInBtn">+ 확대</button>
-          <button class="pill-btn" id="rotateBtn">↻ 90° 회전</button>
-          <button class="pill-btn" id="resetCropBtn">구도 리셋</button>
         </div>
       </div>
 
@@ -695,7 +689,7 @@
 
       <!-- 1-Row Main Dock -->
       <div class="dock-bar">
-        <button class="dock-btn" data-drawer="filter">필터·구도</button>
+        <button class="dock-btn" data-drawer="filter">필터</button>
         <button class="dock-btn" data-drawer="stamp">스탬프</button>
         <button class="dock-btn" data-drawer="copy">문구·톤</button>
         <button class="dock-ai" id="aiDripBtn">
@@ -1769,24 +1763,6 @@
       });
     });
 
-    // Zoom & Rotate Buttons
-    document.getElementById('zoomInBtn').addEventListener('click', () => {
-      state.zoom = Math.min(3.5, +(state.zoom + 0.2).toFixed(2));
-      render();
-    });
-    document.getElementById('zoomOutBtn').addEventListener('click', () => {
-      state.zoom = Math.max(0.6, +(state.zoom - 0.2).toFixed(2));
-      render();
-    });
-    document.getElementById('rotateBtn').addEventListener('click', () => {
-      state.rotation = (state.rotation + 90) % 360;
-      render();
-    });
-    document.getElementById('resetCropBtn').addEventListener('click', () => {
-      state.panX = 0; state.panY = 0; state.zoom = 1; state.rotation = 0;
-      render();
-    });
-
     document.getElementById('beforePipBtn').addEventListener('click', (e) => {
       state.showBeforePip = !state.showBeforePip;
       e.currentTarget.classList.toggle('active-pill', state.showBeforePip);
@@ -2211,7 +2187,7 @@
     stageAreaEl.addEventListener('pointerup', endPointer);
     stageAreaEl.addEventListener('pointercancel', endPointer);
 
-    // Mouse Wheel Zoom on Desktop
+    // Mouse Wheel Zoom & Double-Tap Reset
     stageWrap.addEventListener('wheel', (e) => {
       if (!state.hasCustomImage) return;
       e.preventDefault();
@@ -2219,6 +2195,13 @@
       state.zoom = Math.max(0.6, Math.min(3.5, +(state.zoom + delta).toFixed(2)));
       render();
     }, { passive: false });
+
+    stageWrap.addEventListener('dblclick', () => {
+      if (!state.hasCustomImage) return;
+      state.panX = 0; state.panY = 0; state.zoom = 1; state.rotation = 0;
+      render();
+      showBadge('구도 초기화');
+    });
 
     // Save & Share
     const exportModal = document.getElementById('exportModal');
