@@ -1,4 +1,7 @@
-function buildPrompt(spice, lang = 'ko') {
+function buildPrompt(spice, lang = 'ko', avoidHeadlines = []) {
+  const avoidList = Array.isArray(avoidHeadlines) && avoidHeadlines.length > 0
+    ? avoidHeadlines.slice(-10).map(h => `"${String(h).slice(0, 40)}"`).join(', ')
+    : '';
   if (lang === 'en') {
     const toneDescEn = {
       vibe: 'Editorial Chic: Treat even the most awkward or mundane moment like a high-fashion Vogue/Dazed cover story.',
@@ -22,8 +25,8 @@ Rules:
 6. issue: Short badge text (2 to 12 chars, e.g. "EXCLUSIVE", "ISSUE 09", "MAIN CHARACTER", "BREAKING").
 7. location: Short uppercase tag (4 to 14 chars, e.g. "NYC 2026", "RAW ARCHIVE", "02:14 AM").
 
-Reply ONLY with JSON:
-{"template":"editorial","filter":"auto","headline":"...","subline":"...","issue":"...","location":"..."}`;
+Reply ONLY with JSON (include 2 photo-specific alt captions per tone in "variants" so the user can shuffle without repeating):${avoidList ? `\nCRITICAL: Do NOT reuse or paraphrase these already-shown headlines; invent a completely fresh angle: ${avoidList}` : ''}
+{"template":"editorial","filter":"auto","headline":"...","subline":"...","issue":"...","location":"...","variants":{"vibe":[{"h":"...","s":"...","i":"...","l":"..."},{"h":"...","s":"...","i":"...","l":"..."}],"burn":[{"h":"...","s":"...","i":"...","l":"..."},{"h":"...","s":"...","i":"...","l":"..."}],"roast":[{"h":"...","s":"...","i":"...","l":"..."},{"h":"...","s":"...","i":"...","l":"..."}]}}`;
   }
 
   const toneDesc = {
@@ -48,8 +51,8 @@ Reply ONLY with JSON:
 6. issue: 2~6자 배지 문구 (예: "단독입수", "ISSUE 09", "긴급속보", "주인공").
 7. location: 4~12자 영문/숫자 태그 (예: "SEOUL 2026", "RAW ONLY", "02:14 AM").
 
-반드시 JSON으로만 답해:
-{"template":"editorial","filter":"auto","headline":"...","subline":"...","issue":"...","location":"..."}`;
+반드시 JSON으로만 답해 (유저가 랜덤/톤 버튼을 누를 때 이 사진에 딱 맞는 다른 문구도 바로 볼 수 있도록 "variants"에 각 톤별 2개씩 추가해라):${avoidList ? `\n중요: 이미 나온 다음 헤드라인과 겹치거나 비슷한 말장난은 절대 쓰지 말고 완전히 새로운 관점/단어로 작성해: ${avoidList}` : ''}
+{"template":"editorial","filter":"auto","headline":"...","subline":"...","issue":"...","location":"...","variants":{"vibe":[{"h":"...","s":"...","i":"...","l":"..."},{"h":"...","s":"...","i":"...","l":"..."}],"burn":[{"h":"...","s":"...","i":"...","l":"..."},{"h":"...","s":"...","i":"...","l":"..."}],"roast":[{"h":"...","s":"...","i":"...","l":"..."},{"h":"...","s":"...","i":"...","l":"..."}]}}`;
 }
 
 async function getCandidateModels(apiKey) {
@@ -92,7 +95,7 @@ export async function onRequestPost(context) {
   }
 
   try {
-    const { imageBase64, spice, lang } = await context.request.json();
+    const { imageBase64, spice, lang, avoidHeadlines } = await context.request.json();
     if (!imageBase64) {
       return new Response(JSON.stringify({ error: 'Missing imageBase64' }), {
         status: 400,
@@ -116,7 +119,7 @@ export async function onRequestPost(context) {
         body: JSON.stringify({
           contents: [{
             parts: [
-              { text: buildPrompt(spice, lang) },
+              { text: buildPrompt(spice, lang, avoidHeadlines) },
               { inline_data: { mime_type: 'image/jpeg', data: imageBase64 } }
             ]
           }],
@@ -132,7 +135,7 @@ export async function onRequestPost(context) {
           body: JSON.stringify({
             contents: [{
               parts: [
-                { text: buildPrompt(spice, lang) },
+                { text: buildPrompt(spice, lang, avoidHeadlines) },
                 { inline_data: { mime_type: 'image/jpeg', data: imageBase64 } }
               ]
             }],
