@@ -1852,45 +1852,122 @@
       }
 
       else if (state.template === 'wanted') {
-        // Retro Wanted Poster
-        ctx.fillStyle = '#e7dcc4';
+        // Gritty Mugshot + Vintage Wanted Poster (Inspired by Reference 1, 2, 3)
+        ctx.fillStyle = '#ddd0b8';
         ctx.fillRect(0, 0, W, H);
 
-        // Inner double border
-        ctx.strokeStyle = '#1c1814';
-        ctx.lineWidth = 8;
-        ctx.strokeRect(36, 36, W - 72, H - 72);
+        // Aged paper edge vignette & ink speckles
+        const paperVig = ctx.createRadialGradient(W / 2, H / 2, W * 0.25, W / 2, H / 2, W * 0.85);
+        paperVig.addColorStop(0, 'rgba(255,255,255,0.12)');
+        paperVig.addColorStop(1, 'rgba(70,50,30,0.38)');
+        ctx.fillStyle = paperVig;
+        ctx.fillRect(0, 0, W, H);
+
+        ctx.fillStyle = 'rgba(30,22,15,0.08)';
+        for (let i = 0; i < 2800; i++) {
+          ctx.fillRect(Math.random() * W, Math.random() * H, 2.5, 2.5);
+        }
+
+        // Outer heavy border
+        ctx.strokeStyle = '#181410';
+        ctx.lineWidth = 10;
+        ctx.strokeRect(34, 34, W - 68, H - 68);
         ctx.lineWidth = 2;
         ctx.strokeRect(48, 48, W - 96, H - 96);
 
-        ctx.fillStyle = '#1c1814';
-        ctx.font = '700 132px "Instrument Serif", serif';
+        // Massive WANTED header
+        ctx.fillStyle = '#14110e';
+        ctx.font = '900 154px "Pretendard", sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillText('WANTED', W / 2, 182);
+        ctx.fillText('WANTED', W / 2, 188);
 
+        // Black banner bar: ★ DEAD OR ALIVE · B-CUT POLICE ★
+        ctx.fillStyle = '#14110e';
+        ctx.fillRect(76, 206, W - 152, 48);
+        ctx.fillStyle = '#e7dcc4';
         ctx.font = '700 22px "Space Mono", monospace';
-        ctx.fillText(`DEAD OR ALIVE  ·  ${state.issue}`, W / 2, 224);
+        ctx.fillText(`★  DEAD OR ALIVE  ·  ${state.issue}  ★`, W / 2, 238);
 
-        const padX = 92;
-        const padTop = 258;
-        const padBottom = 385;
-        ctx.strokeStyle = '#1c1814';
-        ctx.lineWidth = 4;
-        ctx.strokeRect(padX - 4, padTop - 4, W - padX * 2 + 8, H - padTop - padBottom + 8);
-        drawCoverImage(state.img, W, H, padX, padTop, padBottom);
+        // Photo Frame with Mugshot Height Ruler Overlay
+        const padX = 86;
+        const padTop = 276;
+        const padBottom = H === 1350 ? 390 : 580;
+        const boxW = W - padX * 2;
+        const boxH = H - padTop - padBottom;
 
+        // Draw high-contrast photo (use mono if user didn't pick another filter)
+        const prevFilter = state.filter;
+        if (!state.userPickedFilter && state.filter === 'auto') {
+          const monoSrc = getFilteredSource(state.img, 'mono');
+          const imgRatio = monoSrc.width / monoSrc.height;
+          const boxRatio = boxW / boxH;
+          let sx = 0, sy = 0, sw = monoSrc.width, sh = monoSrc.height;
+          if (imgRatio > boxRatio) {
+            sw = monoSrc.height * boxRatio;
+            sx = (monoSrc.width - sw) / 2 - state.panX * ((monoSrc.width - sw) / 2);
+          } else {
+            sh = monoSrc.width / boxRatio;
+            sy = (monoSrc.height - sh) / 2 - state.panY * ((monoSrc.height - sh) / 2);
+          }
+          ctx.drawImage(monoSrc, sx, sy, sw, sh, padX, padTop, boxW, boxH);
+        } else {
+          drawCoverImage(state.img, W, H, padX, padTop, padBottom);
+        }
+
+        // Mugshot Height Ruler Lines (left & right scales + subtle cross lines)
+        ctx.save();
+        const heights = ['185', '180', '175', '170', '165', '160', '155', '150'];
+        const stepY = boxH / (heights.length + 1);
+        ctx.font = '700 18px "Space Mono", monospace';
+        heights.forEach((cm, idx) => {
+          const ly = padTop + stepY * (idx + 1);
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.32)';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(padX, ly);
+          ctx.lineTo(padX + boxW, ly);
+          ctx.stroke();
+
+          // Dark pill behind height number for legibility
+          ctx.fillStyle = 'rgba(20, 17, 14, 0.72)';
+          ctx.fillRect(padX + 8, ly - 13, 46, 22);
+          ctx.fillRect(padX + boxW - 54, ly - 13, 46, 22);
+
+          ctx.fillStyle = '#f5f0e6';
+          ctx.textAlign = 'left';
+          ctx.fillText(cm, padX + 14, ly + 4);
+          ctx.textAlign = 'right';
+          ctx.fillText(cm, padX + boxW - 14, ly + 4);
+        });
+        ctx.restore();
+
+        // Heavy frame border around mugshot
+        ctx.strokeStyle = '#14110e';
+        ctx.lineWidth = 5;
+        ctx.strokeRect(padX, padTop, boxW, boxH);
+
+        // Black REWARD Banner
+        const rewY = H - 355;
+        ctx.fillStyle = '#14110e';
+        ctx.fillRect(76, rewY, W - 152, 58);
+        ctx.fillStyle = '#e5ff4f';
+        ctx.font = '900 32px "Space Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText('REWARD: ₩1,000,000 / 아아 1잔', W / 2, rewY + 40);
+
+        // Bold Charge Headline & Subline
         ctx.fillStyle = '#b91c1c';
-        ctx.font = '900 50px "GmarketSansBold", "Pretendard", sans-serif';
-        const usedH = wrapText(state.headline, W / 2, H - 300, W - 160, 64, 'center');
+        ctx.font = '700 50px "GmarketSansBold", "Pretendard", sans-serif';
+        const usedH = wrapText(state.headline, W / 2, rewY + 124, W - 150, 62, 'center');
 
         ctx.fillStyle = '#29231d';
-        ctx.font = '500 25px "Pretendard", sans-serif';
-        wrapText(state.subline, W / 2, H - 300 + usedH + 10, W - 180, 34, 'center');
+        ctx.font = '600 24px "Pretendard", sans-serif';
+        wrapText(state.subline, W / 2, rewY + 124 + usedH + 8, W - 160, 34, 'center');
 
-        ctx.fillStyle = '#1c1814';
-        ctx.font = '700 28px "Space Mono", monospace';
+        ctx.fillStyle = '#5c5042';
+        ctx.font = '700 17px "Space Mono", monospace';
         ctx.textAlign = 'center';
-        ctx.fillText('REWARD: ICE AMERICANO 1 CUP', W / 2, H - 76);
+        ctx.fillText(`CALL B-CUT POLICE  ·  ${state.location}`, W / 2, H - 64);
       }
 
       drawBeforePip(W, H);
