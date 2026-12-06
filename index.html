@@ -70,14 +70,15 @@
       width: 100%;
       max-width: 440px;
       height: 100%;
-      max-height: 860px;
+      max-height: 810px;
       display: flex;
       flex-direction: column;
+      justify-content: space-between;
       padding: max(10px, env(safe-area-inset-top)) 14px max(12px, env(safe-area-inset-bottom));
-      gap: 8px;
+      gap: 6px;
     }
 
-    /* Outer Street Graffiti Background (Option B) */
+    /* Outer Street Torn-Paper & Graffiti Wall (Reference Inspired) */
     .bg-stencil-layer {
       position: fixed;
       inset: 0;
@@ -85,16 +86,28 @@
       pointer-events: none;
       z-index: 0;
       background:
-        radial-gradient(circle at 14% 16%, rgba(229, 255, 79, 0.22), transparent 45%),
-        radial-gradient(circle at 86% 80%, rgba(255, 59, 48, 0.24), transparent 46%),
-        #09090c;
+        radial-gradient(circle at 50% 45%, #18181c 0%, #09090b 80%);
+    }
+    .bg-oval-ring {
+      position: absolute;
+      width: 340px;
+      height: 150px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 50%;
+      top: 12%;
+      left: 50%;
+      transform: translateX(-50%) rotate(-18deg);
+    }
+    .bg-torn-scrap {
+      position: absolute;
+      background: rgba(240, 238, 232, 0.14);
+      clip-path: polygon(0 0, 100% 4%, 96% 88%, 82% 76%, 68% 95%, 52% 80%, 34% 96%, 16% 78%, 4% 92%);
     }
     .graffiti-tag {
       position: absolute;
       font-family: 'Permanent Marker', cursive;
       user-select: none;
       pointer-events: none;
-      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.65);
     }
 
     /* Header */
@@ -607,11 +620,22 @@
 </head>
 <body>
   <div class="bg-stencil-layer" aria-hidden="true">
-    <div class="graffiti-tag" style="top:5%; right:-3%; font-size:48px; color:rgba(229,255,79,0.40); transform:rotate(11deg);">B-CUT!</div>
-    <div class="graffiti-tag" style="top:42%; left:-4%; font-size:42px; color:rgba(255,59,48,0.44); transform:rotate(-16deg);">RAW!!</div>
-    <div class="graffiti-tag" style="bottom:14%; right:2%; font-size:36px; color:rgba(255,255,255,0.26); transform:rotate(-8deg);">NO FILTER</div>
-    <svg style="position:absolute; top:20%; left:8px; opacity:0.65;" width="42" height="42" viewBox="0 0 40 40" fill="none" stroke="#e5ff4f" stroke-width="2.8" stroke-linecap="round">
-      <path d="M6 10 C18 8, 24 18, 28 30 M20 26 L28 31 L33 22"/>
+    <!-- Torn Paper Scraps (Top) -->
+    <div class="bg-torn-scrap" style="top:-10px; left:6%; width:130px; height:64px; transform:rotate(-7deg);"></div>
+    <div class="bg-torn-scrap" style="top:-14px; right:8%; width:110px; height:72px; transform:rotate(9deg); opacity:0.85;"></div>
+    <!-- Thin Tilted Oval & 4-Point Sparkle Star -->
+    <div class="bg-oval-ring"></div>
+    <svg style="position:absolute; top:14%; left:14%; opacity:0.42;" width="44" height="44" viewBox="0 0 48 48" fill="none">
+      <path d="M24 2 L27 21 L46 24 L27 27 L24 46 L21 27 L2 24 L21 21 Z" fill="#ffffff"/>
+    </svg>
+    <svg style="position:absolute; bottom:18%; right:10%; opacity:0.35;" width="30" height="30" viewBox="0 0 48 48" fill="none">
+      <path d="M24 2 L27 21 L46 24 L27 27 L24 46 L21 27 L2 24 L21 21 Z" fill="#e5ff4f"/>
+    </svg>
+    <!-- Bottom Raw White Brush Tag Strokes -->
+    <div class="graffiti-tag" style="bottom:3%; left:-2%; font-size:58px; color:rgba(255,255,255,0.16); transform:rotate(-10deg);">RAW!!</div>
+    <div class="graffiti-tag" style="bottom:1%; right:-2%; font-size:50px; color:rgba(255,255,255,0.13); transform:rotate(8deg);">B-CUT</div>
+    <svg style="position:absolute; bottom:10%; left:4%; opacity:0.22;" width="160" height="70" viewBox="0 0 180 80" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round">
+      <path d="M10 60 C35 10, 60 70, 90 20 C115 60, 140 15, 170 45"/>
     </svg>
   </div>
   <div class="app-shell">
@@ -1613,144 +1637,217 @@
       }
 
       else if (state.template === 'graffiti') {
-        // Inception-style Street Editorial + Hand-drawn Scribble Graffiti
+        // ULTRA-LOUD Street Graffiti + Torn Paper + Multi-Color Paint & Scribbles
         ctx.fillStyle = '#ebe6dc';
         ctx.fillRect(0, 0, W, H);
 
-        // Subtle paper grain
-        ctx.fillStyle = 'rgba(0,0,0,0.03)';
-        for (let i = 0; i < 2000; i++) {
-          ctx.fillRect(Math.random() * W, Math.random() * H, 2, 2);
+        // Gritty halftone / paper noise
+        ctx.fillStyle = 'rgba(0,0,0,0.045)';
+        for (let i = 0; i < 3200; i++) {
+          ctx.fillRect(Math.random() * W, Math.random() * H, 2.5, 2.5);
         }
 
-        // Bold Red Paint Splash behind photo
+        // Layer 1: Huge Electric Blue Spray Blob (top-left)
         ctx.save();
-        ctx.fillStyle = '#dc2626';
+        ctx.fillStyle = '#2563eb';
         ctx.beginPath();
-        ctx.moveTo(120, 210);
-        ctx.lineTo(940, 175);
-        ctx.lineTo(985, 420);
-        ctx.lineTo(910, 740);
-        ctx.lineTo(975, 960);
-        ctx.lineTo(145, 995);
-        ctx.lineTo(88, 680);
-        ctx.lineTo(135, 410);
+        ctx.moveTo(40, 140);
+        ctx.lineTo(560, 95);
+        ctx.lineTo(620, 480);
+        ctx.lineTo(80, 560);
         ctx.closePath();
         ctx.fill();
         ctx.restore();
 
-        // Torn-paper framed photo
-        const padX = 110;
-        const padTop = 210;
-        const padBottom = H === 1350 ? 370 : 560;
+        // Layer 2: Bold Red Paint Splash (center-right)
+        ctx.save();
+        ctx.fillStyle = '#dc2626';
+        ctx.beginPath();
+        ctx.moveTo(160, 200);
+        ctx.lineTo(980, 155);
+        ctx.lineTo(1030, 510);
+        ctx.lineTo(940, 820);
+        ctx.lineTo(1005, 1020);
+        ctx.lineTo(120, 990);
+        ctx.lineTo(75, 650);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+
+        // Layer 3: Neon Lime Paint Slash (bottom-left)
+        ctx.save();
+        ctx.fillStyle = '#e5ff4f';
+        ctx.beginPath();
+        ctx.moveTo(30, H - 460);
+        ctx.lineTo(640, H - 510);
+        ctx.lineTo(590, H - 150);
+        ctx.lineTo(15, H - 190);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+
+        // Background Graffiti Text Tags
+        ctx.save();
+        ctx.fillStyle = 'rgba(17,17,17,0.12)';
+        ctx.font = '700 128px "Permanent Marker", cursive';
+        ctx.textAlign = 'center';
+        ctx.translate(W / 2, 160);
+        ctx.rotate(-0.08);
+        ctx.fillText('B-CUT!! RAW!!', 0, 0);
+        ctx.restore();
+
+        // Tilted Torn-Paper Photo Frame
+        const padX = 118;
+        const padTop = 215;
+        const padBottom = H === 1350 ? 375 : 565;
         ctx.save();
         ctx.translate(W / 2, padTop + (H - padTop - padBottom) / 2);
-        ctx.rotate(-0.02);
+        ctx.rotate(-0.03);
         ctx.translate(-W / 2, -(padTop + (H - padTop - padBottom) / 2));
 
-        // White torn paper backing
         ctx.fillStyle = '#faf8f3';
-        ctx.shadowColor = 'rgba(0,0,0,0.28)';
-        ctx.shadowBlur = 24;
-        ctx.fillRect(padX - 16, padTop - 16, W - padX * 2 + 32, H - padTop - padBottom + 32);
+        ctx.shadowColor = 'rgba(0,0,0,0.38)';
+        ctx.shadowBlur = 28;
+        ctx.fillRect(padX - 18, padTop - 18, W - padX * 2 + 36, H - padTop - padBottom + 36);
         ctx.shadowBlur = 0;
 
         drawCoverImage(state.img, W, H, padX, padTop, padBottom);
         ctx.restore();
 
-        // Top Street Header & Scribble Crown
-        ctx.fillStyle = '#111111';
-        ctx.font = '900 32px "Space Mono", monospace';
-        ctx.textAlign = 'left';
-        ctx.fillText('B-CUT // RAW', 56, 86);
-        ctx.textAlign = 'right';
-        ctx.font = '700 20px "Space Mono", monospace';
-        ctx.fillText(state.issue, W - 56, 84);
-
-        // Hand-drawn Crown Doodle (top-right above photo)
+        // Overlapping Duct Tape (top-left & bottom-right of photo)
         ctx.save();
-        ctx.strokeStyle = '#dc2626';
+        ctx.fillStyle = 'rgba(17,17,17,0.88)';
+        ctx.translate(155, 200);
+        ctx.rotate(-0.42);
+        ctx.fillRect(-80, -22, 160, 44);
+        ctx.fillStyle = '#e5ff4f';
+        ctx.font = '700 16px "Space Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText('B-CUT TAPE', 0, 5);
+        ctx.restore();
+
+        // Wild Scribble Hatching (left side overlapping frame)
+        ctx.save();
+        ctx.strokeStyle = '#111111';
         ctx.lineWidth = 8;
         ctx.lineCap = 'round';
-        ctx.lineJoin = 'round';
-        ctx.translate(W - 190, 145);
-        ctx.rotate(0.14);
         ctx.beginPath();
-        ctx.moveTo(-42, 22);
-        ctx.lineTo(-48, -20);
-        ctx.lineTo(-16, 4);
-        ctx.lineTo(0, -28);
-        ctx.lineTo(18, 4);
-        ctx.lineTo(48, -18);
-        ctx.lineTo(40, 22);
+        for (let i = 0; i < 8; i++) {
+          ctx.moveTo(46, 360 + i * 24);
+          ctx.lineTo(148 + (i % 2) * 35, 344 + i * 24);
+        }
+        ctx.stroke();
+        ctx.restore();
+
+        // Loud Starburst / Sparkle (top-right)
+        ctx.save();
+        ctx.strokeStyle = '#111111';
+        ctx.lineWidth = 7;
+        ctx.lineCap = 'round';
+        ctx.translate(W - 105, 165);
+        for (let a = 0; a < 6; a++) {
+          ctx.rotate(Math.PI / 6);
+          ctx.beginPath();
+          ctx.moveTo(-48, 0);
+          ctx.lineTo(48, 0);
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        // Hand-drawn Crown (tilted over photo top-right)
+        ctx.save();
+        ctx.strokeStyle = '#e5ff4f';
+        ctx.lineWidth = 10;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.translate(W - 220, 195);
+        ctx.rotate(0.18);
+        ctx.beginPath();
+        ctx.moveTo(-50, 26);
+        ctx.lineTo(-56, -24);
+        ctx.lineTo(-18, 6);
+        ctx.lineTo(0, -34);
+        ctx.lineTo(20, 6);
+        ctx.lineTo(56, -22);
+        ctx.lineTo(48, 26);
         ctx.closePath();
         ctx.stroke();
         ctx.restore();
 
-        // Hand-drawn Curly Loop Arrow (pointing to photo)
+        // Curly Loop Arrow + Hashtag # (top-left)
         ctx.save();
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '700 68px "Permanent Marker", cursive';
+        ctx.textAlign = 'left';
+        ctx.fillText('#', 54, 145);
+
         ctx.strokeStyle = '#111111';
-        ctx.lineWidth = 7;
+        ctx.lineWidth = 8;
         ctx.lineCap = 'round';
         ctx.beginPath();
-        ctx.moveTo(64, 155);
-        ctx.bezierCurveTo(130, 120, 150, 195, 105, 190);
-        ctx.bezierCurveTo(78, 187, 92, 145, 168, 185);
+        ctx.moveTo(125, 125);
+        ctx.bezierCurveTo(185, 85, 205, 165, 158, 160);
+        ctx.bezierCurveTo(130, 157, 145, 115, 225, 155);
         ctx.stroke();
         ctx.beginPath();
-        ctx.moveTo(148, 192);
-        ctx.lineTo(172, 186);
-        ctx.lineTo(160, 162);
+        ctx.moveTo(204, 162);
+        ctx.lineTo(228, 156);
+        ctx.lineTo(216, 132);
         ctx.stroke();
         ctx.restore();
 
-        // Hand-drawn Smiley Doodle (right side)
+        // Hand-drawn Smiley + X Marks (right side overlapping photo)
         ctx.save();
+        ctx.fillStyle = '#e5ff4f';
+        ctx.beginPath();
+        ctx.arc(W - 100, H - 385, 44, 0, Math.PI * 2);
+        ctx.fill();
         ctx.strokeStyle = '#111111';
         ctx.lineWidth = 6;
-        ctx.lineCap = 'round';
-        ctx.translate(W - 96, H - 365);
-        ctx.rotate(-0.12);
+        ctx.translate(W - 100, H - 385);
+        ctx.rotate(-0.14);
         ctx.beginPath();
-        ctx.arc(0, 0, 38, 0, Math.PI * 2);
+        ctx.arc(0, 0, 44, 0, Math.PI * 2);
         ctx.stroke();
         ctx.fillStyle = '#111111';
         ctx.beginPath();
-        ctx.arc(-13, -10, 4.5, 0, Math.PI * 2);
-        ctx.arc(13, -10, 4.5, 0, Math.PI * 2);
+        ctx.arc(-14, -10, 5, 0, Math.PI * 2);
+        ctx.arc(14, -10, 5, 0, Math.PI * 2);
         ctx.fill();
         ctx.beginPath();
-        ctx.arc(0, 4, 18, 0.15 * Math.PI, 0.85 * Math.PI);
+        ctx.arc(0, 5, 20, 0.15 * Math.PI, 0.85 * Math.PI);
         ctx.stroke();
         ctx.restore();
 
-        // Tilted Bold Marker Headline + Squiggly Underline
+        // Loud Tilted Marker Headline + Heavy Scribble Underline
         ctx.save();
         ctx.fillStyle = '#111111';
-        ctx.font = '700 58px "GmarketSansBold", "Black Han Sans", sans-serif';
-        const usedH = wrapText(state.headline, 62, H - 240, W - 180, 72, 'left');
+        ctx.font = '700 60px "GmarketSansBold", "Black Han Sans", sans-serif';
+        const usedH = wrapText(state.headline, 58, H - 252, W - 160, 74, 'left');
 
-        // Squiggly marker underline
-        const underY = H - 240 + usedH - 4;
+        const underY = H - 252 + usedH - 4;
         ctx.strokeStyle = '#dc2626';
-        ctx.lineWidth = 7;
+        ctx.lineWidth = 9;
         ctx.lineCap = 'round';
         ctx.beginPath();
-        ctx.moveTo(62, underY);
-        for (let wx = 62; wx < 480; wx += 28) {
-          ctx.quadraticCurveTo(wx + 7, underY - 8, wx + 14, underY);
-          ctx.quadraticCurveTo(wx + 21, underY + 8, wx + 28, underY);
+        ctx.moveTo(58, underY);
+        for (let wx = 58; wx < 560; wx += 26) {
+          ctx.quadraticCurveTo(wx + 6, underY - 10, wx + 13, underY);
+          ctx.quadraticCurveTo(wx + 20, underY + 10, wx + 26, underY);
         }
         ctx.stroke();
 
-        ctx.fillStyle = '#3f3f46';
-        ctx.font = '600 25px "Pretendard", sans-serif';
-        wrapText(state.subline, 62, underY + 42, W - 130, 34, 'left');
+        ctx.fillStyle = '#111111';
+        ctx.font = '700 25px "Pretendard", sans-serif';
+        wrapText(state.subline, 58, underY + 42, W - 130, 34, 'left');
 
-        ctx.fillStyle = '#71717a';
+        // Bottom Black Tape Tag
+        ctx.fillStyle = '#111111';
+        ctx.fillRect(58, H - 78, 360, 42);
+        ctx.fillStyle = '#e5ff4f';
         ctx.font = '700 18px "Space Mono", monospace';
         ctx.textAlign = 'left';
-        ctx.fillText(`#B-CUT  //  ${state.location}`, 62, H - 46);
+        ctx.fillText(`#B-CUT  //  ${state.issue}  //  ${state.location}`, 74, H - 50);
         ctx.restore();
       }
 
