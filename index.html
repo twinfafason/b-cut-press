@@ -2,8 +2,14 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>B-CUT — 망한 사진 심폐소생소</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>B-CUT</title>
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="B-CUT" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icon-180.png" />
+  <link rel="icon" type="image/png" href="/icon-180.png" />
+  <link rel="manifest" href="/manifest.json" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="B-CUT — 갤러리 속 망한 사진, 1초 만에 화보로 심폐소생" />
   <meta property="og:description" content="삭제 1초 전 B컷을 매거진 표지·속보 짤·영수증으로 바꿔주는 무료 웹앱" />
@@ -62,8 +68,8 @@
       max-height: 860px;
       display: flex;
       flex-direction: column;
-      padding: 12px 16px 14px;
-      gap: 9px;
+      padding: max(10px, env(safe-area-inset-top)) 14px max(12px, env(safe-area-inset-bottom));
+      gap: 8px;
     }
 
     /* Header */
@@ -72,20 +78,23 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
     }
 
     .brand {
       display: flex;
       align-items: center;
       gap: 7px;
+      flex-shrink: 0;
     }
 
     .brand-logo {
       font-family: 'Instrument Serif', serif;
-      font-size: 26px;
+      font-size: 25px;
       letter-spacing: -0.02em;
       color: var(--text);
       line-height: 1;
+      white-space: nowrap;
     }
 
     .brand-tag {
@@ -96,12 +105,18 @@
       padding: 2px 6px;
       border-radius: 999px;
       letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 440px) {
+      .brand-tag { display: none; }
     }
 
     .top-actions {
       display: flex;
       align-items: center;
       gap: 5px;
+      flex-shrink: 0;
     }
 
     .icon-pill {
@@ -112,11 +127,13 @@
       border: 1px solid var(--border);
       color: var(--text);
       border-radius: 999px;
-      padding: 6px 9px;
+      padding: 6px 10px;
       font-size: 11px;
       font-weight: 600;
       cursor: pointer;
       font-family: inherit;
+      white-space: nowrap;
+      flex-shrink: 0;
       transition: all 0.15s ease;
     }
 
@@ -279,10 +296,12 @@
       color: var(--muted);
       font-size: 11px;
       font-weight: 700;
-      padding: 5px 9px;
+      padding: 5px 8px;
       border-radius: 7px;
       cursor: pointer;
       font-family: inherit;
+      white-space: nowrap;
+      flex-shrink: 0;
       transition: all 0.15s ease;
     }
 
@@ -299,11 +318,13 @@
       border: 1px solid rgba(229, 255, 79, 0.4);
       color: var(--accent);
       border-radius: 9px;
-      padding: 6px 10px;
+      padding: 6px 9px;
       font-size: 11px;
       font-weight: 700;
       cursor: pointer;
       font-family: inherit;
+      white-space: nowrap;
+      flex-shrink: 0;
       transition: transform 0.1s ease;
     }
     .dice-btn:active { transform: scale(0.95); }
@@ -316,11 +337,13 @@
       border: none;
       color: var(--accent-text);
       border-radius: 9px;
-      padding: 6px 10px;
+      padding: 6px 9px;
       font-size: 11px;
       font-weight: 800;
       cursor: pointer;
       font-family: inherit;
+      white-space: nowrap;
+      flex-shrink: 0;
       transition: transform 0.1s ease, opacity 0.15s ease;
     }
     .ai-btn:active { transform: scale(0.95); }
@@ -567,10 +590,10 @@
       </div>
       <div class="top-actions">
         <button class="icon-pill" id="beforePipBtn" title="원본 미니컷 표시">
-          BEFORE 컷
+          BEFORE
         </button>
         <button class="icon-pill ratio" id="ratioBtn" title="비율 전환">
-          <span id="ratioLabel">4:5 피드</span>
+          <span id="ratioLabel">4:5</span>
         </button>
         <button class="icon-pill" id="uploadTrigger">
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
@@ -1592,7 +1615,7 @@
 
     document.getElementById('ratioBtn').addEventListener('click', () => {
       state.ratio = state.ratio === '4:5' ? '9:16' : '4:5';
-      document.getElementById('ratioLabel').textContent = state.ratio === '4:5' ? '4:5 피드' : '9:16 스토리';
+      document.getElementById('ratioLabel').textContent = state.ratio;
       fitStage();
       render();
     });
