@@ -60,40 +60,35 @@
       display: flex;
       justify-content: center;
       align-items: center;
-    }
-
-    /* Full-bleed Graffiti Wall Backdrop */
-    .bg-graffiti-wall {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      background:
-        linear-gradient(180deg, rgba(9, 9, 11, 0.45) 0%, rgba(9, 9, 11, 0.35) 50%, rgba(9, 9, 11, 0.62) 100%),
-        url('/bg-graffiti.jpg') center / cover no-repeat;
+      background: #050507;
     }
 
     .app-shell {
       position: relative;
       z-index: 2;
       width: 100%;
-      max-width: 440px;
+      max-width: 460px;
       height: 100%;
-      max-height: 820px;
+      max-height: 880px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      padding: max(10px, env(safe-area-inset-top)) 14px max(12px, env(safe-area-inset-bottom));
-      gap: 8px;
+      background: #0c0c0f;
+      border-left: 1px solid rgba(255, 255, 255, 0.07);
+      border-right: 1px solid rgba(255, 255, 255, 0.07);
+      overflow: hidden;
     }
 
-    /* Header */
+    /* Solid Dark Studio Header (Direction B) */
     .topbar {
       flex: 0 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      background: #0c0c0f;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding: max(10px, env(safe-area-inset-top)) 14px 10px;
+      z-index: 5;
     }
 
     .brand {
@@ -162,7 +157,7 @@
 
     .icon-pill.ratio { color: var(--accent); }
 
-    /* Hero Canvas Stage (Maximized in 1-Row UI) */
+    /* Graffiti Wall Stage — ONLY the Poster lives here (Direction B) */
     .stage-area {
       flex: 1 1 auto;
       min-height: 0;
@@ -170,7 +165,12 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      padding: 16px 18px;
+      background:
+        linear-gradient(180deg, rgba(9, 9, 11, 0.36) 0%, rgba(9, 9, 11, 0.25) 50%, rgba(9, 9, 11, 0.48) 100%),
+        url('/bg-graffiti.jpg') center / cover no-repeat;
+      position: relative;
+      overflow: hidden;
     }
 
     .stage-box-outer {
@@ -185,10 +185,11 @@
     .stage-wrap {
       position: relative;
       background: #101013;
-      border-radius: 16px;
+      border-radius: 14px;
       overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 26px 60px rgba(0, 0, 0, 0.9), 0 4px 14px rgba(0, 0, 0, 0.6);
+      transform: rotate(-0.7deg);
       touch-action: none;
       cursor: grab;
     }
@@ -295,32 +296,35 @@
       50% { opacity: 1; box-shadow: 0 0 16px rgba(229, 255, 79, 0.35); }
     }
 
-    /* Template Switcher Dots (Swipe Camera Style) */
+    /* Template Switcher Strip inside Solid Workbench */
     .tpl-switcher {
       flex: 0 0 auto;
       display: flex;
       align-items: center;
-      justify-content: center;
-      gap: 10px;
-      background: rgba(14, 14, 18, 0.82);
-      backdrop-filter: blur(10px);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 4px 10px;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 2px 4px 4px;
     }
 
     .tpl-arrow {
-      background: transparent;
-      border: none;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 8px;
       color: var(--text);
       font-size: 14px;
       font-weight: 700;
-      padding: 2px 6px;
+      padding: 3px 10px;
       cursor: pointer;
-      line-height: 1;
-      opacity: 0.8;
+      line-height: 1.2;
+      opacity: 0.85;
     }
-    .tpl-arrow:hover { opacity: 1; color: var(--accent); }
+    .tpl-arrow:hover { opacity: 1; color: var(--accent); border-color: rgba(229, 255, 79, 0.4); }
+
+    .tpl-center {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
 
     .tpl-dots {
       display: flex;
@@ -332,14 +336,14 @@
       width: 6px;
       height: 6px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.26);
+      background: rgba(255, 255, 255, 0.22);
       border: none;
       padding: 0;
       cursor: pointer;
       transition: all 0.2s ease;
     }
     .tpl-dot.active {
-      width: 18px;
+      width: 16px;
       background: var(--accent);
     }
 
@@ -347,18 +351,20 @@
       font-size: 11px;
       font-weight: 700;
       color: var(--text);
-      min-width: 82px;
-      text-align: center;
       white-space: nowrap;
     }
 
-    /* Sleek Popover Drawer (Only opens when Filter / Stamp / Edit tapped) */
+    /* Solid Dark Studio Workbench Footer (Direction B) */
     .bottom-dock-wrap {
       flex: 0 0 auto;
       position: relative;
       display: flex;
       flex-direction: column;
       gap: 7px;
+      background: #0c0c0f;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 8px 14px max(12px, env(safe-area-inset-bottom));
+      z-index: 5;
     }
 
     .popover-drawer {
@@ -588,8 +594,6 @@
   </style>
 </head>
 <body>
-  <div class="bg-graffiti-wall" aria-hidden="true"></div>
-
   <div class="app-shell">
     <!-- Top Bar -->
     <header class="topbar">
@@ -634,17 +638,18 @@
         </div>
       </div>
 
-      <!-- Swipe / Tap Template Switcher -->
-      <div class="tpl-switcher">
-        <button class="tpl-arrow" id="prevTplBtn" aria-label="이전 템플릿">‹</button>
-        <div class="tpl-dots" id="tplDots"></div>
-        <span class="tpl-name" id="tplName">VOGUE 에디토리얼</span>
-        <button class="tpl-arrow" id="nextTplBtn" aria-label="다음 템플릿">›</button>
-      </div>
     </main>
 
-    <!-- Bottom Popover + 1-Row Camera Bar -->
+    <!-- Solid Studio Workbench Footer (Template Strip + Popovers + 1-Row Bar) -->
     <footer class="bottom-dock-wrap">
+      <div class="tpl-switcher">
+        <button class="tpl-arrow" id="prevTplBtn" aria-label="이전 템플릿">‹</button>
+        <div class="tpl-center">
+          <div class="tpl-dots" id="tplDots"></div>
+          <span class="tpl-name" id="tplName">VOGUE 에디토리얼</span>
+        </div>
+        <button class="tpl-arrow" id="nextTplBtn" aria-label="다음 템플릿">›</button>
+      </div>
       <!-- Popover Drawer: Filter & Transform -->
       <div class="popover-drawer" id="drawer-filter">
         <div class="pill-row" id="filterRow">
