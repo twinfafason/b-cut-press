@@ -60,35 +60,40 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      background: #050507;
+    }
+
+    /* Full-bleed Graffiti Wall Backdrop */
+    .bg-graffiti-wall {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(180deg, rgba(9, 9, 11, 0.42) 0%, rgba(9, 9, 11, 0.30) 50%, rgba(9, 9, 11, 0.58) 100%),
+        url('/bg-graffiti.jpg') center / cover no-repeat;
     }
 
     .app-shell {
       position: relative;
       z-index: 2;
       width: 100%;
-      max-width: 460px;
+      max-width: 440px;
       height: 100%;
-      max-height: 880px;
+      max-height: 820px;
       display: flex;
       flex-direction: column;
-      background: #0c0c0f;
-      border-left: 1px solid rgba(255, 255, 255, 0.07);
-      border-right: 1px solid rgba(255, 255, 255, 0.07);
-      overflow: hidden;
+      justify-content: space-between;
+      padding: max(10px, env(safe-area-inset-top)) 14px max(12px, env(safe-area-inset-bottom));
+      gap: 8px;
     }
 
-    /* Solid Dark Studio Header (Direction B) */
+    /* Header */
     .topbar {
       flex: 0 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      background: #0c0c0f;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-      padding: max(10px, env(safe-area-inset-top)) 14px 10px;
-      z-index: 5;
     }
 
     .brand {
@@ -157,7 +162,7 @@
 
     .icon-pill.ratio { color: var(--accent); }
 
-    /* Graffiti Wall Stage — ONLY the Poster lives here (Direction B) */
+    /* Hero Canvas Stage + Attached Swipe Wheel (Zero 70px gap!) */
     .stage-area {
       flex: 1 1 auto;
       min-height: 0;
@@ -165,17 +170,11 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 16px 18px;
-      background:
-        linear-gradient(180deg, rgba(9, 9, 11, 0.36) 0%, rgba(9, 9, 11, 0.25) 50%, rgba(9, 9, 11, 0.48) 100%),
-        url('/bg-graffiti.jpg') center / cover no-repeat;
-      position: relative;
-      overflow: hidden;
+      gap: 10px;
     }
 
     .stage-box-outer {
-      flex: 1 1 auto;
-      min-height: 0;
+      flex: 0 0 auto;
       width: 100%;
       display: flex;
       align-items: center;
@@ -185,11 +184,10 @@
     .stage-wrap {
       position: relative;
       background: #101013;
-      border-radius: 14px;
+      border-radius: 16px;
       overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      box-shadow: 0 26px 60px rgba(0, 0, 0, 0.9), 0 4px 14px rgba(0, 0, 0, 0.6);
-      transform: rotate(-0.7deg);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.85);
       touch-action: none;
       cursor: grab;
     }
@@ -296,75 +294,57 @@
       50% { opacity: 1; box-shadow: 0 0 16px rgba(229, 255, 79, 0.35); }
     }
 
-    /* Template Switcher Strip inside Solid Workbench */
-    .tpl-switcher {
+    /* iOS Camera-Style Horizontal Swipeable Template Wheel (Glued 10px below card) */
+    .tpl-wheel-wrap {
       flex: 0 0 auto;
+      width: 100%;
+      position: relative;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 2px 4px 4px;
     }
 
-    .tpl-arrow {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 8px;
-      color: var(--text);
-      font-size: 14px;
-      font-weight: 700;
-      padding: 3px 10px;
-      cursor: pointer;
-      line-height: 1.2;
-      opacity: 0.85;
-    }
-    .tpl-arrow:hover { opacity: 1; color: var(--accent); border-color: rgba(229, 255, 79, 0.4); }
-
-    .tpl-center {
+    .tpl-wheel {
+      width: 100%;
       display: flex;
-      align-items: center;
-      gap: 8px;
+      gap: 6px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      padding: 2px 32%;
+      -webkit-overflow-scrolling: touch;
     }
+    .tpl-wheel::-webkit-scrollbar { display: none; }
 
-    .tpl-dots {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .tpl-dot {
-      width: 6px;
-      height: 6px;
+    .tpl-chip {
+      flex: 0 0 auto;
+      scroll-snap-align: center;
+      background: rgba(16, 16, 20, 0.78);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--muted);
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.22);
-      border: none;
-      padding: 0;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-    .tpl-dot.active {
-      width: 16px;
-      background: var(--accent);
-    }
-
-    .tpl-name {
+      padding: 6px 13px;
       font-size: 11px;
       font-weight: 700;
-      color: var(--text);
+      cursor: pointer;
+      font-family: inherit;
       white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+    .tpl-chip.active {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+      transform: scale(1.04);
     }
 
-    /* Solid Dark Studio Workbench Footer (Direction B) */
+    /* Sleek Popover Drawer + 1-Row Camera Bar */
     .bottom-dock-wrap {
       flex: 0 0 auto;
       position: relative;
       display: flex;
       flex-direction: column;
       gap: 7px;
-      background: #0c0c0f;
-      border-top: 1px solid rgba(255, 255, 255, 0.12);
-      padding: 8px 14px max(12px, env(safe-area-inset-bottom));
-      z-index: 5;
     }
 
     .popover-drawer {
@@ -594,6 +574,8 @@
   </style>
 </head>
 <body>
+  <div class="bg-graffiti-wall" aria-hidden="true"></div>
+
   <div class="app-shell">
     <!-- Top Bar -->
     <header class="topbar">
@@ -638,18 +620,14 @@
         </div>
       </div>
 
+      <!-- Swipeable Template Wheel (10px below card) -->
+      <div class="tpl-wheel-wrap">
+        <div class="tpl-wheel" id="tplWheel" role="listbox" aria-label="템플릿 선택"></div>
+      </div>
     </main>
 
-    <!-- Solid Studio Workbench Footer (Template Strip + Popovers + 1-Row Bar) -->
+    <!-- Bottom Popover + 1-Row Camera Bar -->
     <footer class="bottom-dock-wrap">
-      <div class="tpl-switcher">
-        <button class="tpl-arrow" id="prevTplBtn" aria-label="이전 템플릿">‹</button>
-        <div class="tpl-center">
-          <div class="tpl-dots" id="tplDots"></div>
-          <span class="tpl-name" id="tplName">VOGUE 에디토리얼</span>
-        </div>
-        <button class="tpl-arrow" id="nextTplBtn" aria-label="다음 템플릿">›</button>
-      </div>
       <!-- Popover Drawer: Filter & Transform -->
       <div class="popover-drawer" id="drawer-filter">
         <div class="pill-row" id="filterRow">
@@ -828,52 +806,76 @@
     const headlineInput = document.getElementById('headlineInput');
     const sublineInput = document.getElementById('sublineInput');
     const issueInput = document.getElementById('issueInput');
-    const tplDotsEl = document.getElementById('tplDots');
-    const tplNameEl = document.getElementById('tplName');
+    const tplWheelEl = document.getElementById('tplWheel');
+    const stageAreaEl = document.querySelector('.stage-area');
 
-    // Render template dots
+    // Render horizontal swipeable template chips
     TEMPLATES.forEach(t => {
-      const dot = document.createElement('button');
-      dot.className = `tpl-dot ${t.id === state.template ? 'active' : ''}`;
-      dot.dataset.tpl = t.id;
-      dot.setAttribute('aria-label', t.label);
-      dot.addEventListener('click', () => selectTemplate(t.id, true));
-      tplDotsEl.appendChild(dot);
+      const chip = document.createElement('button');
+      chip.className = `tpl-chip ${t.id === state.template ? 'active' : ''}`;
+      chip.dataset.tpl = t.id;
+      chip.textContent = t.label;
+      chip.addEventListener('click', () => selectTemplate(t.id, true));
+      tplWheelEl.appendChild(chip);
     });
 
-    function selectTemplate(tplId, isManual = true) {
+    let isProgrammaticScroll = false;
+    function selectTemplate(tplId, isManual = true, scrollIntoCenter = true) {
       const found = TEMPLATES.find(t => t.id === tplId);
       if (!found) return;
       state.template = found.id;
       if (isManual) state.userPickedTemplate = true;
-      tplNameEl.textContent = found.label;
-      document.querySelectorAll('.tpl-dot').forEach(d => {
-        d.classList.toggle('active', d.dataset.tpl === found.id);
+      document.querySelectorAll('.tpl-chip').forEach(c => {
+        const isOn = c.dataset.tpl === found.id;
+        c.classList.toggle('active', isOn);
+        if (isOn && scrollIntoCenter) {
+          isProgrammaticScroll = true;
+          c.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+          setTimeout(() => { isProgrammaticScroll = false; }, 320);
+        }
       });
       render();
     }
 
-    function stepTemplate(dir) {
-      const idx = TEMPLATES.findIndex(t => t.id === state.template);
-      const next = (idx + dir + TEMPLATES.length) % TEMPLATES.length;
-      selectTemplate(TEMPLATES[next].id, true);
-    }
-
-    document.getElementById('prevTplBtn').addEventListener('click', () => stepTemplate(-1));
-    document.getElementById('nextTplBtn').addEventListener('click', () => stepTemplate(1));
+    // Auto-select centered template when user swipes/slides the wheel horizontally
+    let wheelScrollTimer = null;
+    tplWheelEl.addEventListener('scroll', () => {
+      if (isProgrammaticScroll) return;
+      clearTimeout(wheelScrollTimer);
+      wheelScrollTimer = setTimeout(() => {
+        const centerX = tplWheelEl.getBoundingClientRect().left + tplWheelEl.clientWidth / 2;
+        let closest = null;
+        let minDist = Infinity;
+        tplWheelEl.querySelectorAll('.tpl-chip').forEach(chip => {
+          const r = chip.getBoundingClientRect();
+          const dist = Math.abs((r.left + r.width / 2) - centerX);
+          if (dist < minDist) {
+            minDist = dist;
+            closest = chip;
+          }
+        });
+        if (closest && closest.dataset.tpl !== state.template) {
+          selectTemplate(closest.dataset.tpl, true, false);
+        }
+      }, 90);
+    }, { passive: true });
 
     let lastStageW = 0, lastStageH = 0;
     function fitStage() {
-      const rect = stageOuter.getBoundingClientRect();
-      if (!rect.width || !rect.height) return;
+      const areaRect = stageAreaEl.getBoundingClientRect();
+      if (!areaRect.width || !areaRect.height) return;
+      const wheelH = tplWheelEl.parentElement.offsetHeight || 32;
+      const availH = Math.max(120, areaRect.height - wheelH - 12);
+      const availW = areaRect.width;
+
       const targetRatio = state.ratio === '4:5' ? (4 / 5) : (9 / 16);
-      const containerRatio = rect.width / rect.height;
+      const containerRatio = availW / availH;
       let w, h;
       if (containerRatio > targetRatio) {
-        h = rect.height;
+        h = availH;
         w = h * targetRatio;
       } else {
-        w = rect.width;
+        w = availW;
         h = w / targetRatio;
       }
       const nw = Math.floor(w);
@@ -891,7 +893,7 @@
       resizeRaf = requestAnimationFrame(fitStage);
     };
     window.addEventListener('resize', scheduleFit);
-    if (window.ResizeObserver) new ResizeObserver(scheduleFit).observe(stageOuter);
+    if (window.ResizeObserver) new ResizeObserver(scheduleFit).observe(stageAreaEl);
 
     function syncInputs() {
       headlineInput.value = state.headline;
@@ -2186,6 +2188,7 @@
 
     syncInputs();
     fitStage();
+    setTimeout(() => selectTemplate(state.template, false, true), 60);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => render());
     createSampleImage();
   </script>
