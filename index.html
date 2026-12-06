@@ -612,6 +612,7 @@
         <span class="brand-tag">A-CUT BANNED</span>
       </div>
       <div class="top-actions">
+        <button class="icon-pill" id="langBtn" title="Switch Language">KR</button>
         <button class="icon-pill" id="beforePipBtn" title="원본 미니컷 표시">BEFORE</button>
         <button class="icon-pill ratio" id="ratioBtn" title="비율 전환"><span id="ratioLabel">4:5</span></button>
         <button class="icon-pill" id="editKeyBtn" title="Gemini API 키 변경" style="padding:6px 8px;">
@@ -624,7 +625,7 @@
             <rect x="3" y="5" width="18" height="14" rx="2"></rect>
             <circle cx="12" cy="12" r="3.5"></circle>
           </svg>
-          사진 올리기
+          <span id="uploadLabel">사진 선택</span>
         </button>
         <input type="file" id="fileInput" accept="image/*" />
       </div>
@@ -640,8 +641,8 @@
               <rect x="3" y="5" width="18" height="14" rx="2"></rect>
               <circle cx="12" cy="12" r="3.5"></circle>
             </svg>
-            <div class="empty-drop-title">갤러리에 숨겨둔<br>B컷을 올려주세요</div>
-            <div class="empty-drop-cta">+ 내 사진으로 표지 만들기</div>
+            <div class="empty-drop-title" id="emptyDropTitle">갤러리에 숨겨둔<br>B컷을 꺼내주세요</div>
+            <div class="empty-drop-cta" id="emptyDropCta">+ 내 사진으로 표지 만들기</div>
           </label>
           <div class="shutter-flash" id="shutterFlash"></div>
           <div class="resuscitate-badge" id="statusBadge"></div>
@@ -701,14 +702,14 @@
 
       <!-- 1-Row Main Dock -->
       <div class="dock-bar">
-        <button class="dock-btn" data-drawer="filter">필터</button>
-        <button class="dock-btn" data-drawer="stamp">스탬프</button>
-        <button class="dock-btn" data-drawer="copy">문구·톤</button>
+        <button class="dock-btn" data-drawer="filter" id="dockFilterBtn">필터</button>
+        <button class="dock-btn" data-drawer="stamp" id="dockStampBtn">스탬프</button>
+        <button class="dock-btn" data-drawer="copy" id="dockCopyBtn">문구·톤</button>
         <button class="dock-ai" id="aiDripBtn">
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"></path>
           </svg>
-          AI 맞춤
+          <span id="aiDripLabel">AI 맞춤</span>
         </button>
         <button class="dock-save" id="saveBtn">저장</button>
       </div>
@@ -718,8 +719,11 @@
   <!-- Export & Share Modal -->
   <div class="modal-backdrop" id="exportModal">
     <div class="modal-box">
-      <p class="modal-tip">저장 완료! 모바일에서는<br><strong>이미지를 꾹 눌러 '사진 저장'</strong>도 가능합니다</p>
+      <p class="modal-tip" id="exportModalTip">저장 완료! 모바일에서는<br><strong>이미지를 꾹 눌러 '사진 저장'</strong>도 가능합니다</p>
       <img id="exportImg" alt="B-CUT 결과 이미지" />
+      <div style="margin-bottom:10px;">
+        <button class="btn-secondary" id="copyIgTagBtn" style="width:100%; font-size:11px; padding:8px 10px; border-color:rgba(229,255,79,0.35); color:var(--accent);">@bcut.press 태그 복사 (인스타 제보)</button>
+      </div>
       <div class="input-row" style="grid-template-columns:1fr 1fr;">
         <button class="btn-secondary" id="closeModalBtn">닫기</button>
         <button class="btn-primary" id="shareModalBtn">공유하기</button>
@@ -744,16 +748,16 @@
 
   <script>
     const TEMPLATES = [
-      { id: 'editorial', label: 'VOGUE 에디토리얼' },
-      { id: 'breaking', label: '속보 / 예능 짤' },
-      { id: 'graffiti', label: '스트릿 그래피티' },
-      { id: 'player', label: '지금 재생 중' },
-      { id: 'ott', label: 'OTT 오늘의 1위' },
-      { id: 'receipt', label: '인생 영수증' },
-      { id: 'wanted', label: '현상수배' }
+      { id: 'editorial', label: 'VOGUE 에디토리얼', labelEn: 'VOGUE Editorial' },
+      { id: 'breaking', label: '속보 / 예능 짤', labelEn: 'Breaking News' },
+      { id: 'graffiti', label: '스트릿 그래피티', labelEn: 'Street Graffiti' },
+      { id: 'player', label: '지금 재생 중', labelEn: 'Now Playing' },
+      { id: 'ott', label: 'OTT 오늘의 1위', labelEn: 'Top #1 Streaming' },
+      { id: 'receipt', label: '인생 영수증', labelEn: 'Life Receipt' },
+      { id: 'wanted', label: '현상수배', labelEn: 'Wanted Poster' }
     ];
 
-    const DRIP_RECIPES = {
+    const DRIP_RECIPES_KO = {
       vibe: [
         { h: "그냥 집에 가고 싶다", s: "2026 서울, 가장 솔직한 외출의 기록.", i: "ISSUE 024", l: "SEOUL" },
         { h: "Q. 왜 찍었나요?", s: "A. 저도 모릅니다. 근데 분위기는 남았네요.", i: "INTERVIEW", l: "02:14 AM" },
@@ -786,20 +790,63 @@
       ]
     };
 
+    const DRIP_RECIPES_EN = {
+      vibe: [
+        { h: "I Just Want To Go Home", s: "2026 Editorial — The most honest night out on record.", i: "ISSUE 024", l: "NYC 2026" },
+        { h: "Q. Why This Photo?", s: "A. No idea. Somehow the vibe survived.", i: "INTERVIEW", l: "02:14 AM" },
+        { h: "Directed By Pure Accident", s: "Starring: Shaky Hands & Zero Planning (2026)", i: "CINEMA", l: "DIRECTOR'S CUT" },
+        { h: "Focus: 2% · Aura: 100%", s: "We officially gave up on retouching.", i: "LAB REPORT", l: "UNFILTERED" },
+        { h: "After Rain, 01:40 AM", s: "Caught mid-sprint without an umbrella.", i: "NIGHT 08", l: "RAW FILM" },
+        { h: "Zero Thought. Pure Art.", s: "Weirdly the one photo I keep staring at today.", i: "ARCHIVE 26", l: "B-SIDE" }
+      ],
+      burn: [
+        { h: "Soul Left The Office", s: "Only the physical body remains at this meeting.", i: "BREAKING", l: "99% REAL" },
+        { h: "Battery 2% · Will 0%", s: "Running strictly on iced coffee and denial.", i: "LOW POWER", l: "EMERGENCY" },
+        { h: "Is Tomorrow Monday?", s: "No further questions at this time. Do not perceive me.", i: "NO COMMENT", l: "SUNDAY NIGHT" },
+        { h: "Paycheck Has Left The Chat", s: "A dramatic portrait taken right after checking bank balance.", i: "FINANCE", l: "BROKE ERA" },
+        { h: "Diet Starts Next Week", s: "Negotiations with carbs have peacefully concluded.", i: "DIET FAIL", l: "SNACK TIME" },
+        { h: "Tired From Doing Nothing", s: "Scientifically unexplained exhaustion at 2 PM.", i: "SLEEPY", l: "LOW BATTERY" }
+      ],
+      roast: [
+        { h: "Saving This For Your Wedding", s: "Deletion request denied. Permanently archived.", i: "EXPOSED", l: "NO MERCY" },
+        { h: "EXCLUSIVE: Only They Like It", s: "Witnesses strongly disagree with this camera angle.", i: "EXCLUSIVE", l: "BREAKING" },
+        { h: "Q. Explain This Face.", s: "A. Blame the lens. The subject pleads innocent.", i: "CAUGHT", l: "RAW ONLY" },
+        { h: "Illegal To Use As PFP", s: "Classified for close friends' group chat only.", i: "TOP SECRET", l: "DO NOT POST" },
+        { h: "30 Mins Late, Zero Regret", s: "Caught smiling like nothing happened.", i: "LATE AGAIN", l: "SITCOM" },
+        { h: "Fresh Out Of Bed Energy", s: "Hair that refused to negotiate with civilization.", i: "WILD", l: "UNFILTERED" }
+      ]
+    };
+
+    function detectInitialLang() {
+      const q = new URLSearchParams(location.search).get('lang');
+      if (q === 'en' || q === 'ko') return q;
+      const saved = localStorage.getItem('bcut_lang');
+      if (saved === 'en' || saved === 'ko') return saved;
+      return /^ko/i.test(navigator.language || '') ? 'ko' : 'en';
+    }
+
     const recentPicks = [];
     function pickFreshDrip(spice) {
-      const pool = DRIP_RECIPES[spice];
+      const book = state.lang === 'en' ? DRIP_RECIPES_EN : DRIP_RECIPES_KO;
+      const pool = book[spice] || book.vibe;
       const candidates = pool
         .map((item, idx) => ({ item, idx }))
-        .filter(({ idx }) => !recentPicks.includes(`${spice}:${idx}`));
+        .filter(({ idx }) => !recentPicks.includes(`${state.lang}:${spice}:${idx}`));
       const source = candidates.length > 0 ? candidates : pool.map((item, idx) => ({ item, idx }));
       const chosen = source[Math.floor(Math.random() * source.length)];
-      recentPicks.push(`${spice}:${chosen.idx}`);
+      recentPicks.push(`${state.lang}:${spice}:${chosen.idx}`);
       if (recentPicks.length > 6) recentPicks.shift();
       return chosen.item;
     }
 
+    const initialLang = detectInitialLang();
+    const DEFAULT_COPY = {
+      ko: { h: "삭제 1초 전, 긴급 심폐소생", s: "AI가 사진 분위기 읽고 1초 만에 화보로 변환", l: "SEOUL · 2026" },
+      en: { h: "1 Sec From Trash, Saved", s: "AI turns your worst B-cut into a cover in 1 sec", l: "GLOBAL · 2026" }
+    };
+
     const state = {
+      lang: initialLang,
       spice: 'vibe',
       template: 'editorial',
       filter: 'auto',
@@ -815,10 +862,10 @@
       zoom: 1,
       rotation: 0, // degrees
       showOriginal: false,
-      headline: "삭제 1초 전, 긴급 심폐소생",
-      subline: "AI가 사진 분위기 읽고 1초 만에 화보로 변환",
+      headline: DEFAULT_COPY[initialLang].h,
+      subline: DEFAULT_COPY[initialLang].s,
       issue: "ISSUE 024",
-      location: "SEOUL · 2026"
+      location: DEFAULT_COPY[initialLang].l
     };
 
     const canvas = document.getElementById('previewCanvas');
@@ -851,12 +898,134 @@
       if (!found) return;
       state.template = found.id;
       if (isManual) state.userPickedTemplate = true;
-      tplNameEl.textContent = found.label;
+      tplNameEl.textContent = state.lang === 'en' ? found.labelEn : found.label;
       document.querySelectorAll('.tpl-dot').forEach(d => {
         d.classList.toggle('active', d.dataset.tpl === found.id);
       });
       render();
     }
+
+    const I18N = {
+      ko: {
+        langBtn: 'KR',
+        uploadLabel: '사진 선택',
+        emptyTitle: '갤러리에 숨겨둔<br>B컷을 꺼내주세요',
+        emptyCta: '+ 내 사진으로 표지 만들기',
+        dockFilter: '필터',
+        dockStamp: '스탬프',
+        dockCopy: '문구·톤',
+        aiMagic: 'AI 맞춤',
+        save: '저장',
+        filters: { auto: '자동 심폐소생', mono: '흑백 화보', film: '필름 그레인', flash: '파파라치 플래시', none: '무보정' },
+        stamps: ['', '단톡방 영구박제', '삭제 1초 전', '프사 절대 금지', '내일 지각 예정', '월요병 주의보'],
+        stampLabels: ['없음', '단톡방 영구박제', '삭제 1초 전', '프사 절대 금지', '내일 지각 예정', '월요병 주의보'],
+        spices: { vibe: '감성충', burn: '현실팩폭', roast: '억까모드' },
+        dice: '⚡ 랜덤',
+        phHeadline: '메인 헤드라인',
+        phSubline: '서브 카피',
+        phIssue: 'ISSUE / 배지',
+        exportTip: "저장 완료! 모바일에서는<br><strong>이미지를 꾹 눌러 '사진 저장'</strong>도 가능합니다<br><span style='color:var(--accent); font-size:11px;'>인스타에 <strong>@bcut.press</strong> 태그해 제보해 보세요!</span>",
+        copyIgTag: '@bcut.press 태그 복사 (인스타 제보)',
+        copiedIgTag: '@bcut.press #BCUT 복사됨!',
+        close: '닫기',
+        share: '공유하기',
+        aiLoading: '연결 중...',
+        aiScanning: '✨ AI가 사진 분위기 읽는 중...',
+        aiDone: '✨ AI 맞춤 심폐소생 완료',
+        resetPose: '구도 초기화',
+        shareFallback: '이미지를 꾹 눌러 저장 후 공유하세요'
+      },
+      en: {
+        langBtn: 'EN',
+        uploadLabel: 'Pick Photo',
+        emptyTitle: 'Drop an awkward<br>B-CUT from your roll',
+        emptyCta: '+ Turn My Photo Into a Cover',
+        dockFilter: 'Filter',
+        dockStamp: 'Stamp',
+        dockCopy: 'Copy',
+        aiMagic: 'AI Magic',
+        save: 'Save',
+        filters: { auto: 'Auto Boost', mono: 'B&W Editorial', film: 'Film Grain', flash: 'Paparazzi Flash', none: 'Original' },
+        stamps: ['', 'GROUP CHAT HALL OF FAME', '1 SEC FROM TRASH', 'DO NOT USE AS PFP', 'LATE TOMORROW', 'MONDAY WARNING'],
+        stampLabels: ['None', 'GROUP CHAT', '1 SEC FROM TRASH', 'NO PFP', 'LATE TOMORROW', 'MONDAY'],
+        spices: { vibe: 'Editorial', burn: 'Reality', roast: 'Roast' },
+        dice: '⚡ Shuffle',
+        phHeadline: 'Main Headline',
+        phSubline: 'Subline',
+        phIssue: 'ISSUE / Badge',
+        exportTip: "Saved! On mobile you can also<br><strong>long-press the image to Save</strong><br><span style='color:var(--accent); font-size:11px;'>Tag <strong>@bcut.press</strong> on Instagram to get featured!</span>",
+        copyIgTag: 'Copy @bcut.press tag (IG Feature)',
+        copiedIgTag: 'Copied @bcut.press #BCUT!',
+        close: 'Close',
+        share: 'Share',
+        aiLoading: 'Connecting...',
+        aiScanning: '✨ AI reading the photo vibe...',
+        aiDone: '✨ AI cover magic applied',
+        resetPose: 'Frame Reset',
+        shareFallback: 'Long-press image to save & share'
+      }
+    };
+
+    function applyLanguage(lang) {
+      const prevLang = state.lang;
+      state.lang = lang === 'en' ? 'en' : 'ko';
+      localStorage.setItem('bcut_lang', state.lang);
+      document.documentElement.lang = state.lang;
+      const t = I18N[state.lang];
+
+      document.getElementById('langBtn').textContent = t.langBtn;
+      document.getElementById('uploadLabel').textContent = t.uploadLabel;
+      document.getElementById('emptyDropTitle').innerHTML = t.emptyTitle;
+      document.getElementById('emptyDropCta').textContent = t.emptyCta;
+      document.getElementById('dockFilterBtn').textContent = t.dockFilter;
+      document.getElementById('dockStampBtn').textContent = t.dockStamp;
+      document.getElementById('dockCopyBtn').textContent = t.dockCopy;
+      document.getElementById('aiDripLabel').textContent = t.aiMagic;
+      document.getElementById('saveBtn').textContent = t.save;
+
+      document.querySelectorAll('#filterRow .pill-btn').forEach(btn => {
+        if (t.filters[btn.dataset.filter]) btn.textContent = t.filters[btn.dataset.filter];
+      });
+      document.querySelectorAll('#stampRow .pill-btn').forEach((btn, idx) => {
+        if (idx < t.stamps.length) {
+          const wasActive = btn.classList.contains('active');
+          btn.dataset.stamp = t.stamps[idx];
+          btn.textContent = t.stampLabels[idx];
+          if (wasActive) state.stamp = t.stamps[idx];
+        }
+      });
+      document.querySelectorAll('.spice-btn').forEach(btn => {
+        if (t.spices[btn.dataset.spice]) btn.textContent = t.spices[btn.dataset.spice];
+      });
+      document.getElementById('diceBtn').textContent = t.dice;
+      headlineInput.placeholder = t.phHeadline;
+      sublineInput.placeholder = t.phSubline;
+      issueInput.placeholder = t.phIssue;
+
+      document.getElementById('exportModalTip').innerHTML = t.exportTip;
+      document.getElementById('copyIgTagBtn').textContent = t.copyIgTag;
+      document.getElementById('closeModalBtn').textContent = t.close;
+      document.getElementById('shareModalBtn').textContent = t.share;
+
+      const curTpl = TEMPLATES.find(tp => tp.id === state.template);
+      if (curTpl) tplNameEl.textContent = state.lang === 'en' ? curTpl.labelEn : curTpl.label;
+
+      if (prevLang !== state.lang) {
+        const prevDef = DEFAULT_COPY[prevLang];
+        const nextDef = DEFAULT_COPY[state.lang];
+        if (!state.hasCustomImage || state.headline === prevDef.h) {
+          state.headline = nextDef.h;
+          state.subline = nextDef.s;
+          state.location = nextDef.l;
+          syncInputs();
+        }
+      }
+      render();
+    }
+
+    document.getElementById('langBtn').addEventListener('click', () => {
+      applyLanguage(state.lang === 'ko' ? 'en' : 'ko');
+    });
 
     function stepTemplate(dir) {
       const idx = TEMPLATES.findIndex(t => t.id === state.template);
@@ -1815,7 +1984,34 @@
     const apiKeyModal = document.getElementById('apiKeyModal');
     const apiKeyInput = document.getElementById('apiKeyInput');
 
-    function buildVisionPrompt(spice) {
+    function buildVisionPrompt(spice, lang = state.lang) {
+      if (lang === 'en') {
+        const toneDescEn = {
+          vibe: 'Editorial Chic: Treat even the most awkward or mundane moment like a high-fashion Vogue/Dazed cover story.',
+          burn: 'Reality Check: Sharp, relatable modern humor about burnout, Monday dread, empty wallets, and chaotic adulting.',
+          roast: 'Playful Roast: Exaggerate tiny funny details (a weird expression, messy background, random prop) with comedic plot twists — never body-shame or be cruel.'
+        }[spice] || 'Witty, punchy magazine cover editor tone';
+
+        return `You are a world-class magazine art director and comedy copywriter.
+Observe the attached photo (situation, expression, background, objects) and output ONLY JSON for the best matching template, filter, and copy.
+Tone: ${toneDescEn}
+
+Allowed template: "editorial", "breaking", "graffiti", "player", "ott", "receipt", "wanted"
+Allowed filter: "auto", "mono", "film", "flash"
+
+Rules:
+1. [HIGHEST PRIORITY SAFETY RULE] If the photo is a memorial/funeral/hospital/solemn scene or features parents/grandparents/elderly family: regardless of selected tone, NEVER joke or trivialize death/aging, avoid "wanted" (DEAD OR ALIVE) and "breaking", and ALWAYS choose "editorial" or "player" with warm, respectful, dignified tribute copy.
+2. For casual everyday photos, selfies, friends, or food: use dramatic buildup with a funny twist or absurdly poetic contrast that makes the viewer laugh in 1 second.
+3. Never use body-shaming, hate, or mean-spirited insults on any photo.
+4. headline: Punchy English magazine headline (3 to 7 words).
+5. subline: Witty or memorable English subline (6 to 12 words).
+6. issue: Short badge text (2 to 12 chars).
+7. location: Short uppercase tag (4 to 14 chars).
+
+Reply ONLY with JSON:
+{"template":"editorial","filter":"auto","headline":"...","subline":"...","issue":"...","location":"..."}`;
+      }
+
       const toneDesc = {
         vibe: '감성충: 찌질하거나 평범한 순간도 하이패션 매거진처럼 과장되게 포장하는 힙한 감성 톤',
         burn: '현실팩폭: 직장인/학생의 현타·피로·통장 잔고·야근 등을 찌르는 나영석 PD 스타일의 촌철살인 톤',
@@ -1866,21 +2062,22 @@
       if (!state.img) return;
       const base64 = getResizedJpegBase64();
       const origLabel = aiDripBtn.innerHTML;
+      const t = I18N[state.lang];
       aiDripBtn.disabled = true;
-      aiDripBtn.textContent = '연결 중...';
+      aiDripBtn.textContent = t.aiLoading;
 
-      let step = '초기화';
+      let step = 'init';
       try {
         let result = null;
         const isLocal = location.hostname === 'localhost' || location.hostname === '127.0.0.1' || location.protocol === 'file:';
 
         if (!isLocal) {
-          step = '서버 연결';
-          showScanningBadge('✨ AI가 사진 분위기 읽는 중...');
+          step = 'proxy';
+          showScanningBadge(t.aiScanning);
           const proxyRes = await fetchWithTimeout('/api/drip', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ imageBase64: base64, spice: state.spice })
+            body: JSON.stringify({ imageBase64: base64, spice: state.spice, lang: state.lang })
           }, 15000);
           if (!proxyRes.ok) {
             const errJson = await proxyRes.json().catch(() => ({}));
@@ -1899,7 +2096,7 @@
             return;
           }
 
-          showScanningBadge('✨ AI가 사진 분위기 읽는 중...');
+          showScanningBadge(t.aiScanning);
           let candidateNames = [];
           const cachedModel = sessionStorage.getItem('bcut_gemini_model');
           if (cachedModel) candidateNames.push(cachedModel);
@@ -2001,7 +2198,7 @@
           syncInputs();
           triggerShutter();
           render();
-          showBadge('✨ AI 맞춤 심폐소생 완료');
+          showBadge(t.aiDone);
         }
       } catch (err) {
         console.error('B-CUT AI Error:', err);
@@ -2227,7 +2424,7 @@
       if (!state.hasCustomImage) return;
       state.panX = 0; state.panY = 0; state.zoom = 1; state.rotation = 0;
       render();
-      showBadge('구도 초기화');
+      showBadge(I18N[state.lang].resetPose);
     });
 
     // Save & Share
@@ -2245,19 +2442,27 @@
       exportModal.classList.add('open');
     });
 
+    document.getElementById('copyIgTagBtn').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText('@bcut.press #BCUT');
+      } catch (_) {}
+      showBadge(I18N[state.lang].copiedIgTag);
+    });
+
     document.getElementById('closeModalBtn').addEventListener('click', () => exportModal.classList.remove('open'));
     document.getElementById('shareModalBtn').addEventListener('click', () => {
       canvas.toBlob(async (blob) => {
         if (!blob) return;
         const file = new File([blob], 'b-cut-magazine.jpg', { type: 'image/jpeg' });
         if (navigator.canShare && navigator.canShare({ files: [file] })) {
-          try { await navigator.share({ files: [file], title: 'B-CUT', text: state.headline }); } catch (_) {}
+          try { await navigator.share({ files: [file], title: 'B-CUT', text: `${state.headline} — @bcut.press #BCUT` }); } catch (_) {}
         } else {
-          showBadge('이미지를 꾹 눌러 저장 후 공유하세요');
+          showBadge(I18N[state.lang].shareFallback);
         }
       }, 'image/jpeg', 0.95);
     });
 
+    applyLanguage(state.lang);
     syncInputs();
     fitStage();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => render());

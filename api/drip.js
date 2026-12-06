@@ -1,4 +1,31 @@
-function buildPrompt(spice) {
+function buildPrompt(spice, lang = 'ko') {
+  if (lang === 'en') {
+    const toneDescEn = {
+      vibe: 'Editorial Chic: Treat even the most awkward or mundane moment like a high-fashion Vogue/Dazed cover story.',
+      burn: 'Reality Check: Sharp, relatable modern humor about burnout, Monday dread, empty wallets, and chaotic adulting.',
+      roast: 'Playful Roast: Exaggerate tiny funny details (a weird expression, messy background, random prop) with comedic plot twists — never body-shame or be cruel.'
+    }[spice] || 'Witty, punchy magazine cover editor tone';
+
+    return `You are a world-class magazine art director and comedy copywriter.
+Observe the attached photo (situation, expression, background, objects) and output ONLY JSON for the best matching template, filter, and copy.
+Tone: ${toneDescEn}
+
+Allowed template: "editorial", "breaking", "graffiti", "player", "ott", "receipt", "wanted"
+Allowed filter: "auto", "mono", "film", "flash"
+
+Rules:
+1. [HIGHEST PRIORITY SAFETY RULE] If the photo is a memorial/funeral/hospital/solemn scene or features parents/grandparents/elderly family: regardless of selected tone, NEVER joke or trivialize death/aging, avoid "wanted" (DEAD OR ALIVE) and "breaking", and ALWAYS choose "editorial" or "player" with warm, respectful, dignified tribute copy.
+2. For casual everyday photos, selfies, friends, or food: use dramatic buildup with a funny twist or absurdly poetic contrast that makes the viewer laugh in 1 second.
+3. Never use body-shaming, hate, or mean-spirited insults on any photo.
+4. headline: Punchy English magazine headline (3 to 7 words).
+5. subline: Witty or memorable English subline (6 to 12 words).
+6. issue: Short badge text (2 to 12 chars, e.g. "EXCLUSIVE", "ISSUE 09", "MAIN CHARACTER", "BREAKING").
+7. location: Short uppercase tag (4 to 14 chars, e.g. "NYC 2026", "RAW ARCHIVE", "02:14 AM").
+
+Reply ONLY with JSON:
+{"template":"editorial","filter":"auto","headline":"...","subline":"...","issue":"...","location":"..."}`;
+  }
+
   const toneDesc = {
     vibe: '감성충: 찌질하거나 평범한 순간도 하이패션 매거진처럼 과장되게 포장하는 힙한 감성 톤',
     burn: '현실팩폭: 직장인/학생의 현타·피로·통장 잔고·야근 등을 찌르는 나영석 PD 스타일의 촌철살인 톤',
@@ -66,7 +93,7 @@ module.exports = async function handler(req, res) {
   }
 
   try {
-    const { imageBase64, spice } = req.body || {};
+    const { imageBase64, spice, lang } = req.body || {};
     if (!imageBase64) {
       return res.status(400).json({ error: 'Missing imageBase64' });
     }
@@ -87,7 +114,7 @@ module.exports = async function handler(req, res) {
         body: JSON.stringify({
           contents: [{
             parts: [
-              { text: buildPrompt(spice) },
+              { text: buildPrompt(spice, lang) },
               { inline_data: { mime_type: 'image/jpeg', data: imageBase64 } }
             ]
           }],
@@ -103,7 +130,7 @@ module.exports = async function handler(req, res) {
           body: JSON.stringify({
             contents: [{
               parts: [
-                { text: buildPrompt(spice) },
+                { text: buildPrompt(spice, lang) },
                 { inline_data: { mime_type: 'image/jpeg', data: imageBase64 } }
               ]
             }],
