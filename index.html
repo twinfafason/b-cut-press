@@ -62,10 +62,14 @@
       align-items: center;
     }
 
-    /* Full-bleed Goofy Pop-Art Backdrop */
+    /* Full-bleed Goofy Pop-Art Backdrop (extends past iOS notch & home indicator) */
     .bg-graffiti-wall {
       position: fixed;
-      inset: 0;
+      top: -40px;
+      left: -20px;
+      right: -20px;
+      bottom: -40px;
+      min-height: 100lvh;
       z-index: 0;
       pointer-events: none;
       background:
