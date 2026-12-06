@@ -786,7 +786,11 @@
         { h: "엄마한테 혼나기 1초 전", s: "상황 파악 완료. 변명 시뮬레이션 가동 중.", i: "위기상황", l: "ALERT" },
         { h: "지각 30분째, 해맑음", s: "미안함이 1도 없는 뻔뻔함의 미학 포착.", i: "지각대장", l: "LATE" },
         { h: "기상 직후 야생미", s: "문명과 타협하지 않은 머리카락의 강렬한 주장.", i: "야생포착", l: "WILD" },
-        { h: "오늘의 시트콤 주인공", s: "예고 없이 시작된 의외의 명장면.", i: "주인공", l: "SITCOM" }
+        { h: "오늘의 시트콤 주인공", s: "예고 없이 시작된 의외의 명장면.", i: "주인공", l: "SITCOM" },
+        { h: "카메라: 저도 당황했습니다", s: "셔터가 눌린 0.01초 뒤 렌즈가 사과문을 발표함.", i: "장비오류", l: "SORRY" },
+        { h: "무슨 생각으로 찍었나", s: "당사자조차 3초간 말을 잇지 못한 미스터리 컷.", i: "미스터리", l: "WHY?" },
+        { h: "초점은 나갔지만 존재감은 만점", s: "흐릿할수록 더 강렬해지는 기묘한 마력.", i: "초점실종", l: "BLURRY" },
+        { h: "A컷은 다음 생에", s: "이번 생은 그냥 이 바이브로 가기로 결정.", i: "포기선언", l: "B-CUT ONLY" }
       ]
     };
 
@@ -813,7 +817,11 @@
         { h: "Q. Explain This Face.", s: "A. Blame the lens. The subject pleads innocent.", i: "CAUGHT", l: "RAW ONLY" },
         { h: "Illegal To Use As PFP", s: "Classified for close friends' group chat only.", i: "TOP SECRET", l: "DO NOT POST" },
         { h: "30 Mins Late, Zero Regret", s: "Caught smiling like nothing happened.", i: "LATE AGAIN", l: "SITCOM" },
-        { h: "Fresh Out Of Bed Energy", s: "Hair that refused to negotiate with civilization.", i: "WILD", l: "UNFILTERED" }
+        { h: "Fresh Out Of Bed Energy", s: "Hair that refused to negotiate with civilization.", i: "WILD", l: "UNFILTERED" },
+        { h: "Even The Camera Panicked", s: "The autofocus officially resigned on this frame.", i: "GLITCH", l: "BLURRY" },
+        { h: "Main Character By Mistake", s: "Nobody planned this shot, yet here we are.", i: "ACCIDENT", l: "RAW" },
+        { h: "A-Cut In The Next Life", s: "Accepting this chaotic energy for the rest of 2026.", i: "NO REGRETS", l: "B-CUT" },
+        { h: "Zero Context Required", s: "Three seconds of staring raises five new questions.", i: "MYSTERY", l: "WHY?" }
       ]
     };
 
@@ -830,18 +838,29 @@
       return (hasKo || isSeoulTz) ? 'ko' : 'en';
     }
 
-    const recentPicks = [];
+    const shuffleBags = {};
+    const lastPickIdx = {};
     function pickFreshDrip(spice) {
       const book = state.lang === 'en' ? DRIP_RECIPES_EN : DRIP_RECIPES_KO;
       const pool = book[spice] || book.vibe;
-      const candidates = pool
-        .map((item, idx) => ({ item, idx }))
-        .filter(({ idx }) => !recentPicks.includes(`${state.lang}:${spice}:${idx}`));
-      const source = candidates.length > 0 ? candidates : pool.map((item, idx) => ({ item, idx }));
-      const chosen = source[Math.floor(Math.random() * source.length)];
-      recentPicks.push(`${state.lang}:${spice}:${chosen.idx}`);
-      if (recentPicks.length > 6) recentPicks.shift();
-      return chosen.item;
+      const key = `${state.lang}:${spice}`;
+
+      if (!shuffleBags[key] || shuffleBags[key].length === 0) {
+        const indices = pool.map((_, i) => i);
+        for (let i = indices.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [indices[i], indices[j]] = [indices[j], indices[i]];
+        }
+        // Avoid immediate repeat across bag boundary
+        if (indices.length > 1 && indices[indices.length - 1] === lastPickIdx[key]) {
+          [indices[0], indices[indices.length - 1]] = [indices[indices.length - 1], indices[0]];
+        }
+        shuffleBags[key] = indices;
+      }
+
+      const chosenIdx = shuffleBags[key].pop();
+      lastPickIdx[key] = chosenIdx;
+      return pool[chosenIdx];
     }
 
     const initialLang = detectInitialLang();
