@@ -2064,7 +2064,13 @@
 
     const fileInput = document.getElementById('fileInput');
     document.getElementById('uploadTrigger').addEventListener('click', () => fileInput.click());
-    emptyDropzone.addEventListener('pointerdown', (e) => e.stopPropagation());
+    let emptySwipeBlockClick = false;
+    emptyDropzone.addEventListener('click', (e) => {
+      if (emptySwipeBlockClick) {
+        e.preventDefault();
+        emptySwipeBlockClick = false;
+      }
+    });
     fileInput.addEventListener('change', (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
@@ -2086,9 +2092,11 @@
       reader.readAsDataURL(file);
     });
 
-    // Multi-touch Pinch-to-Zoom & Rotate + Single-finger Pan + Hold Original
+    // Swipe left/right on screen/stage to switch templates + Pan/Pinch/Hold on uploaded photo
     const activePointers = new Map();
-    let startX = 0, startY = 0, moved = false, held = false, holdTimer = null;
+    let startX = 0, startY = 0, gStartX = 0, gStartY = 0, gStartTime = 0;
+    let savedPanX = 0, savedPanY = 0;
+    let moved = false, held = false, holdTimer = null;
     let initPinchDist = 0, initPinchAngle = 0, initZoom = 1, initRot = 0;
 
     function getPinchMetrics() {
@@ -2101,25 +2109,30 @@
       };
     }
 
-    stageWrap.addEventListener('pointerdown', (e) => {
-      if (!state.hasCustomImage) return;
+    stageAreaEl.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('.tpl-switcher')) return;
       activePointers.set(e.pointerId, e);
-      stageWrap.setPointerCapture(e.pointerId);
-
       if (activePointers.size === 1) {
         moved = false;
         held = false;
-        startX = e.clientX;
-        startY = e.clientY;
-        holdTimer = setTimeout(() => {
-          if (!moved && activePointers.size === 1) {
-            held = true;
-            state.showOriginal = true;
-            showBadge('ORIGINAL B-CUT');
-            render();
-          }
-        }, 220);
-      } else if (activePointers.size === 2) {
+        startX = gStartX = e.clientX;
+        startY = gStartY = e.clientY;
+        gStartTime = Date.now();
+        savedPanX = state.panX;
+        savedPanY = state.panY;
+
+        if (state.hasCustomImage && e.target.closest('#stageWrap')) {
+          stageWrap.setPointerCapture(e.pointerId);
+          holdTimer = setTimeout(() => {
+            if (!moved && activePointers.size === 1) {
+              held = true;
+              state.showOriginal = true;
+              showBadge('ORIGINAL B-CUT');
+              render();
+            }
+          }, 220);
+        }
+      } else if (activePointers.size === 2 && state.hasCustomImage) {
         clearTimeout(holdTimer);
         state.showOriginal = false;
         const m = getPinchMetrics();
@@ -2130,11 +2143,11 @@
       }
     });
 
-    stageWrap.addEventListener('pointermove', (e) => {
+    stageAreaEl.addEventListener('pointermove', (e) => {
       if (!activePointers.has(e.pointerId)) return;
       activePointers.set(e.pointerId, e);
 
-      if (activePointers.size === 2) {
+      if (activePointers.size === 2 && state.hasCustomImage) {
         moved = true;
         const m = getPinchMetrics();
         if (initPinchDist > 10) {
@@ -2145,30 +2158,58 @@
       } else if (activePointers.size === 1) {
         const dx = e.clientX - startX;
         const dy = e.clientY - startY;
-        if (Math.abs(dx) > 4 || Math.abs(dy) > 4) {
+        if (Math.abs(e.clientX - gStartX) > 10 || Math.abs(e.clientY - gStartY) > 10) {
           moved = true;
           clearTimeout(holdTimer);
-          if (state.showOriginal) state.showOriginal = false;
-          state.panX = Math.max(-1.5, Math.min(1.5, state.panX + dx / 180));
-          state.panY = Math.max(-1.5, Math.min(1.5, state.panY + dy / 180));
-          startX = e.clientX;
-          startY = e.clientY;
-          render();
+        }
+        if (state.hasCustomImage && e.target.closest('#stageWrap')) {
+          if (Math.abs(dx) > 4 || Math.abs(dy) > 4) {
+            if (state.showOriginal) state.showOriginal = false;
+            state.panX = Math.max(-1.5, Math.min(1.5, state.panX + dx / 180));
+            state.panY = Math.max(-1.5, Math.min(1.5, state.panY + dy / 180));
+            startX = e.clientX;
+            startY = e.clientY;
+            render();
+          }
         }
       }
     });
 
     const endPointer = (e) => {
+      if (!activePointers.has(e.pointerId)) return;
+      const wasSingle = activePointers.size === 1;
       activePointers.delete(e.pointerId);
       clearTimeout(holdTimer);
+
       if (state.showOriginal) {
         state.showOriginal = false;
         statusBadge.classList.remove('visible');
         render();
+        return;
+      }
+
+      if (wasSingle && !held) {
+        const totalDx = e.clientX - gStartX;
+        const totalDy = e.clientY - gStartY;
+        const dt = Date.now() - gStartTime;
+        const isEmptySwipe = !state.hasCustomImage && Math.abs(totalDx) > 36 && Math.abs(totalDx) > Math.abs(totalDy) * 1.2;
+        const isOutsideCardSwipe = state.hasCustomImage && !e.target.closest('#stageWrap') && Math.abs(totalDx) > 36;
+        const isQuickFlick = state.hasCustomImage && dt < 320 && Math.abs(totalDx) > 55 && Math.abs(totalDx) > Math.abs(totalDy) * 1.5;
+
+        if (isEmptySwipe || isOutsideCardSwipe || isQuickFlick) {
+          if (!state.hasCustomImage) {
+            emptySwipeBlockClick = true;
+            setTimeout(() => { emptySwipeBlockClick = false; }, 120);
+          } else if (isQuickFlick) {
+            state.panX = savedPanX;
+            state.panY = savedPanY;
+          }
+          stepTemplate(totalDx < 0 ? 1 : -1);
+        }
       }
     };
-    stageWrap.addEventListener('pointerup', endPointer);
-    stageWrap.addEventListener('pointercancel', endPointer);
+    stageAreaEl.addEventListener('pointerup', endPointer);
+    stageAreaEl.addEventListener('pointercancel', endPointer);
 
     // Mouse Wheel Zoom on Desktop
     stageWrap.addEventListener('wheel', (e) => {
