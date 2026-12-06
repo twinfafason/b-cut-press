@@ -820,9 +820,14 @@
     function detectInitialLang() {
       const q = new URLSearchParams(location.search).get('lang');
       if (q === 'en' || q === 'ko') return q;
-      const saved = localStorage.getItem('bcut_lang');
+      const saved = localStorage.getItem('bcut_lang_manual');
       if (saved === 'en' || saved === 'ko') return saved;
-      return /^ko/i.test(navigator.language || '') ? 'ko' : 'en';
+      const langs = [navigator.language, ...(navigator.languages || [])].filter(Boolean);
+      const hasKo = langs.some(l => /^ko/i.test(l));
+      const isSeoulTz = (() => {
+        try { return Intl.DateTimeFormat().resolvedOptions().timeZone === 'Asia/Seoul'; } catch (_) { return false; }
+      })();
+      return (hasKo || isSeoulTz) ? 'ko' : 'en';
     }
 
     const recentPicks = [];
@@ -966,10 +971,10 @@
       }
     };
 
-    function applyLanguage(lang) {
+    function applyLanguage(lang, isManual = false) {
       const prevLang = state.lang;
       state.lang = lang === 'en' ? 'en' : 'ko';
-      localStorage.setItem('bcut_lang', state.lang);
+      if (isManual) localStorage.setItem('bcut_lang_manual', state.lang);
       document.documentElement.lang = state.lang;
       const t = I18N[state.lang];
 
@@ -1024,7 +1029,7 @@
     }
 
     document.getElementById('langBtn').addEventListener('click', () => {
-      applyLanguage(state.lang === 'ko' ? 'en' : 'ko');
+      applyLanguage(state.lang === 'ko' ? 'en' : 'ko', true);
     });
 
     function stepTemplate(dir) {
