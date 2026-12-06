@@ -2566,11 +2566,34 @@ Reply ONLY with JSON (include 2 photo-specific alt captions per tone in "variant
     const exportModal = document.getElementById('exportModal');
     const exportImg = document.getElementById('exportImg');
 
-    document.getElementById('saveBtn').addEventListener('click', () => {
+    document.getElementById('saveBtn').addEventListener('click', async () => {
+      const filename = `b-cut-${Date.now()}.jpg`;
       const dataUrl = canvas.toDataURL('image/jpeg', 0.95);
+
+      if (typeof window.showSaveFilePicker === 'function') {
+        try {
+          const handle = await window.showSaveFilePicker({
+            id: 'bcut-export',
+            startIn: 'downloads',
+            suggestedName: filename,
+            types: [{ description: 'JPEG Image', accept: { 'image/jpeg': ['.jpg', '.jpeg'] } }]
+          });
+          const res = await fetch(dataUrl);
+          const blob = await res.blob();
+          const writable = await handle.createWritable();
+          await writable.write(blob);
+          await writable.close();
+          exportImg.src = dataUrl;
+          exportModal.classList.add('open');
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+
       const a = document.createElement('a');
       a.href = dataUrl;
-      a.download = `b-cut-${Date.now()}.jpg`;
+      a.download = filename;
       a.click();
 
       exportImg.src = dataUrl;
