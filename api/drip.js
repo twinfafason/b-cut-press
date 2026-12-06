@@ -13,8 +13,9 @@ function buildPrompt(spice, lang = 'ko', avoidHeadlines = []) {
 Observe the attached photo (situation, expression, background, objects) and output ONLY JSON for the best matching template, filter, and copy.
 Tone: ${toneDescEn}
 
-Allowed template: "editorial", "breaking", "graffiti", "player", "ott", "receipt", "wanted"
+Allowed template: "editorial", "time", "national", "wanted", "secret", "polaroid", "breaking", "graffiti", "player", "ott", "receipt"
 Allowed filter: "auto", "mono", "film", "flash"
+Allowed theme: "classic", "cream", "crimson", "acid", "cobalt"
 
 Rules:
 1. [HIGHEST PRIORITY SAFETY RULE] If the photo is a memorial/funeral/hospital/solemn scene or features parents/grandparents/elderly family: regardless of selected tone, NEVER joke or trivialize death/aging, avoid "wanted" (DEAD OR ALIVE) and "breaking", and ALWAYS choose "editorial" or "player" with warm, respectful, dignified tribute copy.
@@ -27,7 +28,7 @@ Rules:
 8. location: Short uppercase tag (4 to 14 chars, e.g. "NYC 2026", "RAW ARCHIVE", "02:14 AM").
 
 Reply ONLY with JSON (include 2 photo-specific alt captions per tone in "variants" so the user can shuffle without repeating):${avoidList ? `\nCRITICAL: Do NOT reuse or paraphrase these already-shown headlines; invent a completely fresh angle: ${avoidList}` : ''}
-{"template":"editorial","filter":"auto","headline":"...","subline":"...","issue":"...","location":"...","variants":{"vibe":[{"h":"...","s":"...","i":"...","l":"..."},{"h":"...","s":"...","i":"...","l":"..."}],"burn":[{"h":"...","s":"...","i":"...","l":"..."},{"h":"...","s":"...","i":"...","l":"..."}],"roast":[{"h":"...","s":"...","i":"...","l":"..."},{"h":"...","s":"...","i":"...","l":"..."}]}}`;
+{"template":"editorial","theme":"classic","filter":"auto","headline":"...","subline":"...","issue":"...","location":"...","variants":{"vibe":[{"h":"...","s":"...","i":"...","l":"..."},{"h":"...","s":"...","i":"...","l":"..."}],"burn":[{"h":"...","s":"...","i":"...","l":"..."},{"h":"...","s":"...","i":"...","l":"..."}],"roast":[{"h":"...","s":"...","i":"...","l":"..."},{"h":"...","s":"...","i":"...","l":"..."}]}}`;
   }
 
   const toneDesc = {
@@ -40,8 +41,9 @@ Reply ONLY with JSON (include 2 photo-specific alt captions per tone in "variant
 첨부된 사진 속 상황, 표정, 배경, 사물을 관찰해서 아래 톤에 가장 잘 어울리는 템플릿·필터·카피를 JSON으로만 출력해라.
 톤: ${toneDesc}
 
-선택 가능한 template: "editorial", "breaking", "graffiti", "player", "ott", "receipt", "wanted"
+선택 가능한 template: "editorial", "time", "national", "wanted", "secret", "polaroid", "breaking", "graffiti", "player", "ott", "receipt"
 선택 가능한 filter: "auto", "mono", "film", "flash"
+선택 가능한 theme: "classic", "cream", "crimson", "acid", "cobalt"
 
 규칙:
 1. [최우선 안전 규칙] 사진이 영정사진·추모·장례·병원·엄숙한 분위기이거나 부모님/조부모님/어르신이 나온 경우: 선택된 톤과 무관하게 절대 장난치거나 죽음/노화를 희화화하지 말고, "wanted"(DEAD OR ALIVE)나 "breaking" 템플릿을 피하며, 반드시 "editorial" 또는 "player"로 따뜻하고 품격 있는 존중/기억의 문구만 작성해라.
@@ -57,7 +59,7 @@ Reply ONLY with JSON (include 2 photo-specific alt captions per tone in "variant
 8. location: 4~12자 영문/숫자 태그 (예: "SEOUL 2026", "RAW ONLY", "02:14 AM").
 
 반드시 JSON으로만 답해 (유저가 랜덤/톤 버튼을 누를 때 이 사진에 딱 맞는 다른 문구도 바로 볼 수 있도록 "variants"에 각 톤별 2개씩 추가해라):${avoidList ? `\n중요: 이미 나온 다음 헤드라인과 겹치거나 비슷한 말장난은 절대 쓰지 말고 완전히 새로운 관점/단어로 작성해: ${avoidList}` : ''}
-{"template":"editorial","filter":"auto","headline":"...","subline":"...","issue":"...","location":"...","variants":{"vibe":[{"h":"...","s":"...","i":"...","l":"..."},{"h":"...","s":"...","i":"...","l":"..."}],"burn":[{"h":"...","s":"...","i":"...","l":"..."},{"h":"...","s":"...","i":"...","l":"..."}],"roast":[{"h":"...","s":"...","i":"...","l":"..."},{"h":"...","s":"...","i":"...","l":"..."}]}}`;
+{"template":"editorial","theme":"classic","filter":"auto","headline":"...","subline":"...","issue":"...","location":"...","variants":{"vibe":[{"h":"...","s":"...","i":"...","l":"..."},{"h":"...","s":"...","i":"...","l":"..."}],"burn":[{"h":"...","s":"...","i":"...","l":"..."},{"h":"...","s":"...","i":"...","l":"..."}],"roast":[{"h":"...","s":"...","i":"...","l":"..."},{"h":"...","s":"...","i":"...","l":"..."}]}}`;
 }
 
 async function getCandidateModels(apiKey) {
