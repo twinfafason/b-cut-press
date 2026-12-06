@@ -18,7 +18,7 @@
   <!-- Pretendard + Gmarket Sans + MaruBuri + Google Fonts -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <link rel="stylesheet" href="https://hangeul.pstatic.net/hangeul_static/css/maru-buri.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gowun+Batang:wght@400;700&family=Instrument+Serif:ital@0;1&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gowun+Batang:wght@400;700&family=Instrument+Serif:ital@0;1&family=Permanent+Marker&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <style>
     @font-face {
       font-family: 'GmarketSansBold';
@@ -77,30 +77,24 @@
       gap: 8px;
     }
 
-    /* Outer Street Stencil Background (Option A) */
+    /* Outer Street Graffiti Background (Option B) */
     .bg-stencil-layer {
       position: fixed;
       inset: 0;
       overflow: hidden;
       pointer-events: none;
       z-index: 0;
+      background:
+        radial-gradient(circle at 14% 16%, rgba(229, 255, 79, 0.22), transparent 45%),
+        radial-gradient(circle at 86% 80%, rgba(255, 59, 48, 0.24), transparent 46%),
+        #09090c;
     }
-    .stencil-word {
+    .graffiti-tag {
       position: absolute;
-      font-family: 'Space Mono', monospace;
-      font-weight: 700;
-      color: rgba(255, 255, 255, 0.065);
-      white-space: nowrap;
+      font-family: 'Permanent Marker', cursive;
       user-select: none;
-      letter-spacing: 0.08em;
-    }
-    .stencil-cross {
-      position: absolute;
-      font-family: 'Space Mono', monospace;
-      font-size: 13px;
-      font-weight: 700;
-      color: rgba(229, 255, 79, 0.35);
-      user-select: none;
+      pointer-events: none;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.65);
     }
 
     /* Header */
@@ -613,13 +607,12 @@
 </head>
 <body>
   <div class="bg-stencil-layer" aria-hidden="true">
-    <div class="stencil-word" style="top:6%; left:-6%; font-size:58px; transform:rotate(-12deg);">NO A-CUTS</div>
-    <div class="stencil-word" style="top:44%; right:-10%; font-size:50px; transform:rotate(-12deg);">RAW // B-CUT</div>
-    <div class="stencil-word" style="bottom:10%; left:-4%; font-size:54px; transform:rotate(-12deg);">REJECTED 26</div>
-    <div class="stencil-cross" style="top:18px; left:16px;">+</div>
-    <div class="stencil-cross" style="top:18px; right:16px;">+</div>
-    <div class="stencil-cross" style="bottom:18px; left:16px;">+</div>
-    <div class="stencil-cross" style="bottom:18px; right:16px;">+</div>
+    <div class="graffiti-tag" style="top:5%; right:-3%; font-size:48px; color:rgba(229,255,79,0.40); transform:rotate(11deg);">B-CUT!</div>
+    <div class="graffiti-tag" style="top:42%; left:-4%; font-size:42px; color:rgba(255,59,48,0.44); transform:rotate(-16deg);">RAW!!</div>
+    <div class="graffiti-tag" style="bottom:14%; right:2%; font-size:36px; color:rgba(255,255,255,0.26); transform:rotate(-8deg);">NO FILTER</div>
+    <svg style="position:absolute; top:20%; left:8px; opacity:0.65;" width="42" height="42" viewBox="0 0 40 40" fill="none" stroke="#e5ff4f" stroke-width="2.8" stroke-linecap="round">
+      <path d="M6 10 C18 8, 24 18, 28 30 M20 26 L28 31 L33 22"/>
+    </svg>
   </div>
   <div class="app-shell">
     <!-- Clean Top Bar -->
@@ -868,6 +861,8 @@
       ratio: '4:5',
       img: null,
       hasCustomImage: false,
+      userPickedTemplate: false,
+      userPickedFilter: false,
       diagnosis: '조도 실종 사건 · 심폐소생 96%',
       panX: 0,
       panY: 0,
@@ -1022,39 +1017,106 @@
       img.src = off.toDataURL();
     }
 
+    // Cross-platform pixel-level filter & blur cache (works 100% on iOS Safari where ctx.filter is ignored)
+    let filterCacheKey = '';
+    let filterCacheCanvas = null;
+    let blurCacheSrc = '';
+    let blurCacheCanvas = null;
+
+    function getBlurredSource(img) {
+      if (blurCacheSrc === img.src && blurCacheCanvas) return blurCacheCanvas;
+      const small = document.createElement('canvas');
+      small.width = 24;
+      small.height = 30;
+      const sctx = small.getContext('2d');
+      sctx.drawImage(img, 0, 0, 24, 30);
+      blurCacheSrc = img.src;
+      blurCacheCanvas = small;
+      return small;
+    }
+
+    function getFilteredSource(img, filterName) {
+      if (!filterName || filterName === 'none') return img;
+      const key = `${img.src.slice(0, 64)}:${img.width}x${img.height}:${filterName}`;
+      if (filterCacheKey === key && filterCacheCanvas) return filterCacheCanvas;
+
+      const maxDim = 1080;
+      const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+      const w = Math.max(1, Math.round(img.width * scale));
+      const h = Math.max(1, Math.round(img.height * scale));
+
+      const off = document.createElement('canvas');
+      off.width = w;
+      off.height = h;
+      const octx = off.getContext('2d');
+      octx.drawImage(img, 0, 0, w, h);
+
+      const imgData = octx.getImageData(0, 0, w, h);
+      const d = imgData.data;
+
+      for (let i = 0; i < d.length; i += 4) {
+        let r = d[i], g = d[i + 1], b = d[i + 2];
+
+        if (filterName === 'mono') {
+          let lum = 0.299 * r + 0.587 * g + 0.114 * b;
+          lum = (lum - 128) * 1.32 + 124;
+          r = g = b = Math.max(0, Math.min(255, lum));
+        } else if (filterName === 'auto') {
+          r = (r - 128) * 1.28 + 122;
+          g = (g - 128) * 1.28 + 122;
+          b = (b - 128) * 1.28 + 122;
+          const avg = (r + g + b) / 3;
+          r = avg + (r - avg) * 1.15;
+          g = avg + (g - avg) * 1.15;
+          b = avg + (b - avg) * 1.15;
+        } else if (filterName === 'film') {
+          r = (r - 128) * 1.15 + 128 + 10;
+          g = (g - 128) * 1.12 + 128 + 4;
+          b = (b - 128) * 1.10 + 128 - 10;
+          const avg = (r + g + b) / 3;
+          r = avg + (r - avg) * 0.84;
+          g = avg + (g - avg) * 0.84;
+          b = avg + (b - avg) * 0.84;
+        } else if (filterName === 'flash') {
+          r = (r - 128) * 1.36 + 136;
+          g = (g - 128) * 1.36 + 136;
+          b = (b - 128) * 1.36 + 136;
+          const avg = (r + g + b) / 3;
+          r = avg + (r - avg) * 1.18;
+          g = avg + (g - avg) * 1.18;
+          b = avg + (b - avg) * 1.18;
+        }
+
+        d[i] = Math.max(0, Math.min(255, r));
+        d[i + 1] = Math.max(0, Math.min(255, g));
+        d[i + 2] = Math.max(0, Math.min(255, b));
+      }
+
+      octx.putImageData(imgData, 0, 0);
+      filterCacheKey = key;
+      filterCacheCanvas = off;
+      return off;
+    }
+
     function drawCoverImage(img, targetW, targetH, padX = 0, padTop = 0, padBottom = 0, ignoreFilter = false) {
+      const srcImg = ignoreFilter ? img : getFilteredSource(img, state.filter);
       const boxW = targetW - padX * 2;
       const boxH = targetH - padTop - padBottom;
-      const imgRatio = img.width / img.height;
+      const imgRatio = srcImg.width / srcImg.height;
       const boxRatio = boxW / boxH;
 
-      let sx = 0, sy = 0, sw = img.width, sh = img.height;
+      let sx = 0, sy = 0, sw = srcImg.width, sh = srcImg.height;
       if (imgRatio > boxRatio) {
-        sw = img.height * boxRatio;
-        const maxOffset = (img.width - sw) / 2;
+        sw = srcImg.height * boxRatio;
+        const maxOffset = (srcImg.width - sw) / 2;
         sx = maxOffset - state.panX * maxOffset;
       } else {
-        sh = img.width / boxRatio;
-        const maxOffset = (img.height - sh) / 2;
+        sh = srcImg.width / boxRatio;
+        const maxOffset = (srcImg.height - sh) / 2;
         sy = maxOffset - state.panY * maxOffset;
       }
 
-      ctx.save();
-      if (!ignoreFilter) {
-        if (state.filter === 'auto') {
-          ctx.filter = 'contrast(1.32) saturate(1.18) brightness(0.92)';
-        } else if (state.filter === 'mono') {
-          ctx.filter = 'grayscale(100%) contrast(1.32) brightness(0.94)';
-        } else if (state.filter === 'film') {
-          ctx.filter = 'contrast(1.18) saturate(0.84) sepia(0.18)';
-        } else if (state.filter === 'flash') {
-          ctx.filter = 'contrast(1.38) brightness(1.08) saturate(1.22)';
-        } else {
-          ctx.filter = 'none';
-        }
-      }
-      ctx.drawImage(img, sx, sy, sw, sh, padX, padTop, boxW, boxH);
-      ctx.restore();
+      ctx.drawImage(srcImg, sx, sy, sw, sh, padX, padTop, boxW, boxH);
 
       // Dramatic vignette & film grain so Before vs After pops unmistakably
       if (!ignoreFilter && state.filter !== 'none') {
@@ -1338,13 +1400,15 @@
       }
 
       else if (state.template === 'player') {
-        // Spotify / Apple Music Now Playing Album Cover
+        // Spotify / Apple Music Now Playing Album Cover (iOS-safe hardware blur)
+        const blurred = getBlurredSource(state.img);
         ctx.save();
-        ctx.filter = 'blur(46px) brightness(0.45) saturate(1.4)';
-        ctx.drawImage(state.img, -80, -80, W + 160, H + 160);
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+        ctx.drawImage(blurred, -40, -40, W + 80, H + 80);
         ctx.restore();
 
-        ctx.fillStyle = 'rgba(10, 10, 14, 0.42)';
+        ctx.fillStyle = 'rgba(10, 10, 14, 0.58)';
         ctx.fillRect(0, 0, W, H);
 
         // Top player bar
@@ -1500,25 +1564,23 @@
         ctx.fillStyle = '#555555';
         ctx.fillText(`ORDER #2026-1206  ·  ${state.issue}`, W / 2, ry + 114);
 
-        // Photo printed in crisp high-contrast monochrome
+        // Photo printed in crisp high-contrast monochrome (iOS-safe pixel filter)
         const px = rx + 48;
         const py = ry + 144;
         const pw = rw - 96;
         const ph = H === 1350 ? 500 : 860;
-        ctx.save();
-        ctx.filter = 'grayscale(100%) contrast(1.38) brightness(1.02)';
-        const imgRatio = state.img.width / state.img.height;
+        const monoImg = getFilteredSource(state.img, 'mono');
+        const imgRatio = monoImg.width / monoImg.height;
         const boxRatio = pw / ph;
-        let sx = 0, sy = 0, sw = state.img.width, sh = state.img.height;
+        let sx = 0, sy = 0, sw = monoImg.width, sh = monoImg.height;
         if (imgRatio > boxRatio) {
-          sw = state.img.height * boxRatio;
-          sx = (state.img.width - sw) / 2 - state.panX * ((state.img.width - sw) / 2);
+          sw = monoImg.height * boxRatio;
+          sx = (monoImg.width - sw) / 2 - state.panX * ((monoImg.width - sw) / 2);
         } else {
-          sh = state.img.width / boxRatio;
-          sy = (state.img.height - sh) / 2 - state.panY * ((state.img.height - sh) / 2);
+          sh = monoImg.width / boxRatio;
+          sy = (monoImg.height - sh) / 2 - state.panY * ((monoImg.height - sh) / 2);
         }
-        ctx.drawImage(state.img, sx, sy, sw, sh, px, py, pw, ph);
-        ctx.restore();
+        ctx.drawImage(monoImg, sx, sy, sw, sh, px, py, pw, ph);
 
         // Dashed Divider
         const divY = py + ph + 44;
@@ -1783,6 +1845,7 @@
         document.querySelectorAll('#templateRow .pill-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         state.template = btn.dataset.tpl;
+        state.userPickedTemplate = true;
         render();
       });
     });
@@ -1792,6 +1855,7 @@
         document.querySelectorAll('#filterRow .pill-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         state.filter = btn.dataset.filter;
+        state.userPickedFilter = true;
         render();
       });
     });
@@ -1883,16 +1947,16 @@
 {"template":"editorial","filter":"auto","headline":"...","subline":"...","issue":"...","location":"..."}`;
     }
 
-    function applyTemplateAndFilter(tpl, flt) {
+    function applyTemplateAndFilter(tpl, flt, respectUserChoice = false) {
       const validTpls = ['editorial', 'breaking', 'graffiti', 'player', 'ott', 'receipt', 'wanted'];
       const validFlts = ['auto', 'mono', 'film', 'flash', 'none'];
-      if (tpl && validTpls.includes(tpl)) {
+      if (tpl && validTpls.includes(tpl) && (!respectUserChoice || !state.userPickedTemplate)) {
         state.template = tpl;
         document.querySelectorAll('#templateRow .pill-btn').forEach(b => {
           b.classList.toggle('active', b.dataset.tpl === tpl);
         });
       }
-      if (flt && validFlts.includes(flt)) {
+      if (flt && validFlts.includes(flt) && (!respectUserChoice || !state.userPickedFilter)) {
         state.filter = flt;
         document.querySelectorAll('#filterRow .pill-btn').forEach(b => {
           b.classList.toggle('active', b.dataset.filter === flt);
@@ -2068,7 +2132,7 @@
         }
 
         if (result && result.headline) {
-          applyTemplateAndFilter(result.template, result.filter);
+          applyTemplateAndFilter(result.template, result.filter, silentIfNoKey);
           state.headline = result.headline;
           state.subline = result.subline || state.subline;
           state.issue = result.issue || state.issue;
