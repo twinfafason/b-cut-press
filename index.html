@@ -770,7 +770,8 @@
       { id: 'graffiti', label: '스트릿 그래피티', labelEn: 'Street Graffiti' },
       { id: 'player', label: '지금 재생 중', labelEn: 'Now Playing' },
       { id: 'ott', label: 'OTT 오늘의 1위', labelEn: 'Top #1 Streaming' },
-      { id: 'receipt', label: '인생 영수증', labelEn: 'Life Receipt' }
+      { id: 'receipt', label: '인생 영수증', labelEn: 'Life Receipt' },
+      { id: 'newspaper', label: '일간지 1면 특종', labelEn: 'Front Page News' }
     ];
 
     const THEMES = {
@@ -2190,6 +2191,66 @@
         ctx.fillText(`${state.issue} · ${state.location}`, px + pw - 40, py + ph - 32);
       }
 
+      else if (state.template === 'newspaper') {
+        const th = THEMES[state.theme] || THEMES.classic;
+        const isDark = state.theme === 'acid' || state.theme === 'cobalt' || state.theme === 'crimson';
+        const paperCol = isDark ? th.paper : (state.theme === 'cream' ? '#efe7d6' : '#f2ede2');
+        const inkCol = isDark ? '#f4f4f5' : '#141414';
+        const accentCol = state.theme === 'classic' ? '#b91c1c' : th.accent;
+
+        ctx.fillStyle = paperCol;
+        ctx.fillRect(0, 0, W, H);
+
+        // Newspaper masthead
+        ctx.fillStyle = inkCol;
+        ctx.font = '400 76px "Instrument Serif", serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('THE B-CUT TIMES', W / 2, 118);
+
+        ctx.strokeStyle = inkCol;
+        ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.moveTo(48, 140); ctx.lineTo(W - 48, 140); ctx.stroke();
+        ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(48, 148); ctx.lineTo(W - 48, 148); ctx.stroke();
+
+        ctx.font = '700 18px "Space Mono", monospace';
+        ctx.textAlign = 'left';
+        ctx.fillText(`EXTRA · ${state.issue}`, 52, 176);
+        ctx.textAlign = 'right';
+        ctx.fillText(`${state.location} · PRICE ₩0`, W - 52, 176);
+
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(48, 192); ctx.lineTo(W - 48, 192); ctx.stroke();
+
+        // Bold front-page headline above photo
+        ctx.fillStyle = accentCol;
+        ctx.font = '800 54px "Pretendard", sans-serif';
+        const usedH = wrapText(state.headline, W / 2, 260, W - 110, 64, 'center');
+
+        // Newsprint photo frame
+        const photoY = 260 + usedH + 14;
+        const photoH = H - photoY - 190;
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(52, photoY, W - 104, photoH);
+        ctx.clip();
+        drawCoverImage(state.img, W, H, 52, photoY, H - (photoY + photoH), false, !isDark && state.filter === 'none' ? false : false);
+        ctx.restore();
+        ctx.strokeStyle = inkCol;
+        ctx.lineWidth = 3;
+        ctx.strokeRect(52, photoY, W - 104, photoH);
+
+        // Subline & footer
+        ctx.fillStyle = inkCol;
+        ctx.font = '500 26px "Pretendard", sans-serif';
+        wrapText(state.subline, 54, H - 140, W - 108, 36, 'left');
+
+        ctx.fillStyle = isDark ? 'rgba(255,255,255,0.5)' : 'rgba(20,20,20,0.55)';
+        ctx.font = '700 16px "Space Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText('SPECIAL EDITION  ·  B-CUT.PRESS', W / 2, H - 36);
+      }
+
       // Apply global theme tint & accent hairline when a non-classic theme is active
       const activeTheme = THEMES[state.theme];
       if (activeTheme && activeTheme.id !== 'classic') {
@@ -2329,7 +2390,7 @@
 Observe the attached photo (situation, expression, background, objects) and output ONLY JSON for the best matching template, filter, and copy.
 Tone: ${toneDescEn}
 
-Allowed template: "editorial", "time", "national", "wanted", "secret", "polaroid", "breaking", "graffiti", "player", "ott", "receipt"
+Allowed template: "editorial", "time", "national", "wanted", "secret", "polaroid", "breaking", "graffiti", "player", "ott", "receipt", "newspaper"
 Allowed filter: "auto", "mono", "film", "flash"
 Allowed theme: "classic", "cream", "crimson", "acid", "cobalt"
 
@@ -2357,7 +2418,7 @@ Reply ONLY with JSON (include 2 photo-specific alt captions per tone in "variant
 첨부된 사진 속 상황, 표정, 배경, 사물을 관찰해서 아래 톤에 가장 잘 어울리는 템플릿·필터·카피를 JSON으로만 출력해라.
 톤: ${toneDesc}
 
-선택 가능한 template: "editorial", "time", "national", "wanted", "secret", "polaroid", "breaking", "graffiti", "player", "ott", "receipt"
+선택 가능한 template: "editorial", "time", "national", "wanted", "secret", "polaroid", "breaking", "graffiti", "player", "ott", "receipt", "newspaper"
 선택 가능한 filter: "auto", "mono", "film", "flash"
 선택 가능한 theme: "classic", "cream", "crimson", "acid", "cobalt"
 

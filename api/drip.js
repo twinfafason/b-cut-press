@@ -13,7 +13,7 @@ function buildPrompt(spice, lang = 'ko', avoidHeadlines = []) {
 Observe the attached photo (situation, expression, background, objects) and output ONLY JSON for the best matching template, filter, and copy.
 Tone: ${toneDescEn}
 
-Allowed template: "editorial", "time", "national", "wanted", "secret", "polaroid", "breaking", "graffiti", "player", "ott", "receipt"
+Allowed template: "editorial", "time", "national", "wanted", "secret", "polaroid", "breaking", "graffiti", "player", "ott", "receipt", "newspaper"
 Allowed filter: "auto", "mono", "film", "flash"
 Allowed theme: "classic", "cream", "crimson", "acid", "cobalt"
 
@@ -41,7 +41,7 @@ Reply ONLY with JSON (include 2 photo-specific alt captions per tone in "variant
 첨부된 사진 속 상황, 표정, 배경, 사물을 관찰해서 아래 톤에 가장 잘 어울리는 템플릿·필터·카피를 JSON으로만 출력해라.
 톤: ${toneDesc}
 
-선택 가능한 template: "editorial", "time", "national", "wanted", "secret", "polaroid", "breaking", "graffiti", "player", "ott", "receipt"
+선택 가능한 template: "editorial", "time", "national", "wanted", "secret", "polaroid", "breaking", "graffiti", "player", "ott", "receipt", "newspaper"
 선택 가능한 filter: "auto", "mono", "film", "flash"
 선택 가능한 theme: "classic", "cream", "crimson", "acid", "cobalt"
 
