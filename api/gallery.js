@@ -12,6 +12,14 @@ function cleanText(val, maxLen) {
     .slice(0, maxLen);
 }
 
+function buildAuthHeaders(key, extra = {}) {
+  const headers = { apikey: key, ...extra };
+  if (key.startsWith('eyJ')) {
+    headers.Authorization = `Bearer ${key}`;
+  }
+  return headers;
+}
+
 module.exports = async function handler(req, res) {
   const { url, key, configured } = getSupabaseConfig();
 
@@ -22,13 +30,11 @@ module.exports = async function handler(req, res) {
     try {
       const endpoint = `${url}/rest/v1/witcut_salon?select=id,author,note,template,image_url,created_at&approved=eq.true&order=created_at.desc&limit=36`;
       const upstream = await fetch(endpoint, {
-        headers: {
-          apikey: key,
-          Authorization: `Bearer ${key}`
-        }
+        headers: buildAuthHeaders(key)
       });
       if (!upstream.ok) {
-        return res.status(200).json({ configured: true, items: [], error: 'Query failed' });
+        const errText = await upstream.text().catch(() => '');
+        return res.status(200).json({ configured: true, items: [], error: `Query failed (${upstream.status})`, detail: errText.slice(0, 120) });
       }
       const rows = await upstream.json();
       return res.status(200).json({ configured: true, items: Array.isArray(rows) ? rows : [] });
@@ -63,12 +69,10 @@ module.exports = async function handler(req, res) {
             const uploadEndpoint = `${url}/storage/v1/object/salon/${fileName}`;
             const upRes = await fetch(uploadEndpoint, {
               method: 'POST',
-              headers: {
-                apikey: key,
-                Authorization: `Bearer ${key}`,
+              headers: buildAuthHeaders(key, {
                 'Content-Type': `image/${ext === 'jpg' ? 'jpeg' : ext}`,
                 'x-upsert': 'false'
-              },
+              }),
               body: buf
             });
             if (upRes.ok) {
@@ -80,12 +84,10 @@ module.exports = async function handler(req, res) {
 
       const insertRes = await fetch(`${url}/rest/v1/witcut_salon`, {
         method: 'POST',
-        headers: {
-          apikey: key,
-          Authorization: `Bearer ${key}`,
+        headers: buildAuthHeaders(key, {
           'Content-Type': 'application/json',
           Prefer: 'return=representation'
-        },
+        }),
         body: JSON.stringify({
           author: cleanAuthor,
           note: cleanNote,

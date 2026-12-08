@@ -19,6 +19,14 @@ function base64ToUint8Array(b64) {
   return bytes;
 }
 
+function buildAuthHeaders(key, extra = {}) {
+  const headers = { apikey: key, ...extra };
+  if (key.startsWith('eyJ')) {
+    headers.Authorization = `Bearer ${key}`;
+  }
+  return headers;
+}
+
 export async function onRequestGet(context) {
   const { url, key, configured } = getSupabaseConfig(context.env || {});
   if (!configured) {
@@ -30,7 +38,7 @@ export async function onRequestGet(context) {
   try {
     const endpoint = `${url}/rest/v1/witcut_salon?select=id,author,note,template,image_url,created_at&approved=eq.true&order=created_at.desc&limit=36`;
     const upstream = await fetch(endpoint, {
-      headers: { apikey: key, Authorization: `Bearer ${key}` }
+      headers: buildAuthHeaders(key)
     });
     if (!upstream.ok) {
       return new Response(JSON.stringify({ configured: true, items: [] }), {
@@ -84,12 +92,10 @@ export async function onRequestPost(context) {
           const uploadEndpoint = `${url}/storage/v1/object/salon/${fileName}`;
           const upRes = await fetch(uploadEndpoint, {
             method: 'POST',
-            headers: {
-              apikey: key,
-              Authorization: `Bearer ${key}`,
+            headers: buildAuthHeaders(key, {
               'Content-Type': `image/${ext === 'jpg' ? 'jpeg' : ext}`,
               'x-upsert': 'false'
-            },
+            }),
             body: bytes
           });
           if (upRes.ok) {
@@ -101,12 +107,10 @@ export async function onRequestPost(context) {
 
     const insertRes = await fetch(`${url}/rest/v1/witcut_salon`, {
       method: 'POST',
-      headers: {
-        apikey: key,
-        Authorization: `Bearer ${key}`,
+      headers: buildAuthHeaders(key, {
         'Content-Type': 'application/json',
         Prefer: 'return=representation'
-      },
+      }),
       body: JSON.stringify({
         author: cleanAuthor,
         note: cleanNote,
