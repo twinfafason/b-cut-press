@@ -335,6 +335,7 @@
 
     .thumb-item {
       flex: 0 0 auto;
+      min-width: 56px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -368,7 +369,7 @@
 
     .thumb-label {
       font-family: 'Cormorant Garamond', 'Pretendard', serif;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 500;
       letter-spacing: 0.03em;
       color: rgba(236, 228, 213, 0.62);
@@ -681,7 +682,7 @@
           </svg>
         </button>
         <button class="top-lang-btn" id="langBtn" title="Switch Language">KR</button>
-        <span class="tpl-counter" id="tplCounter">01 / 12</span>
+        <span class="tpl-counter" id="tplCounter">01 / 20</span>
         <input type="file" id="fileInput" accept="image/*" />
       </div>
     </header>
@@ -822,26 +823,26 @@
 
   <script>
     const TEMPLATES = [
-      { id: 'bridgerton',   label: '레이스',      labelEn: 'Lace' },
-      { id: 'editorial',    label: 'VOGUE',      labelEn: 'VOGUE' },
-      { id: 'louvre',       label: '루브르',      labelEn: 'Louvre' },
-      { id: 'mfa',          label: '모던 미술관',  labelEn: 'MFA Modern' },
-      { id: 'orsay',        label: '오르세',      labelEn: 'Orsay' },
-      { id: 'stainedglass', label: '스테인드',    labelEn: 'Glass' },
-      { id: 'illuminated',  label: '수도원',      labelEn: 'Abbey' },
-      { id: 'atelier',      label: '아틀리에',    labelEn: 'Atelier' },
-      { id: 'receipt',      label: '영수증',      labelEn: 'Receipt' },
-      { id: 'time',         label: 'TIME',       labelEn: 'TIME' },
-      { id: 'polaroid',     label: '폴라로이드',  labelEn: 'Polaroid' },
-      { id: 'newspaper',    label: '신문 1면',    labelEn: 'Times' },
-      { id: 'moma',         label: 'MoMA 뉴욕',   labelEn: 'MoMA' },
-      { id: 'guggenheim',   label: '구겐하임',    labelEn: 'Guggenheim' },
-      { id: 'kinfolk',      label: '킨포크',      labelEn: 'Kinfolk' },
-      { id: 'film35',       label: '35mm 필름',   labelEn: 'Film 35' },
-      { id: 'postcard',     label: '파리 엽서',   labelEn: 'Postcard' },
-      { id: 'botanical',    label: '보태니컬',    labelEn: 'Botanical' },
-      { id: 'vinyl',        label: 'LP 바이닐',   labelEn: 'Vinyl LP' },
-      { id: 'cinema',       label: '시네마',      labelEn: 'Cinema' }
+      { id: 'bridgerton',   label: 'Dentelle',      labelEn: 'Dentelle' },
+      { id: 'editorial',    label: 'Couture',       labelEn: 'Couture' },
+      { id: 'louvre',       label: 'Cartouche',     labelEn: 'Cartouche' },
+      { id: 'mfa',          label: 'Passe-partout', labelEn: 'Passe-partout' },
+      { id: 'orsay',        label: 'Loggia',        labelEn: 'Loggia' },
+      { id: 'stainedglass', label: 'Vitrail',       labelEn: 'Vitrail' },
+      { id: 'illuminated',  label: 'Codex',         labelEn: 'Codex' },
+      { id: 'atelier',      label: 'Atelier',       labelEn: 'Atelier' },
+      { id: 'receipt',      label: 'Brasserie',     labelEn: 'Brasserie' },
+      { id: 'time',         label: 'À la Une',      labelEn: 'À la Une' },
+      { id: 'polaroid',     label: 'Instantané',    labelEn: 'Instantané' },
+      { id: 'newspaper',    label: 'Gazette',       labelEn: 'Gazette' },
+      { id: 'moma',         label: 'Bauhaus',       labelEn: 'Bauhaus' },
+      { id: 'guggenheim',   label: 'Rotunda',       labelEn: 'Rotunda' },
+      { id: 'kinfolk',      label: 'Wabi',          labelEn: 'Wabi' },
+      { id: 'film35',       label: 'Négatif',       labelEn: 'Négatif' },
+      { id: 'postcard',     label: 'Veduta',        labelEn: 'Veduta' },
+      { id: 'botanical',    label: 'Herbier',       labelEn: 'Herbier' },
+      { id: 'vinyl',        label: 'Opus',          labelEn: 'Opus' },
+      { id: 'cinema',       label: 'Scène',         labelEn: 'Scène' }
     ];
 
     const THEMES = {
@@ -2197,7 +2198,7 @@
           ctx.fillText(state.headline.slice(0, 24), W / 2, plY + 46);
           ctx.font = '700 14px "Space Mono", monospace';
           ctx.fillStyle = 'rgba(36, 23, 7, 0.78)';
-          ctx.fillText(`MUSÉE DU WITCUT  ·  ${state.issue}`, W / 2, plY + 74);
+          ctx.fillText(`CARTOUCHE  ·  WITCUT  ·  ${state.issue}`, W / 2, plY + 74);
           ctx.restore();
         } else {
           ctx.fillStyle = '#221a12'; ctx.fillRect(0, 0, W, H);
@@ -2208,27 +2209,68 @@
       else if (activeTpl === 'mfa') {
         const frameImg = FRAME_ASSETS.mfa;
         if (frameImg) {
-          // Real Boston MFA / MoMA Walnut Wood + 45° Beveled White Conservation Mat!
-          const padX = Math.round(W * 0.214);
-          const padTop = Math.round(H * 0.198);
-          const padBot = Math.round(H * 0.206);
-          drawCoverImage(state.img, W, H, padX, padTop, padBot);
+          // Real Walnut Wood + Widened 45° Beveled Archival Passe-partout Mat
           ctx.drawImage(frameImg, 0, 0, W, H);
+
+          const padX = Math.round(W * 0.130);
+          const padTop = Math.round(H * 0.105);
+          const padBot = Math.round(H * 0.205);
+          const winW = W - padX * 2;
+          const winH = H - padTop - padBot;
+
+          // Draw photo inside generous widened gallery cutout (covers smaller inner hole cleanly)
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(padX, padTop, winW, winH);
+          ctx.clip();
+          drawCoverImage(state.img, W, H, padX, padTop, padBot);
+
+          // Subtle recessed shadow cast by 45° mat bevel onto photo edge
+          const bevelShadowTop = ctx.createLinearGradient(0, padTop, 0, padTop + 14);
+          bevelShadowTop.addColorStop(0, 'rgba(0,0,0,0.22)');
+          bevelShadowTop.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = bevelShadowTop;
+          ctx.fillRect(padX, padTop, winW, 14);
+
+          const bevelShadowLeft = ctx.createLinearGradient(padX, 0, padX + 12, 0);
+          bevelShadowLeft.addColorStop(0, 'rgba(0,0,0,0.16)');
+          bevelShadowLeft.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = bevelShadowLeft;
+          ctx.fillRect(padX, padTop, 12, winH);
+          ctx.restore();
+
+          // Crisp 45° sunlit museum mat bevel rim
+          ctx.save();
+          ctx.lineWidth = 5;
+          ctx.strokeStyle = '#dcd7cc';
+          ctx.beginPath();
+          ctx.moveTo(padX - 2.5, padTop + winH + 2.5);
+          ctx.lineTo(padX - 2.5, padTop - 2.5);
+          ctx.lineTo(padX + winW + 2.5, padTop - 2.5);
+          ctx.stroke();
+
+          ctx.strokeStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.moveTo(padX + winW + 2.5, padTop - 2.5);
+          ctx.lineTo(padX + winW + 2.5, padTop + winH + 2.5);
+          ctx.lineTo(padX - 2.5, padTop + winH + 2.5);
+          ctx.stroke();
+          ctx.restore();
 
           // Minimalist Museum Curator Label printed softly on lower white mat
           const lblY = Math.round(H * 0.848);
           ctx.fillStyle = '#1f1d1a';
           ctx.font = '700 32px "Gowun Batang", "MaruBuri", "Cormorant Garamond", serif';
-          const usedH = wrapText(state.headline, W / 2, lblY, W * 0.62, 42, 'center');
+          const usedH = wrapText(state.headline, W / 2, lblY, W * 0.68, 42, 'center');
 
           ctx.fillStyle = 'rgba(31, 29, 26, 0.64)';
           ctx.font = 'italic 500 19px "Gowun Batang", "Cormorant Garamond", serif';
-          wrapText(state.subline, W / 2, lblY + usedH + 2, W * 0.62, 26, 'center');
+          wrapText(state.subline, W / 2, lblY + usedH + 2, W * 0.68, 26, 'center');
 
           ctx.fillStyle = 'rgba(31, 29, 26, 0.44)';
           ctx.font = '600 13px "Space Mono", monospace';
           ctx.textAlign = 'center';
-          ctx.fillText(`MUSEUM EDITION  ·  ${state.issue}  ·  ${state.location}`, W / 2, Math.round(H * 0.935));
+          ctx.fillText(`PASSE-PARTOUT  ·  ${state.issue}  ·  ${state.location}`, W / 2, Math.round(H * 0.930));
         } else {
           ctx.fillStyle = '#f5f2ec'; ctx.fillRect(0, 0, W, H);
           drawCoverImage(state.img, W, H, 140, 160, 260);
@@ -2238,10 +2280,10 @@
       else if (activeTpl === 'orsay') {
         const frameImg = FRAME_ASSETS.orsay;
         if (frameImg) {
-          // Real Musée d'Orsay Sculpted Ivory Limestone & Corinthian Pilasters!
-          const padX = Math.round(W * 0.268);
-          const padTop = Math.round(H * 0.132);
-          const padBot = Math.round(H * 0.162);
+          // Sculpted Ivory Limestone Loggia Arch (widened opening for generous photo framing)
+          const padX = Math.round(W * 0.205);
+          const padTop = Math.round(H * 0.115);
+          const padBot = Math.round(H * 0.138);
           const boxW = W - padX * 2;
           const boxH = H - padTop - padBot;
 
@@ -2251,7 +2293,8 @@
           drawCoverImage(state.img, W, H, padX, padTop, padBot);
           ctx.restore();
 
-          ctx.drawImage(frameImg, 0, 0, W, H);
+          // Zoom PNG slightly outward so the arched window opens +26% wider while keeping capitals & rosettes intact
+          ctx.drawImage(frameImg, -W * 0.13, -H * 0.025, W * 1.26, H * 1.06);
           if (state.theme !== 'classic' && THEMES[state.theme]?.tint) {
             ctx.fillStyle = THEMES[state.theme].tint;
             ctx.fillRect(0, 0, W, H);
@@ -2261,11 +2304,11 @@
           const plinthY = Math.round(H * 0.922);
           ctx.fillStyle = '#473e34';
           ctx.font = '700 32px "Gowun Batang", "MaruBuri", "Cormorant Garamond", serif';
-          const usedH = wrapText(state.headline, W / 2, plinthY, W * 0.56, 40, 'center');
+          const usedH = wrapText(state.headline, W / 2, plinthY, W * 0.60, 40, 'center');
           ctx.fillStyle = 'rgba(71, 62, 52, 0.68)';
           ctx.font = '600 14px "Space Mono", monospace';
           ctx.textAlign = 'center';
-          ctx.fillText(`MUSÉE D'ORSAY  ·  ${state.location}`, W / 2, plinthY + usedH + 8);
+          ctx.fillText(`LOGGIA  ·  WITCUT  ·  ${state.location}`, W / 2, plinthY + usedH + 8);
         } else {
           ctx.fillStyle = '#efe9df'; ctx.fillRect(0, 0, W, H);
           drawCoverImage(state.img, W, H, 180, 140, 200);
@@ -2311,10 +2354,10 @@
       else if (activeTpl === 'stainedglass') {
         const frameImg = FRAME_ASSETS.stainedglass;
         if (frameImg) {
-          // Real Sunlit Sainte-Chapelle Cathedral Rose-Window Stained Glass!
-          const padX = Math.round(W * 0.192);
-          const padTop = Math.round(H * 0.184);
-          const padBot = Math.round(H * 0.172);
+          // Sunlit Cathedral Rose-Window Vitrail (widened gothic window for +30% larger photo)
+          const padX = Math.round(W * 0.140);
+          const padTop = Math.round(H * 0.188);
+          const padBot = Math.round(H * 0.085);
           const boxW = W - padX * 2;
           const boxH = H - padTop - padBot;
 
@@ -2332,13 +2375,13 @@
 
           ctx.fillStyle = '#fff9f0';
           ctx.font = '700 38px "Gowun Batang", "MaruBuri", "Cormorant Garamond", serif';
-          const usedH = wrapText(state.headline, W / 2, padTop + boxH - 128, boxW - 56, 48, 'center');
+          const usedH = wrapText(state.headline, W / 2, padTop + boxH - 134, boxW - 64, 48, 'center');
           ctx.fillStyle = 'rgba(255, 244, 226, 0.88)';
           ctx.font = 'italic 500 21px "Gowun Batang", "Cormorant Garamond", serif';
-          wrapText(state.subline, W / 2, padTop + boxH - 128 + usedH + 4, boxW - 64, 28, 'center');
+          wrapText(state.subline, W / 2, padTop + boxH - 134 + usedH + 4, boxW - 72, 28, 'center');
           ctx.restore();
 
-          ctx.drawImage(frameImg, 0, 0, W, H);
+          ctx.drawImage(frameImg, -W * 0.08, -H * 0.015, W * 1.16, H * 1.12);
           if (state.theme !== 'classic' && THEMES[state.theme]?.tint) {
             ctx.fillStyle = THEMES[state.theme].tint;
             ctx.fillRect(0, 0, W, H);
@@ -2352,10 +2395,10 @@
       else if (activeTpl === 'illuminated') {
         const frameImg = FRAME_ASSETS.illuminated;
         if (frameImg) {
-          // Real 15th-Century Museum Illuminated Vellum Manuscript Frame!
-          const padX = Math.round(W * 0.205);
-          const padTop = Math.round(H * 0.092);
-          const padBot = Math.round(H * 0.258);
+          // 15th-Century Illuminated Vellum Codex Frame (trimmed outer margin for +30% larger photo)
+          const padX = Math.round(W * 0.165);
+          const padTop = Math.round(H * 0.058);
+          const padBot = Math.round(H * 0.212);
           const boxW = W - padX * 2;
           const boxH = H - padTop - padBot;
 
@@ -2366,22 +2409,22 @@
           ctx.restore();
 
           // Composite real vellum + 24k gold fleur-de-lis manuscript border on top!
-          ctx.drawImage(frameImg, 0, 0, W, H);
+          ctx.drawImage(frameImg, -W * 0.08, -H * 0.045, W * 1.16, H * 1.12);
 
           // Printed gracefully onto the clean antique vellum bottom margin
-          const copyTop = Math.round(H * 0.818);
+          const copyTop = Math.round(H * 0.844);
           ctx.fillStyle = '#33261a';
-          ctx.font = '700 40px "Gowun Batang", "MaruBuri", "Cormorant Garamond", serif';
-          const usedH = wrapText(state.headline, W / 2, copyTop, W * 0.62, 50, 'center');
+          ctx.font = '700 38px "Gowun Batang", "MaruBuri", "Cormorant Garamond", serif';
+          const usedH = wrapText(state.headline, W / 2, copyTop, W * 0.66, 48, 'center');
 
           ctx.fillStyle = 'rgba(51, 38, 26, 0.78)';
-          ctx.font = 'italic 500 22px "Gowun Batang", "Cormorant Garamond", serif';
-          wrapText(state.subline, W / 2, copyTop + usedH + 4, W * 0.62, 30, 'center');
+          ctx.font = 'italic 500 21px "Gowun Batang", "Cormorant Garamond", serif';
+          wrapText(state.subline, W / 2, copyTop + usedH + 4, W * 0.66, 28, 'center');
 
           ctx.fillStyle = '#9c7838';
           ctx.font = '700 15px "Space Mono", monospace';
           ctx.textAlign = 'center';
-          ctx.fillText(`CODEX WITCUT  ·  ${state.issue}  ·  ${state.location}`, W / 2, Math.round(H * 0.946));
+          ctx.fillText(`CODEX WITCUT  ·  ${state.issue}  ·  ${state.location}`, W / 2, Math.round(H * 0.956));
         } else {
           ctx.fillStyle = '#f8f2e4';
           ctx.fillRect(0, 0, W, H);
@@ -2582,7 +2625,7 @@
         ctx.textAlign = 'left';
         ctx.fillText('Carte Postale', 76, 108);
         ctx.font = '700 16px "Space Mono", monospace';
-        ctx.fillText(`PAR AVION  ·  ${state.location}`, 76, 138);
+        ctx.fillText(`VEDUTA  ·  ${state.location}`, 76, 138);
 
         drawPostageStamp(W - 188, 64, 114, 136, isDark ? '#241c20' : '#fffdf9', inkCol, accentCol);
 
@@ -2882,11 +2925,11 @@
         ctx.fillStyle = '#111111';
         ctx.font = '700 42px "Space Mono", monospace';
         ctx.textAlign = 'center';
-        ctx.fillText('WITCUT RECEIPT', W / 2, ry + 78);
+        ctx.fillText('BRASSERIE WITCUT', W / 2, ry + 78);
 
         ctx.font = '400 19px "Space Mono", monospace';
         ctx.fillStyle = '#555555';
-        ctx.fillText(`ORDER #2026-1206  ·  ${state.issue}`, W / 2, ry + 114);
+        ctx.fillText(`TABLE N° 04  ·  ${state.issue}`, W / 2, ry + 114);
 
         const px = rx + 48, py = ry + 144, pw = rw - 96, ph = H === 1350 ? 500 : 860;
         drawCoverImage(state.img, W, H, px, py, H - (py + ph), false, true);
@@ -2901,12 +2944,12 @@
         ctx.fillStyle = '#111111';
         ctx.font = '700 22px "Space Mono", monospace';
         ctx.textAlign = 'left';
-        ctx.fillText('01. VIBE SCORE', px, divY + 46);
+        ctx.fillText('01. AMBIANCE', px, divY + 46);
         ctx.textAlign = 'right';
         ctx.fillText('98.4%', px + pw, divY + 46);
 
         ctx.textAlign = 'left';
-        ctx.fillText('02. STATUS', px, divY + 84);
+        ctx.fillText('02. MOMENT', px, divY + 84);
         ctx.textAlign = 'right';
         ctx.fillText(state.location, px + pw, divY + 84);
 
@@ -2922,7 +2965,7 @@
         ctx.fillStyle = '#555555';
         ctx.font = '400 16px "Space Mono", monospace';
         ctx.textAlign = 'center';
-        ctx.fillText('THANK YOU FOR VISITING · WITCUT', W / 2, ry + rh - 30);
+        ctx.fillText('MERCI DE VOTRE VISITE · PARIS', W / 2, ry + rh - 30);
       }
 
       else if (state.template === 'time') {
@@ -2973,7 +3016,7 @@
         ctx.fillStyle = 'rgba(255,255,255,0.6)';
         ctx.font = '700 16px "Space Mono", monospace';
         ctx.textAlign = 'right';
-        ctx.fillText(`SPECIAL EDITION · ${state.location}`, W - 54, H - 52);
+        ctx.fillText(`À LA UNE · ${state.location}`, W - 54, H - 52);
       }
 
       else if (state.template === 'national') {
@@ -3067,11 +3110,11 @@
         ctx.fillStyle = paperCol;
         ctx.fillRect(0, 0, W, H);
 
-        // Newspaper masthead
+        // Gazette masthead
         ctx.fillStyle = inkCol;
-        ctx.font = '400 76px "Instrument Serif", serif';
+        ctx.font = '400 72px "Instrument Serif", serif';
         ctx.textAlign = 'center';
-        ctx.fillText('THE WITCUT TIMES', W / 2, 118);
+        ctx.fillText('LA GAZETTE WITCUT', W / 2, 118);
 
         ctx.strokeStyle = inkCol;
         ctx.lineWidth = 4;
@@ -3081,9 +3124,9 @@
 
         ctx.font = '700 18px "Space Mono", monospace';
         ctx.textAlign = 'left';
-        ctx.fillText(`EXTRA · ${state.issue}`, 52, 176);
+        ctx.fillText(`ÉDITION · ${state.issue}`, 52, 176);
         ctx.textAlign = 'right';
-        ctx.fillText(`${state.location} · PRICE ₩0`, W - 52, 176);
+        ctx.fillText(`${state.location} · N° 2026`, W - 52, 176);
 
         ctx.lineWidth = 2;
         ctx.beginPath(); ctx.moveTo(48, 192); ctx.lineTo(W - 48, 192); ctx.stroke();
@@ -3114,7 +3157,7 @@
         ctx.fillStyle = isDark ? 'rgba(255,255,255,0.5)' : 'rgba(20,20,20,0.55)';
         ctx.font = '700 16px "Space Mono", monospace';
         ctx.textAlign = 'center';
-        ctx.fillText('SPECIAL EDITION  ·  WITCUT', W / 2, H - 36);
+        ctx.fillText('LA GAZETTE  ·  WITCUT PARIS', W / 2, H - 36);
       }
 
       else if (activeTpl === 'moma') {
@@ -3133,15 +3176,15 @@
         ctx.fillRect(58, 58, 220, 18);
 
         ctx.fillStyle = ink;
-        ctx.font = '900 84px "Pretendard", sans-serif';
+        ctx.font = '900 70px "Pretendard", sans-serif';
         ctx.textAlign = 'left';
-        ctx.fillText('MoMA', 54, 164);
+        ctx.fillText('BAUHAUS', 54, 160);
 
         ctx.font = '700 18px "Space Mono", monospace';
         ctx.textAlign = 'right';
         ctx.fillStyle = isDark ? 'rgba(244,242,236,0.72)' : 'rgba(20,20,20,0.62)';
-        ctx.fillText(`NEW YORK · ${state.issue}`, W - 58, 126);
-        ctx.fillText('MODERN ARCHIVE 2026', W - 58, 154);
+        ctx.fillText(`ARCHIVE · ${state.issue}`, W - 58, 126);
+        ctx.fillText('FORM & LIGHT 2026', W - 58, 154);
 
         ctx.strokeStyle = ink;
         ctx.lineWidth = 2.5;
@@ -3192,7 +3235,7 @@
         ctx.fillStyle = ink;
         ctx.font = '600 20px "Space Mono", monospace';
         ctx.textAlign = 'center';
-        ctx.fillText('G U G G E N H E I M   ·   R O T U N D A', W / 2, 86);
+        ctx.fillText('R O T U N D A   ·   W I T C U T', W / 2, 86);
 
         // Circular Sculptural Photo Window
         ctx.save();
@@ -3238,11 +3281,11 @@
         ctx.fillStyle = ink;
         ctx.font = '400 72px "Cormorant Garamond", "Instrument Serif", serif';
         ctx.textAlign = 'center';
-        ctx.fillText('K I N F O L K', W / 2, 134);
+        ctx.fillText('W A B I', W / 2, 134);
 
         ctx.font = '400 16px "Space Mono", monospace';
         ctx.fillStyle = isDark ? 'rgba(243,237,226,0.58)' : 'rgba(35,32,28,0.52)';
-        ctx.fillText(`WITCUT EDITION  ·  ${state.issue}  ·  SLOW LIVING`, W / 2, 174);
+        ctx.fillText(`ÉDITION WITCUT  ·  ${state.issue}  ·  QUIET FORM`, W / 2, 174);
 
         const padX = 114, padTop = 224, padBot = Math.round(H * 0.24);
         drawCoverImage(state.img, W, H, padX, padTop, padBot);
@@ -3279,7 +3322,7 @@
         ctx.fillStyle = '#e8a948';
         ctx.font = '700 18px "Space Mono", monospace';
         ctx.textAlign = 'left';
-        ctx.fillText('KODAK PORTRA 400', 96, 62);
+        ctx.fillText('NÉGATIF 400', 96, 62);
         ctx.textAlign = 'center';
         ctx.fillText('▲ 24A', W / 2, 62);
         ctx.textAlign = 'right';
@@ -3333,7 +3376,7 @@
         ctx.textAlign = 'left';
         ctx.fillText('TAB. XXVI', 86, 102);
         ctx.textAlign = 'right';
-        ctx.fillText('HERBARIUM WITCUT', W - 86, 102);
+        ctx.fillText('HERBIER WITCUT', W - 86, 102);
 
         const padX = 112, padTop = 138, padBot = Math.round(H * 0.25);
         drawCoverImage(state.img, W, H, padX, padTop, padBot);
@@ -3397,7 +3440,7 @@
         ctx.fillStyle = acc;
         ctx.font = '700 16px "Space Mono", monospace';
         ctx.textAlign = 'left';
-        ctx.fillText(`WITCUT RECORDS  ·  ${state.issue}`, 78, H - 56);
+        ctx.fillText(`OPUS WITCUT  ·  ${state.issue}`, 78, H - 56);
         ctx.textAlign = 'right';
         ctx.fillText(state.location, W - 78, H - 56);
       }
@@ -3439,7 +3482,7 @@
         ctx.fillStyle = 'rgba(236, 228, 213, 0.45)';
         ctx.font = '600 15px "Space Mono", monospace';
         ctx.textAlign = 'center';
-        ctx.fillText(`SCENE ${state.issue}  ·  DIRECTED BY MOMENT`, W / 2, H - Math.round(barH * 0.44));
+        ctx.fillText(`SCÈNE ${state.issue}  ·  DIRECTED BY MOMENT`, W / 2, H - Math.round(barH * 0.44));
       }
 
       // Apply global theme tint & accent hairline when a non-classic theme is active
@@ -3599,14 +3642,17 @@
 Observe the attached photo closely (food details, lighting, props, expressions, framing) and output ONLY JSON for the best matching template, theme, filter, cover copy, and Instagram/Threads post caption.
 Mode: ${toneDescEn}
 
-Allowed template: "bridgerton", "editorial", "louvre", "mfa", "orsay", "stainedglass", "illuminated", "atelier", "receipt", "time", "polaroid", "newspaper"
+Allowed template: "bridgerton", "editorial", "louvre", "mfa", "orsay", "stainedglass", "illuminated", "atelier", "receipt", "time", "polaroid", "newspaper", "moma", "guggenheim", "kinfolk", "film35", "postcard", "botanical", "vinyl", "cinema"
 Allowed filter: "auto", "mono", "film", "flash"
 Allowed theme: "classic", "rose", "regency", "champagne", "cream", "crimson", "cobalt"
 
 Rules:
-1. [HIGHEST PRIORITY SAFETY RULE] If the photo is a memorial/funeral/hospital/solemn scene or features parents/grandparents/elderly family: regardless of selected mode, NEVER joke or trivialize death/aging, and ALWAYS choose "louvre", "mfa", "bridgerton", "orsay", or "editorial" with warm, respectful, dignified tribute copy.
+1. [HIGHEST PRIORITY SAFETY RULE] If the photo is a memorial/funeral/hospital/solemn scene or features parents/grandparents/elderly family: regardless of selected mode, NEVER joke or trivialize death/aging, and ALWAYS choose "louvre", "mfa", "bridgerton", "orsay", or "kinfolk" with warm, respectful, dignified tribute copy.
 2. [SHARP VISUAL OBSERVATION] Mention specific visual details actually visible in the photo so the user feels "Whoa, how did AI notice THAT?!" Never write generic filler.
-3. [TEMPLATE & THEME DIVERSITY] Do NOT default to "editorial" or "classic"! Actively match across ALL 12 curated museum & Paris editorial templates & 7 luxury themes (use "bridgerton", "atelier", "orsay", "stainedglass", "illuminated" for aesthetic/cafe/flowers/architecture/portraits; "louvre", "mfa" for gallery-worthy art/travel/still-life; "receipt", "polaroid", "newspaper", "time" for food/daily/witty moments).${avoidTplList ? `\n   - AVOID these recently used templates unless strictly required by safety rule: ${avoidTplList}` : ''}
+3. [TEMPLATE & THEME DIVERSITY] Do NOT default to "editorial" or "classic"! Actively match across ALL 20 curated fine-art & architectural templates & 7 luxury themes:
+   - Café/desserts/flowers/portraits/romantic light: "bridgerton" (Dentelle), "atelier" (Atelier), "orsay" (Loggia), "stainedglass" (Vitrail), "illuminated" (Codex), "botanical" (Herbier), "postcard" (Veduta)
+   - Gallery/architecture/travel/modern art/minimalism: "louvre" (Cartouche), "mfa" (Passe-partout), "moma" (Bauhaus), "guggenheim" (Rotunda), "kinfolk" (Wabi), "editorial" (Couture)
+   - Culinary/analog/editorial/cinematic/witty moments: "receipt" (Brasserie), "time" (À la Une), "polaroid" (Instantané), "newspaper" (Gazette), "film35" (Négatif), "vinyl" (Opus), "cinema" (Scène)${avoidTplList ? `\n   - AVOID these recently used templates unless strictly required by safety rule: ${avoidTplList}` : ''}
 4. For "burn" (Critic) mode on food/drinks, include a star rating in issue or subline (e.g. "★ 4.9").
 5. Never use body-shaming, hate, or mean-spirited insults on any photo.
 6. headline: Punchy English magazine headline (3 to 7 words).
@@ -3629,14 +3675,17 @@ Reply ONLY with JSON (include 2 photo-specific alt captions per mode in "variant
 첨부된 사진 속 음식 재료, 그릇, 빛, 배경 소품, 표정, 구도를 샅샅이 관찰해서 아래 모드에 가장 잘 어울리는 템플릿·테마·필터·카피·인스타 본문을 JSON으로만 출력해라.
 모드: ${toneDesc}
 
-선택 가능한 template: "bridgerton", "editorial", "louvre", "mfa", "orsay", "stainedglass", "illuminated", "atelier", "receipt", "time", "polaroid", "newspaper"
+선택 가능한 template: "bridgerton", "editorial", "louvre", "mfa", "orsay", "stainedglass", "illuminated", "atelier", "receipt", "time", "polaroid", "newspaper", "moma", "guggenheim", "kinfolk", "film35", "postcard", "botanical", "vinyl", "cinema"
 선택 가능한 filter: "auto", "mono", "film", "flash"
 선택 가능한 theme: "classic", "rose", "regency", "champagne", "cream", "crimson", "cobalt"
 
 규칙:
-1. [최우선 안전 규칙] 사진이 영정사진·추모·장례·병원·엄숙한 분위기이거나 부모님/조부모님/어르신이 나온 경우: 선택된 모드와 무관하게 절대 장난치거나 죽음/노화를 희화화하지 말고, 반드시 "louvre", "mfa", "bridgerton", "orsay", 또는 "editorial"로 따뜻하고 품격 있는 존중/기억의 문구만 작성해라.
+1. [최우선 안전 규칙] 사진이 영정사진·추모·장례·병원·엄숙한 분위기이거나 부모님/조부모님/어르신이 나온 경우: 선택된 모드와 무관하게 절대 장난치거나 죽음/노화를 희화화하지 말고, 반드시 "louvre", "mfa", "bridgerton", "orsay", 또는 "kinfolk"로 따뜻하고 품격 있는 존중/기억의 문구만 작성해라.
 2. [소름 돋는 디테일 관찰] 사진 속에 실제로 보이는 사소한 디테일(반찬 그릇, 김이 나는 국물, 테이블 위 영수증, 창밖 빛, 가장자리 잘린 소품 등)을 정확히 언급해서 유저가 "와 AI가 이것까지 봤네?" 하고 소름 돋게 만들어라.
-3. [템플릿·테마 다양성 필수] 습관적으로 "editorial"(보그)이나 "classic"만 고르지 마라! 12종 세계 명문 미술관·파리 에디토리얼 템플릿과 7종 테마를 골고루 써라 (카페·꽃·인물·감성엔 "bridgerton", "atelier", "orsay", "stainedglass", "illuminated", 작품 같은 풍경·정물·여행엔 "louvre", "mfa", 음식·일상·위트엔 "receipt", "polaroid", "newspaper", "time").${avoidTplList ? `\n   - 직전에 이미 쓴 다음 템플릿은 피하고 다른 템플릿을 골라라(안전 규칙 예외 제외): ${avoidTplList}` : ''}
+3. [템플릿·테마 다양성 필수] 습관적으로 "editorial"이나 "classic"만 고르지 마라! 20종 아트·건축 에디토리얼 템플릿과 7종 테마를 골고루 써라:
+   - 카페·디저트·꽃·인물·로맨틱한 빛: "bridgerton"(Dentelle), "atelier"(Atelier), "orsay"(Loggia), "stainedglass"(Vitrail), "illuminated"(Codex), "botanical"(Herbier), "postcard"(Veduta)
+   - 갤러리·건축·여행·모던아트·여백: "louvre"(Cartouche), "mfa"(Passe-partout), "moma"(Bauhaus), "guggenheim"(Rotunda), "kinfolk"(Wabi), "editorial"(Couture)
+   - 미식·아날로그·영화·일상·위트: "receipt"(Brasserie), "time"(À la Une), "polaroid"(Instantané), "newspaper"(Gazette), "film35"(Négatif), "vinyl"(Opus), "cinema"(Scène)${avoidTplList ? `\n   - 직전에 이미 쓴 다음 템플릿은 피하고 다른 템플릿을 골라라(안전 규칙 예외 제외): ${avoidTplList}` : ''}
 4. 음식/카페 사진에서 "burn"(미식·공간 비평) 모드일 때는 issue 배지나 부제에 별점(예: "★ 4.8")을 포함하고 맛/식감/온도를 생생하게 묘사해라.
 5. 외모 비하, 혐오, 상처 주는 조롱은 어떤 사진에서도 절대 금지한다.
 6. headline: 8~16자 이내의 강렬한 한국어 제목.

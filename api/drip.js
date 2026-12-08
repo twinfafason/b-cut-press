@@ -16,17 +16,17 @@ function buildPrompt(spice, lang = 'ko', avoidHeadlines = [], avoidTemplates = [
 Observe the attached photo closely (food details, lighting, props, expressions, framing) and output ONLY JSON for the best matching template, theme, filter, cover copy, and Instagram/Threads post caption.
 Mode: ${toneDescEn}
 
-Allowed template: "bridgerton", "editorial", "louvre", "mfa", "orsay", "stainedglass", "illuminated", "atelier", "receipt", "time", "polaroid", "newspaper"
+Allowed template: "bridgerton", "editorial", "louvre", "mfa", "orsay", "stainedglass", "illuminated", "atelier", "receipt", "time", "polaroid", "newspaper", "moma", "guggenheim", "kinfolk", "film35", "postcard", "botanical", "vinyl", "cinema"
 Allowed filter: "auto", "mono", "film", "flash"
 Allowed theme: "classic", "rose", "regency", "champagne", "cream", "crimson", "cobalt"
 
 Rules:
-1. [HIGHEST PRIORITY SAFETY RULE] If the photo is a memorial/funeral/hospital/solemn scene or features parents/grandparents/elderly family: regardless of selected mode, NEVER joke or trivialize death/aging, and ALWAYS choose "louvre", "mfa", "bridgerton", "orsay", or "editorial" with warm, respectful, dignified tribute copy.
+1. [HIGHEST PRIORITY SAFETY RULE] If the photo is a memorial/funeral/hospital/solemn scene or features parents/grandparents/elderly family: regardless of selected mode, NEVER joke or trivialize death/aging, and ALWAYS choose "louvre", "mfa", "bridgerton", "orsay", or "kinfolk" with warm, respectful, dignified tribute copy.
 2. [SHARP VISUAL OBSERVATION] Mention specific visual details actually visible in the photo so the user feels "Whoa, how did AI notice THAT?!" Never write generic filler.
-3. [TEMPLATE & THEME DIVERSITY] Do NOT default to "editorial" or "classic"! Actively match across ALL 12 curated museum & Paris editorial templates & 7 luxury themes:
-   - Aesthetic/cafe/flowers/portraits/desserts: try "bridgerton", "atelier", "orsay", "stainedglass", "illuminated" with "rose", "regency", "champagne", or "cream"
-   - Fine-art/travel/architecture/still-life: try "louvre", "mfa", "orsay", "editorial"
-   - Food/daily/witty moments: try "receipt", "polaroid", "newspaper", "time"${avoidTplList ? `\n   - AVOID these recently used templates unless strictly required by safety rule: ${avoidTplList}` : ''}
+3. [TEMPLATE & THEME DIVERSITY] Do NOT default to "editorial" or "classic"! Actively match across ALL 20 curated fine-art & architectural templates & 7 luxury themes:
+   - Café/desserts/flowers/portraits/romantic light: "bridgerton" (Dentelle), "atelier" (Atelier), "orsay" (Loggia), "stainedglass" (Vitrail), "illuminated" (Codex), "botanical" (Herbier), "postcard" (Veduta) with "rose", "regency", "champagne", or "cream"
+   - Gallery/architecture/travel/modern art/minimalism: "louvre" (Cartouche), "mfa" (Passe-partout), "moma" (Bauhaus), "guggenheim" (Rotunda), "kinfolk" (Wabi), "editorial" (Couture)
+   - Culinary/analog/editorial/cinematic/witty moments: "receipt" (Brasserie), "time" (À la Une), "polaroid" (Instantané), "newspaper" (Gazette), "film35" (Négatif), "vinyl" (Opus), "cinema" (Scène)${avoidTplList ? `\n   - AVOID these recently used templates unless strictly required by safety rule: ${avoidTplList}` : ''}
 4. For "burn" (Critic) mode on food/drinks, include a star rating in issue or subline (e.g. "★ 4.9") and vivid sensory words.
 5. Never use body-shaming, hate, or mean-spirited insults on any photo.
 6. headline: Punchy English magazine headline (3 to 7 words).
@@ -49,17 +49,17 @@ Reply ONLY with JSON (include 2 photo-specific alt captions per mode in "variant
 첨부된 사진 속 음식 재료, 그릇, 빛, 배경 소품, 표정, 구도를 샅샅이 관찰해서 아래 모드에 가장 잘 어울리는 템플릿·테마·필터·카피·인스타 본문을 JSON으로만 출력해라.
 모드: ${toneDesc}
 
-선택 가능한 template: "bridgerton", "editorial", "louvre", "mfa", "orsay", "stainedglass", "illuminated", "atelier", "receipt", "time", "polaroid", "newspaper"
+선택 가능한 template: "bridgerton", "editorial", "louvre", "mfa", "orsay", "stainedglass", "illuminated", "atelier", "receipt", "time", "polaroid", "newspaper", "moma", "guggenheim", "kinfolk", "film35", "postcard", "botanical", "vinyl", "cinema"
 선택 가능한 filter: "auto", "mono", "film", "flash"
 선택 가능한 theme: "classic", "rose", "regency", "champagne", "cream", "crimson", "cobalt"
 
 규칙:
-1. [최우선 안전 규칙] 사진이 영정사진·추모·장례·병원·엄숙한 분위기이거나 부모님/조부모님/어르신이 나온 경우: 선택된 모드와 무관하게 절대 장난치거나 죽음/노화를 희화화하지 말고, 반드시 "louvre", "mfa", "bridgerton", "orsay", 또는 "editorial"로 따뜻하고 품격 있는 존중/기억의 문구만 작성해라.
+1. [최우선 안전 규칙] 사진이 영정사진·추모·장례·병원·엄숙한 분위기이거나 부모님/조부모님/어르신이 나온 경우: 선택된 모드와 무관하게 절대 장난치거나 죽음/노화를 희화화하지 말고, 반드시 "louvre", "mfa", "bridgerton", "orsay", 또는 "kinfolk"로 따뜻하고 품격 있는 존중/기억의 문구만 작성해라.
 2. [소름 돋는 디테일 관찰] 사진 속에 실제로 보이는 사소한 디테일(예: 반찬 그릇, 김이 모락모락 나는 국물, 테이블 위 영수증, 창밖 빛, 가장자리 잘린 소품 등)을 정확히 언급해서 유저가 "와 AI가 이것까지 봤네?" 하고 소름 돋게 만들어라. 뻔하고 추상적인 칭찬은 금지.
-3. [템플릿·테마 다양성 필수] 습관적으로 "editorial"(보그)이나 "classic"만 고르지 마라! 12종 세계 명문 미술관·파리 에디토리얼 템플릿과 7종 테마를 사진 분위기에 맞게 골고루 써라:
-   - 카페·디저트·꽃·인물·감성샷: "bridgerton"(레이스), "atelier"(아틀리에), "orsay"(오르세), "stainedglass"(스테인드), "illuminated"(수도원) + "rose"/"regency"/"champagne"/"cream" 추천
-   - 작품 같은 풍경·정물·여행·건축: "louvre"(루브르), "mfa"(모던 미술관), "orsay", "editorial"
-   - 음식·식사·일상·위트: "receipt"(영수증), "polaroid"(폴라로이드), "newspaper"(신문 1면), "time"(TIME)${avoidTplList ? `\n   - 직전에 이미 쓴 다음 템플릿은 피하고 다른 템플릿을 골라라(안전 규칙 예외 제외): ${avoidTplList}` : ''}
+3. [템플릿·테마 다양성 필수] 습관적으로 "editorial"이나 "classic"만 고르지 마라! 20종 아트·건축 에디토리얼 템플릿과 7종 테마를 사진 분위기에 맞게 골고루 써라:
+   - 카페·디저트·꽃·인물·로맨틱한 빛: "bridgerton"(Dentelle), "atelier"(Atelier), "orsay"(Loggia), "stainedglass"(Vitrail), "illuminated"(Codex), "botanical"(Herbier), "postcard"(Veduta) + "rose"/"regency"/"champagne"/"cream" 추천
+   - 갤러리·건축·여행·모던아트·여백: "louvre"(Cartouche), "mfa"(Passe-partout), "moma"(Bauhaus), "guggenheim"(Rotunda), "kinfolk"(Wabi), "editorial"(Couture)
+   - 미식·아날로그·영화·일상·위트: "receipt"(Brasserie), "time"(À la Une), "polaroid"(Instantané), "newspaper"(Gazette), "film35"(Négatif), "vinyl"(Opus), "cinema"(Scène)${avoidTplList ? `\n   - 직전에 이미 쓴 다음 템플릿은 피하고 다른 템플릿을 골라라(안전 규칙 예외 제외): ${avoidTplList}` : ''}
 4. 음식/카페 사진에서 "burn"(미식·공간 비평) 모드일 때는 issue 배지나 부제에 별점(예: "★ 4.8")을 포함하고, 맛/식감/온도를 생생하게 묘사해라.
 5. 외모 비하, 혐오, 상처 주는 조롱은 어떤 사진에서도 절대 금지한다.
 6. headline: 8~16자 이내의 강렬한 한국어 제목.

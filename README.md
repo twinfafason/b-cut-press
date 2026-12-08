@@ -3,7 +3,7 @@
 - **Live App**: https://witcut-press.vercel.app
 
 설치 없이 브라우저에서 바로 실행되는 모바일 웹앱입니다.  
-음식·카페·일상 사진 속 디테일을 AI가 포착해 **감성 에세이 · 큐레이터·비평 · 재치 위트** 3가지 모드와 **12종 세계 명문 미술관 & 파리 에디토리얼 프레임(파리 엠보싱 레이스·루브르 골드·보스턴 모던 미술관·오르세 석고 부조·생트샤펠 스테인드글라스·수도원 필사본 등)**, 그리고 인스타·스레드용 본문 캡션까지 한 번에 완성합니다.
+음식·카페·일상 사진 속 디테일을 AI가 포착해 **감성 에세이 · 큐레이터·비평 · 재치 위트** 3가지 모드와 **20종 파인아트·건축 에디토리얼 프레임(Dentelle · Couture · Cartouche · Passe-partout · Loggia · Vitrail · Codex · Atelier · Brasserie · À la Une · Instantané · Gazette · Bauhaus · Rotunda · Wabi · Négatif · Veduta · Herbier · Opus · Scène)**, 그리고 인스타·스레드용 본문 캡션까지 한 번에 완성합니다.
 
 ## 1. 로컬에서 AI 비전 테스트하기
 1. 브라우저에서 앱을 엽니다.
