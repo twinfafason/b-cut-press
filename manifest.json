@@ -1,6 +1,6 @@
 {
-  "name": "DRIP CUT — AI가 읽어주는 내 사진 한 줄",
-  "short_name": "DRIP CUT",
+  "name": "WITCUT — AI가 읽어주는 내 사진 한 줄",
+  "short_name": "WITCUT",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#09090b",

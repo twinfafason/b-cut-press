@@ -3,16 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>DRIP CUT</title>
+  <title>WITCUT</title>
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="DRIP CUT" />
+  <meta name="apple-mobile-web-app-title" content="WITCUT" />
   <link rel="apple-touch-icon" sizes="180x180" href="/icon-180.png" />
   <link rel="icon" type="image/png" href="/icon-180.png" />
   <link rel="manifest" href="/manifest.json" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="DRIP CUT — 사진만 올리면 AI가 소름 돋는 멘트와 표지를 완성" />
+  <meta property="og:url" content="https://witcut-press.vercel.app" />
+  <meta property="og:title" content="WITCUT — 사진만 올리면 AI가 소름 돋는 멘트와 표지를 완성" />
   <meta property="og:description" content="음식·카페·일상 사진 속 디테일을 AI가 읽어 감성 에세이·미식 비평·예능 드립으로 바꿔주는 무료 웹앱" />
+  <meta property="og:image" content="https://witcut-press.vercel.app/icon-512.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
@@ -51,7 +53,7 @@
       min-height: 100vh;
       background:
         linear-gradient(180deg, rgba(9, 9, 11, 0.32) 0%, rgba(9, 9, 11, 0.16) 50%, rgba(9, 9, 11, 0.45) 100%),
-        url('/bg-dripcut.jpg') center center / cover no-repeat #09090b;
+        url('/bg-witcut.jpg') center center / cover no-repeat #09090b;
     }
 
     body {
@@ -70,8 +72,8 @@
       align-items: center;
     }
 
-    /* Full-bleed DRIP CUT Editorial Backdrop */
-    .bg-graffiti-wall {
+    /* Full-bleed WITCUT Editorial Backdrop */
+    .bg-editorial-wall {
       position: fixed;
       top: -60px;
       left: -20px;
@@ -82,7 +84,7 @@
       pointer-events: none;
       background:
         linear-gradient(180deg, rgba(9, 9, 11, 0.32) 0%, rgba(9, 9, 11, 0.16) 50%, rgba(9, 9, 11, 0.45) 100%),
-        url('/bg-dripcut.jpg') center center / cover no-repeat;
+        url('/bg-witcut.jpg') center center / cover no-repeat;
     }
 
     .app-shell {
@@ -607,14 +609,14 @@
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
-  <div class="bg-graffiti-wall" aria-hidden="true"></div>
+  <div class="bg-editorial-wall" aria-hidden="true"></div>
 
   <div class="app-shell">
     <!-- Top Bar -->
     <header class="topbar">
       <div class="brand">
-        <span class="brand-logo">DRIP CUT</span>
-        <span class="brand-tag">AI PHOTO DRIP</span>
+        <span class="brand-logo">WITCUT</span>
+        <span class="brand-tag">AI PHOTO WIT</span>
       </div>
       <div class="top-actions">
         <button class="icon-pill" id="langBtn" title="Switch Language">KR</button>
@@ -732,7 +734,7 @@
   <div class="modal-backdrop" id="exportModal">
     <div class="modal-box">
       <p class="modal-tip" id="exportModalTip">저장 완료! 모바일에서는<br><strong>이미지를 꾹 눌러 '사진 저장'</strong>도 가능합니다</p>
-      <img id="exportImg" alt="DRIP CUT 결과 이미지" />
+      <img id="exportImg" alt="WITCUT 결과 이미지" />
       <div id="igCaptionPreview" style="font-size:11px; color:#d4d4d8; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1); border-radius:10px; padding:8px 10px; margin-bottom:8px; text-align:left; line-height:1.45;"></div>
       <div style="margin-bottom:10px;">
         <button class="btn-secondary" id="copyIgTagBtn" style="width:100%; font-size:11px; padding:8px 10px; border-color:rgba(229,255,79,0.35); color:var(--accent);">인스타·스레드 본문 멘트 복사</button>
@@ -841,7 +843,7 @@
         { h: "필터도 두 손 든 현장", s: "보정 AI가 잠깐 한숨 쉬고 넘어간 컷.", i: "보정포기", l: "RAW" },
         { h: "배경 시선강탈 주의", s: "주인공보다 뒤에 있는 저게 더 궁금해짐.", i: "시선강탈", l: "ZOOM IN" },
         { h: "눈 감기 0.02초 전 포착", s: "세상에서 제일 애매한 반쯤 감긴 눈의 미학.", i: "타이밍", l: "BLINK" },
-        { h: "인스타 업로드 시 팔로워 감소 각", s: "그래도 DRIP CUT에서는 당당하게 1면 장식.", i: "용기백배", l: "BOLD" },
+        { h: "인스타 업로드 시 팔로워 감소 각", s: "그래도 WITCUT에서는 당당하게 1면 장식.", i: "용기백배", l: "BOLD" },
         { h: "친구 휴대폰에 저장된 내 모습", s: "내가 아는 나는 이렇지 않은데 억울함 폭발.", i: "도촬피해", l: "EXPOSED" }
       ]
     };
@@ -900,7 +902,7 @@
         { h: "Mid-Blink Perfection", s: "Captured at the exact 0.02s before eyes closed.", i: "BLINK", l: "TIMING" },
         { h: "Angle Of Pure Betrayal", s: "The mirror and this camera are clearly enemies.", i: "BETRAYAL", l: "ANGLE" },
         { h: "How Friends Save You In Contacts", s: "They swore they deleted it. They lied.", i: "EXPOSED", l: "GROUP CHAT" },
-        { h: "Guaranteed Unfollow If Posted", s: "Which is exactly why it belongs on DRIP CUT.", i: "BOLD", l: "NO FEAR" },
+        { h: "Guaranteed Unfollow If Posted", s: "Which is exactly why it belongs on WITCUT.", i: "BOLD", l: "NO FEAR" },
         { h: "AI Took A Deep Sigh Here", s: "Even the filter algorithm asked for a break.", i: "RAW", l: "UNFILTERED" },
         { h: "Evidence Of Bad Decisions", s: "No further statement without a lawyer present.", i: "ALERT", l: "CAUGHT" }
       ]
@@ -909,7 +911,7 @@
     function detectInitialLang() {
       const q = new URLSearchParams(location.search).get('lang');
       if (q === 'en' || q === 'ko') return q;
-      const saved = localStorage.getItem('bcut_lang_manual');
+      const saved = localStorage.getItem('witcut_lang_manual') || localStorage.getItem('bcut_lang_manual');
       if (saved === 'en' || saved === 'ko') return saved;
       const langs = [navigator.language, ...(navigator.languages || [])].filter(Boolean);
       const hasKo = langs.some(l => /^ko/i.test(l));
@@ -1086,7 +1088,7 @@
     function applyLanguage(lang, isManual = false) {
       const prevLang = state.lang;
       state.lang = lang === 'en' ? 'en' : 'ko';
-      if (isManual) localStorage.setItem('bcut_lang_manual', state.lang);
+      if (isManual) localStorage.setItem('witcut_lang_manual', state.lang);
       document.documentElement.lang = state.lang;
       const t = I18N[state.lang];
 
@@ -1530,7 +1532,7 @@
         ctx.fillStyle = '#ffffff';
         ctx.font = '400 176px "Instrument Serif", serif';
         ctx.textAlign = 'center';
-        ctx.fillText('DRIP CUT', W / 2, 200);
+        ctx.fillText('WITCUT', W / 2, 200);
 
         ctx.font = '700 22px "Space Mono", monospace';
         ctx.fillStyle = 'rgba(255,255,255,0.88)';
@@ -1563,7 +1565,7 @@
         ctx.fillStyle = 'rgba(255,255,255,0.72)';
         ctx.font = '400 16px "Space Mono", monospace';
         ctx.textAlign = 'right';
-        ctx.fillText('DRIP-CUT', W - 54, H - 44);
+        ctx.fillText('WITCUT', W - 54, H - 44);
       }
 
       else if (state.template === 'breaking') {
@@ -1611,7 +1613,7 @@
         ctx.fillStyle = 'rgba(255,255,255,0.58)';
         ctx.font = '400 18px "Space Mono", monospace';
         ctx.textAlign = 'left';
-        ctx.fillText(`DRIP CUT BREAKING  //  ${state.location}`, 52, H - 44);
+        ctx.fillText(`WITCUT BREAKING  //  ${state.location}`, 52, H - 44);
       }
 
       else if (state.template === 'graffiti') {
@@ -1648,7 +1650,7 @@
         ctx.textAlign = 'center';
         ctx.translate(W / 2, 160);
         ctx.rotate(-0.08);
-        ctx.fillText('DRIP CUT!! RAW!!', 0, 0);
+        ctx.fillText('WITCUT!! RAW!!', 0, 0);
         ctx.restore();
 
         const padX = 118, padTop = 215, padBottom = H === 1350 ? 375 : 565;
@@ -1671,7 +1673,7 @@
         ctx.fillStyle = '#e5ff4f';
         ctx.font = '700 16px "Space Mono", monospace';
         ctx.textAlign = 'center';
-        ctx.fillText('DRIP CUT TAPE', 0, 5);
+        ctx.fillText('WITCUT TAPE', 0, 5);
         ctx.restore();
 
         ctx.save();
@@ -1747,7 +1749,7 @@
         ctx.fillStyle = '#e5ff4f';
         ctx.font = '700 18px "Space Mono", monospace';
         ctx.textAlign = 'left';
-        ctx.fillText(`#DRIPCUT // ${state.issue} // ${state.location}`, 74, H - 50);
+        ctx.fillText(`#WITCUT // ${state.issue} // ${state.location}`, 74, H - 50);
         ctx.restore();
       }
 
@@ -1767,7 +1769,7 @@
         ctx.fillStyle = 'rgba(255,255,255,0.85)';
         ctx.font = '700 20px "Space Mono", monospace';
         ctx.textAlign = 'center';
-        ctx.fillText('PLAYING FROM DRIP CUT ROLL', W / 2, 88);
+        ctx.fillText('PLAYING FROM WITCUT ROLL', W / 2, 88);
 
         const artSize = W - 240, artX = 120, artY = H === 1350 ? 118 : 240;
         ctx.save();
@@ -1886,7 +1888,7 @@
         ctx.fillStyle = '#111111';
         ctx.font = '700 42px "Space Mono", monospace';
         ctx.textAlign = 'center';
-        ctx.fillText('DRIP CUT RECEIPT', W / 2, ry + 78);
+        ctx.fillText('WITCUT RECEIPT', W / 2, ry + 78);
 
         ctx.font = '400 19px "Space Mono", monospace';
         ctx.fillStyle = '#555555';
@@ -1926,7 +1928,7 @@
         ctx.fillStyle = '#555555';
         ctx.font = '400 16px "Space Mono", monospace';
         ctx.textAlign = 'center';
-        ctx.fillText('THANK YOU FOR VISITING · DRIP CUT', W / 2, ry + rh - 30);
+        ctx.fillText('THANK YOU FOR VISITING · WITCUT', W / 2, ry + rh - 30);
       }
 
       else if (state.template === 'wanted') {
@@ -2001,7 +2003,7 @@
         ctx.fillStyle = '#5c5042';
         ctx.font = '700 17px "Space Mono", monospace';
         ctx.textAlign = 'center';
-        ctx.fillText(`CALL DRIP CUT POLICE  ·  ${state.location}`, W / 2, H - 64);
+        ctx.fillText(`CALL WITCUT POLICE  ·  ${state.location}`, W / 2, H - 64);
       }
 
       else if (state.template === 'time') {
@@ -2032,7 +2034,7 @@
         ctx.fillStyle = '#ffffff';
         ctx.font = '400 132px "Instrument Serif", serif';
         ctx.textAlign = 'center';
-        ctx.fillText('DRIP CUT', W / 2, 164);
+        ctx.fillText('WITCUT', W / 2, 164);
 
         ctx.fillStyle = borderCol;
         ctx.fillRect(58, H - 295, 220, 40);
@@ -2074,7 +2076,7 @@
         ctx.fillStyle = frameCol;
         ctx.font = '800 22px "Space Mono", monospace';
         ctx.textAlign = 'left';
-        ctx.fillText('DRIP CUT ARCHIVE', 74, 96);
+        ctx.fillText('WITCUT ARCHIVE', 74, 96);
         ctx.textAlign = 'right';
         ctx.fillText(state.location, W - 74, 96);
 
@@ -2103,7 +2105,7 @@
         ctx.fillStyle = inkCol;
         ctx.font = '700 22px "Space Mono", monospace';
         ctx.textAlign = 'left';
-        ctx.fillText('CLASSIFIED // DRIP CUT DOSSIER', 72, 92);
+        ctx.fillText('CLASSIFIED // WITCUT DOSSIER', 72, 92);
         ctx.textAlign = 'right';
         ctx.fillText(state.issue || 'FILE #024', W - 72, 92);
 
@@ -2207,7 +2209,7 @@
         ctx.fillStyle = inkCol;
         ctx.font = '400 76px "Instrument Serif", serif';
         ctx.textAlign = 'center';
-        ctx.fillText('THE DRIP CUT TIMES', W / 2, 118);
+        ctx.fillText('THE WITCUT TIMES', W / 2, 118);
 
         ctx.strokeStyle = inkCol;
         ctx.lineWidth = 4;
@@ -2250,7 +2252,7 @@
         ctx.fillStyle = isDark ? 'rgba(255,255,255,0.5)' : 'rgba(20,20,20,0.55)';
         ctx.font = '700 16px "Space Mono", monospace';
         ctx.textAlign = 'center';
-        ctx.fillText('SPECIAL EDITION  ·  DRIP CUT', W / 2, H - 36);
+        ctx.fillText('SPECIAL EDITION  ·  WITCUT', W / 2, H - 36);
       }
 
       // Apply global theme tint & accent hairline when a non-classic theme is active
@@ -2392,7 +2394,7 @@
           roast: 'Playful Roast: Pinpoint the funniest or most chaotic detail in the photo (cropped edge, weird face, messy desk, photobomb) with a comedic plot twist — never body-shame or be cruel.'
         }[spice] || 'Sharp, observant photo caption & cover director';
 
-        return `You are DRIP CUT — a world-class photo essayist, Michelin critic, and comedy copywriter.
+        return `You are WITCUT — a world-class photo essayist, Michelin critic, and comedy copywriter.
 Observe the attached photo closely (food details, lighting, props, expressions, framing) and output ONLY JSON for the best matching template, theme, filter, cover copy, and Instagram/Threads post caption.
 Mode: ${toneDescEn}
 
@@ -2410,7 +2412,7 @@ Rules:
 7. subline: Witty or memorable English subline (6 to 12 words).
 8. issue: Short badge text (2 to 12 chars).
 9. location: Short uppercase tag (4 to 14 chars).
-10. igCaption: Ready-to-post 1-2 line Instagram/Threads caption tailored to this photo + 3 hashtags.
+10. igCaption: Ready-to-post 1-2 line Instagram/Threads caption tailored to this photo + 3 hashtags (e.g. #WitCut).
 
 Reply ONLY with JSON (include 2 photo-specific alt captions per mode in "variants"):${avoidList ? `\nCRITICAL: Do NOT reuse or paraphrase these already-shown headlines; invent a completely fresh angle: ${avoidList}` : ''}
 {"template":"<template_id>","theme":"<theme_id>","filter":"<filter_id>","headline":"...","subline":"...","issue":"...","location":"...","igCaption":"...","variants":{"vibe":[{"h":"...","s":"...","i":"...","l":"..."},{"h":"...","s":"...","i":"...","l":"..."}],"burn":[{"h":"...","s":"...","i":"...","l":"..."},{"h":"...","s":"...","i":"...","l":"..."}],"roast":[{"h":"...","s":"...","i":"...","l":"..."},{"h":"...","s":"...","i":"...","l":"..."}]}}`;
@@ -2422,7 +2424,7 @@ Reply ONLY with JSON (include 2 photo-specific alt captions per mode in "variant
         roast: '예능 드립: 나영석 PD 스타일! 사진 속 결정적 웃음/NG 포인트(잘린 사람, 반눈, 어질러진 배경, 표정)를 정확히 짚어내어 1초 만에 피식 터지게 만드는 유쾌한 톤 (외모 비하·조롱 금지)'
       }[spice];
 
-      return `너는 DRIP CUT의 수석 AI 에디터(포토 에세이스트 + 미식 평론가 + 대한민국 최고 예능 PD)다.
+      return `너는 WITCUT의 수석 AI 에디터(포토 에세이스트 + 미식 평론가 + 대한민국 최고 예능 PD)다.
 첨부된 사진 속 음식 재료, 그릇, 빛, 배경 소품, 표정, 구도를 샅샅이 관찰해서 아래 모드에 가장 잘 어울리는 템플릿·테마·필터·카피·인스타 본문을 JSON으로만 출력해라.
 모드: ${toneDesc}
 
@@ -2440,7 +2442,7 @@ Reply ONLY with JSON (include 2 photo-specific alt captions per mode in "variant
 7. subline: 15~34자 이내의 소름 돋거나 재치 있는 부제 한 줄.
 8. issue: 2~7자 배지 문구.
 9. location: 4~12자 영문/숫자 태그.
-10. igCaption: 이 사진과 함께 인스타·스레드 본문에 바로 복붙할 수 있는 센스 있는 1~2줄 멘트 + 해시태그 3개.
+10. igCaption: 이 사진과 함께 인스타·스레드 본문에 바로 복붙할 수 있는 센스 있는 1~2줄 멘트 + 해시태그 3개(예: #위트컷 #오늘의한줄 ...).
 
 반드시 아래 JSON 스키마로만 답해 (유저가 랜덤/모드 버튼을 누를 때 이 사진에 딱 맞는 다른 문구도 바로 볼 수 있도록 "variants"에 각 모드별 2개씩 추가해라):${avoidList ? `\n중요: 이미 나온 다음 헤드라인과 겹치거나 비슷한 말장난은 절대 쓰지 말고 완전히 새로운 관점/단어로 작성해: ${avoidList}` : ''}
 {"template":"<template_id>","theme":"<theme_id>","filter":"<filter_id>","headline":"...","subline":"...","issue":"...","location":"...","igCaption":"...","variants":{"vibe":[{"h":"...","s":"...","i":"...","l":"..."},{"h":"...","s":"...","i":"...","l":"..."}],"burn":[{"h":"...","s":"...","i":"...","l":"..."},{"h":"...","s":"...","i":"...","l":"..."}],"roast":[{"h":"...","s":"...","i":"...","l":"..."},{"h":"...","s":"...","i":"...","l":"..."}]}}`;
@@ -2499,7 +2501,7 @@ Reply ONLY with JSON (include 2 photo-specific alt captions per mode in "variant
         }
 
         if (!result) {
-          const localKey = localStorage.getItem('bcut_gemini_key');
+          const localKey = localStorage.getItem('witcut_gemini_key') || localStorage.getItem('bcut_gemini_key');
           if (!localKey) {
             if (!silentIfNoKey) {
               apiKeyInput.value = '';
@@ -2510,7 +2512,7 @@ Reply ONLY with JSON (include 2 photo-specific alt captions per mode in "variant
 
           showScanningBadge(t.aiScanning);
           let candidateNames = [];
-          const cachedModel = sessionStorage.getItem('bcut_gemini_model');
+          const cachedModel = sessionStorage.getItem('witcut_gemini_model');
           if (cachedModel) candidateNames.push(cachedModel);
 
           if (candidateNames.length === 0) {
@@ -2518,6 +2520,7 @@ Reply ONLY with JSON (include 2 photo-specific alt captions per mode in "variant
             const listRes = await fetchWithTimeout(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(localKey)}`, {}, 6000);
             if (!listRes.ok) {
               if (listRes.status === 400 || listRes.status === 401 || listRes.status === 403) {
+                localStorage.removeItem('witcut_gemini_key');
                 localStorage.removeItem('bcut_gemini_key');
                 throw new Error(`키 오류(${listRes.status})`);
               }
@@ -2577,17 +2580,18 @@ Reply ONLY with JSON (include 2 photo-specific alt captions per mode in "variant
 
             if (apiRes.ok) {
               workingModel = modelName;
-              sessionStorage.setItem('bcut_gemini_model', modelName);
+              sessionStorage.setItem('witcut_gemini_model', modelName);
               break;
             }
             lastErr = await apiRes.text().catch(() => '');
             if (apiRes.status === 400 || apiRes.status === 401 || apiRes.status === 403) {
+              localStorage.removeItem('witcut_gemini_key');
               localStorage.removeItem('bcut_gemini_key');
-              sessionStorage.removeItem('bcut_gemini_model');
+              sessionStorage.removeItem('witcut_gemini_model');
               throw new Error(`키 오류(${apiRes.status})`);
             }
             if (apiRes.status === 404) {
-              sessionStorage.removeItem('bcut_gemini_model');
+              sessionStorage.removeItem('witcut_gemini_model');
               continue;
             }
           }
@@ -2617,15 +2621,15 @@ Reply ONLY with JSON (include 2 photo-specific alt captions per mode in "variant
           state.subline = result.subline || state.subline;
           state.issue = result.issue || state.issue;
           state.location = result.location || state.location;
-          state.igCaption = result.igCaption || `${result.headline} — ${result.subline || ''} #DRIPCUT`;
+          state.igCaption = result.igCaption || `${result.headline} — ${result.subline || ''} #WITCUT`;
           syncInputs();
           triggerShutter();
           render();
           showBadge(t.aiDone);
         }
       } catch (err) {
-        console.error('B-CUT AI Error:', err);
-        if (err.name === 'AbortError') sessionStorage.removeItem('bcut_gemini_model');
+        console.error('WITCUT AI Error:', err);
+        if (err.name === 'AbortError') sessionStorage.removeItem('witcut_gemini_model');
         const pick = pickFreshDrip(state.spice);
         state.headline = pick.h;
         state.subline = pick.s;
@@ -2649,15 +2653,15 @@ Reply ONLY with JSON (include 2 photo-specific alt captions per mode in "variant
     if (!isLocalHost) editKeyBtn.style.display = 'none';
 
     editKeyBtn.addEventListener('click', () => {
-      apiKeyInput.value = localStorage.getItem('bcut_gemini_key') || '';
+      apiKeyInput.value = localStorage.getItem('witcut_gemini_key') || localStorage.getItem('bcut_gemini_key') || '';
       apiKeyModal.classList.add('open');
     });
     document.getElementById('closeKeyModalBtn').addEventListener('click', () => apiKeyModal.classList.remove('open'));
     document.getElementById('saveKeyBtn').addEventListener('click', () => {
       const k = apiKeyInput.value.trim();
       if (!k) return;
-      localStorage.setItem('bcut_gemini_key', k);
-      sessionStorage.removeItem('bcut_gemini_model');
+      localStorage.setItem('witcut_gemini_key', k);
+      sessionStorage.removeItem('witcut_gemini_model');
       apiKeyModal.classList.remove('open');
       runAiVisionDrip(false);
     });
@@ -2895,19 +2899,19 @@ Reply ONLY with JSON (include 2 photo-specific alt captions per mode in "variant
 
     function getActiveIgCaption() {
       if (state.igCaption) return state.igCaption;
-      const tag = state.lang === 'en' ? '#DRIPCUT #AIcaption #PhotoEssay' : '#드립컷 #오늘의한줄 #AI멘트';
+      const tag = state.lang === 'en' ? '#WITCUT #AIcaption #PhotoEssay' : '#위트컷 #오늘의한줄 #AI멘트';
       return `${state.headline}\n${state.subline}\n${tag}`;
     }
 
     document.getElementById('saveBtn').addEventListener('click', async () => {
-      const filename = `drip-cut-${Date.now()}.jpg`;
+      const filename = `witcut-${Date.now()}.jpg`;
       const dataUrl = canvas.toDataURL('image/jpeg', 0.95);
       igCaptionPreview.textContent = getActiveIgCaption();
 
       if (typeof window.showSaveFilePicker === 'function') {
         try {
           const handle = await window.showSaveFilePicker({
-            id: 'dripcut-export',
+            id: 'witcut-export',
             startIn: 'downloads',
             suggestedName: filename,
             types: [{ description: 'JPEG Image', accept: { 'image/jpeg': ['.jpg', '.jpeg'] } }]
@@ -2945,9 +2949,9 @@ Reply ONLY with JSON (include 2 photo-specific alt captions per mode in "variant
     document.getElementById('shareModalBtn').addEventListener('click', () => {
       canvas.toBlob(async (blob) => {
         if (!blob) return;
-        const file = new File([blob], 'drip-cut-cover.jpg', { type: 'image/jpeg' });
+        const file = new File([blob], 'witcut-cover.jpg', { type: 'image/jpeg' });
         if (navigator.canShare && navigator.canShare({ files: [file] })) {
-          try { await navigator.share({ files: [file], title: 'DRIP CUT', text: getActiveIgCaption() }); } catch (_) {}
+          try { await navigator.share({ files: [file], title: 'WITCUT', text: getActiveIgCaption() }); } catch (_) {}
         } else {
           showBadge(I18N[state.lang].shareFallback);
         }

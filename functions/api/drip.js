@@ -12,7 +12,7 @@ function buildPrompt(spice, lang = 'ko', avoidHeadlines = [], avoidTemplates = [
       roast: 'Playful Roast: Pinpoint the funniest or most chaotic detail in the photo (cropped edge, weird face, messy desk, photobomb) with a comedic plot twist — never body-shame or be cruel.'
     }[spice] || 'Sharp, observant photo caption & cover director';
 
-    return `You are DRIP CUT — a world-class photo essayist, Michelin critic, and comedy copywriter.
+    return `You are WITCUT — a world-class photo essayist, Michelin critic, and comedy copywriter.
 Observe the attached photo closely (food details, lighting, props, expressions, framing) and output ONLY JSON for the best matching template, theme, filter, cover copy, and Instagram/Threads post caption.
 Mode: ${toneDescEn}
 
@@ -33,7 +33,7 @@ Rules:
 7. subline: Witty or memorable English subline (6 to 12 words).
 8. issue: Short badge text (2 to 12 chars, e.g. "★ 4.8", "EXCLUSIVE", "ISSUE 09", "CRITIC").
 9. location: Short uppercase tag (4 to 14 chars, e.g. "NYC 2026", "TABLE 04", "02:14 PM").
-10. igCaption: Ready-to-post 1-2 line Instagram/Threads caption tailored to this photo + 3 hashtags (e.g. #DripCut).
+10. igCaption: Ready-to-post 1-2 line Instagram/Threads caption tailored to this photo + 3 hashtags (e.g. #WitCut).
 
 Reply ONLY with JSON (include 2 photo-specific alt captions per mode in "variants"):${avoidList ? `\nCRITICAL: Do NOT reuse or paraphrase these already-shown headlines; invent a completely fresh angle: ${avoidList}` : ''}
 {"template":"<template_id>","theme":"<theme_id>","filter":"<filter_id>","headline":"...","subline":"...","issue":"...","location":"...","igCaption":"...","variants":{"vibe":[{"h":"...","s":"...","i":"...","l":"..."},{"h":"...","s":"...","i":"...","l":"..."}],"burn":[{"h":"...","s":"...","i":"...","l":"..."},{"h":"...","s":"...","i":"...","l":"..."}],"roast":[{"h":"...","s":"...","i":"...","l":"..."},{"h":"...","s":"...","i":"...","l":"..."}]}}`;
@@ -45,7 +45,7 @@ Reply ONLY with JSON (include 2 photo-specific alt captions per mode in "variant
     roast: '예능 드립: 나영석 PD 스타일! 사진 속 결정적 웃음/NG 포인트(잘린 사람, 반눈, 어질러진 배경, 표정)를 정확히 짚어내어 1초 만에 피식 터지게 만드는 유쾌한 톤 (외모 비하·조롱 금지)'
   }[spice] || '사진 속 디테일을 소름 돋게 짚어내는 AI 컷라인 에디터 톤';
 
-  return `너는 DRIP CUT의 수석 AI 에디터(포토 에세이스트 + 미식 평론가 + 대한민국 최고 예능 PD)다.
+  return `너는 WITCUT의 수석 AI 에디터(포토 에세이스트 + 미식 평론가 + 대한민국 최고 예능 PD)다.
 첨부된 사진 속 음식 재료, 그릇, 빛, 배경 소품, 표정, 구도를 샅샅이 관찰해서 아래 모드에 가장 잘 어울리는 템플릿·테마·필터·카피·인스타 본문을 JSON으로만 출력해라.
 모드: ${toneDesc}
 
@@ -66,7 +66,7 @@ Reply ONLY with JSON (include 2 photo-specific alt captions per mode in "variant
 7. subline: 15~34자 이내의 소름 돋거나 재치 있는 부제 한 줄.
 8. issue: 2~7자 배지 문구 (예: "★ 4.9", "오늘의픽", "ISSUE 09", "단독입수").
 9. location: 4~12자 영문/숫자 태그 (예: "SEOUL 2026", "TABLE 04", "12:30 PM").
-10. igCaption: 이 사진과 함께 인스타·스레드 본문에 바로 복붙할 수 있는 센스 있는 1~2줄 멘트 + 해시태그 3개(예: #드립컷 #오늘의한줄 ...).
+10. igCaption: 이 사진과 함께 인스타·스레드 본문에 바로 복붙할 수 있는 센스 있는 1~2줄 멘트 + 해시태그 3개(예: #위트컷 #오늘의한줄 ...).
 
 반드시 JSON으로만 답해 (유저가 랜덤/모드 버튼을 누를 때 이 사진에 딱 맞는 다른 문구도 바로 볼 수 있도록 "variants"에 각 모드별 2개씩 추가해라):${avoidList ? `\n중요: 이미 나온 다음 헤드라인과 겹치거나 비슷한 말장난은 절대 쓰지 말고 완전히 새로운 관점/단어로 작성해: ${avoidList}` : ''}
 {"template":"<template_id>","theme":"<theme_id>","filter":"<filter_id>","headline":"...","subline":"...","issue":"...","location":"...","igCaption":"...","variants":{"vibe":[{"h":"...","s":"...","i":"...","l":"..."},{"h":"...","s":"...","i":"...","l":"..."}],"burn":[{"h":"...","s":"...","i":"...","l":"..."},{"h":"...","s":"...","i":"...","l":"..."}],"roast":[{"h":"...","s":"...","i":"...","l":"..."},{"h":"...","s":"...","i":"...","l":"..."}]}}`;
