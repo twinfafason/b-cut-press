@@ -1,6 +1,6 @@
 {
-  "name": "B-CUT — 망한 사진 심폐소생",
-  "short_name": "B-CUT",
+  "name": "DRIP CUT — AI가 읽어주는 내 사진 한 줄",
+  "short_name": "DRIP CUT",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#09090b",
