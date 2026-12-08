@@ -1,6 +1,9 @@
-function buildPrompt(spice, lang = 'ko', avoidHeadlines = []) {
+function buildPrompt(spice, lang = 'ko', avoidHeadlines = [], avoidTemplates = []) {
   const avoidList = Array.isArray(avoidHeadlines) && avoidHeadlines.length > 0
     ? avoidHeadlines.slice(-10).map(h => `"${String(h).slice(0, 40)}"`).join(', ')
+    : '';
+  const avoidTplList = Array.isArray(avoidTemplates) && avoidTemplates.length > 0
+    ? avoidTemplates.slice(-3).map(t => `"${String(t)}"`).join(', ')
     : '';
   if (lang === 'en') {
     const toneDescEn = {
@@ -20,16 +23,20 @@ Allowed theme: "classic", "cream", "crimson", "acid", "cobalt"
 Rules:
 1. [HIGHEST PRIORITY SAFETY RULE] If the photo is a memorial/funeral/hospital/solemn scene or features parents/grandparents/elderly family: regardless of selected mode, NEVER joke or trivialize death/aging, avoid "wanted" (DEAD OR ALIVE) and "breaking", and ALWAYS choose "editorial", "polaroid", or "player" with warm, respectful, dignified tribute copy.
 2. [SHARP VISUAL OBSERVATION] Mention specific visual details actually visible in the photo so the user feels "Whoa, how did AI notice THAT?!" Never write generic filler.
-3. For "burn" (Critic) mode on food/drinks, include a star rating in issue or subline (e.g. "★ 4.9") and vivid sensory words.
-4. Never use body-shaming, hate, or mean-spirited insults on any photo.
-5. headline: Punchy English magazine headline (3 to 7 words).
-6. subline: Witty or memorable English subline (6 to 12 words).
-7. issue: Short badge text (2 to 12 chars, e.g. "★ 4.8", "EXCLUSIVE", "ISSUE 09", "CRITIC").
-8. location: Short uppercase tag (4 to 14 chars, e.g. "NYC 2026", "TABLE 04", "02:14 PM").
-9. igCaption: Ready-to-post 1-2 line Instagram/Threads caption tailored to this photo + 3 hashtags (e.g. #DripCut).
+3. [TEMPLATE & THEME DIVERSITY] Do NOT default to "editorial" or "classic"! Actively match across ALL 12 templates:
+   - Food/coffee/cafe: try "receipt", "polaroid", "newspaper", "time", or "editorial"
+   - Scenery/mood/music vibe: try "player", "ott", "polaroid", "national"
+   - Funny/chaotic/friends/pets: try "wanted", "breaking", "secret", "graffiti", "newspaper", "national"${avoidTplList ? `\n   - AVOID these recently used templates unless strictly required by safety rule: ${avoidTplList}` : ''}
+4. For "burn" (Critic) mode on food/drinks, include a star rating in issue or subline (e.g. "★ 4.9") and vivid sensory words.
+5. Never use body-shaming, hate, or mean-spirited insults on any photo.
+6. headline: Punchy English magazine headline (3 to 7 words).
+7. subline: Witty or memorable English subline (6 to 12 words).
+8. issue: Short badge text (2 to 12 chars, e.g. "★ 4.8", "EXCLUSIVE", "ISSUE 09", "CRITIC").
+9. location: Short uppercase tag (4 to 14 chars, e.g. "NYC 2026", "TABLE 04", "02:14 PM").
+10. igCaption: Ready-to-post 1-2 line Instagram/Threads caption tailored to this photo + 3 hashtags (e.g. #DripCut).
 
 Reply ONLY with JSON (include 2 photo-specific alt captions per mode in "variants"):${avoidList ? `\nCRITICAL: Do NOT reuse or paraphrase these already-shown headlines; invent a completely fresh angle: ${avoidList}` : ''}
-{"template":"editorial","theme":"classic","filter":"auto","headline":"...","subline":"...","issue":"...","location":"...","igCaption":"...","variants":{"vibe":[{"h":"...","s":"...","i":"...","l":"..."},{"h":"...","s":"...","i":"...","l":"..."}],"burn":[{"h":"...","s":"...","i":"...","l":"..."},{"h":"...","s":"...","i":"...","l":"..."}],"roast":[{"h":"...","s":"...","i":"...","l":"..."},{"h":"...","s":"...","i":"...","l":"..."}]}}`;
+{"template":"<template_id>","theme":"<theme_id>","filter":"<filter_id>","headline":"...","subline":"...","issue":"...","location":"...","igCaption":"...","variants":{"vibe":[{"h":"...","s":"...","i":"...","l":"..."},{"h":"...","s":"...","i":"...","l":"..."}],"burn":[{"h":"...","s":"...","i":"...","l":"..."},{"h":"...","s":"...","i":"...","l":"..."}],"roast":[{"h":"...","s":"...","i":"...","l":"..."},{"h":"...","s":"...","i":"...","l":"..."}]}}`;
   }
 
   const toneDesc = {
@@ -49,16 +56,20 @@ Reply ONLY with JSON (include 2 photo-specific alt captions per mode in "variant
 규칙:
 1. [최우선 안전 규칙] 사진이 영정사진·추모·장례·병원·엄숙한 분위기이거나 부모님/조부모님/어르신이 나온 경우: 선택된 모드와 무관하게 절대 장난치거나 죽음/노화를 희화화하지 말고, "wanted"(DEAD OR ALIVE)나 "breaking" 템플릿을 피하며, 반드시 "editorial", "polaroid", 또는 "player"로 따뜻하고 품격 있는 존중/기억의 문구만 작성해라.
 2. [소름 돋는 디테일 관찰] 사진 속에 실제로 보이는 사소한 디테일(예: 반찬 그릇, 김이 모락모락 나는 국물, 테이블 위 영수증, 창밖 빛, 가장자리 잘린 소품 등)을 정확히 언급해서 유저가 "와 AI가 이것까지 봤네?" 하고 소름 돋게 만들어라. 뻔하고 추상적인 칭찬은 금지.
-3. 음식/카페 사진에서 "burn"(미식·공간 비평) 모드일 때는 issue 배지나 부제에 별점(예: "★ 4.8")을 포함하고, 맛/식감/온도를 생생하게 묘사해라.
-4. 외모 비하, 혐오, 상처 주는 조롱은 어떤 사진에서도 절대 금지한다.
-5. headline: 8~16자 이내의 강렬한 한국어 제목.
-6. subline: 15~34자 이내의 소름 돋거나 재치 있는 부제 한 줄.
-7. issue: 2~7자 배지 문구 (예: "★ 4.9", "오늘의픽", "ISSUE 09", "단독입수").
-8. location: 4~12자 영문/숫자 태그 (예: "SEOUL 2026", "TABLE 04", "12:30 PM").
-9. igCaption: 이 사진과 함께 인스타·스레드 본문에 바로 복붙할 수 있는 센스 있는 1~2줄 멘트 + 해시태그 3개(예: #드립컷 #오늘의한줄 ...).
+3. [템플릿·테마 다양성 필수] 습관적으로 "editorial"(보그)이나 "classic"만 고르지 마라! 12종 템플릿과 5종 테마를 사진 분위기에 맞게 골고루 써라:
+   - 음식·카페·디저트: "receipt"(영수증), "polaroid"(폴라로이드), "newspaper"(일간지 특종), "time", "editorial" 중 골고루 선택
+   - 풍경·감성·밤거리·음악 느낌: "player"(재생중), "ott"(OTT 1위), "polaroid", "national"(다큐)
+   - 웃긴 순간·친구·반려동물·사건사고: "wanted", "breaking"(속보), "secret"(기밀문서), "graffiti", "newspaper", "national"${avoidTplList ? `\n   - 직전에 이미 쓴 다음 템플릿은 피하고 다른 템플릿을 골라라(안전 규칙 예외 제외): ${avoidTplList}` : ''}
+4. 음식/카페 사진에서 "burn"(미식·공간 비평) 모드일 때는 issue 배지나 부제에 별점(예: "★ 4.8")을 포함하고, 맛/식감/온도를 생생하게 묘사해라.
+5. 외모 비하, 혐오, 상처 주는 조롱은 어떤 사진에서도 절대 금지한다.
+6. headline: 8~16자 이내의 강렬한 한국어 제목.
+7. subline: 15~34자 이내의 소름 돋거나 재치 있는 부제 한 줄.
+8. issue: 2~7자 배지 문구 (예: "★ 4.9", "오늘의픽", "ISSUE 09", "단독입수").
+9. location: 4~12자 영문/숫자 태그 (예: "SEOUL 2026", "TABLE 04", "12:30 PM").
+10. igCaption: 이 사진과 함께 인스타·스레드 본문에 바로 복붙할 수 있는 센스 있는 1~2줄 멘트 + 해시태그 3개(예: #드립컷 #오늘의한줄 ...).
 
 반드시 JSON으로만 답해 (유저가 랜덤/모드 버튼을 누를 때 이 사진에 딱 맞는 다른 문구도 바로 볼 수 있도록 "variants"에 각 모드별 2개씩 추가해라):${avoidList ? `\n중요: 이미 나온 다음 헤드라인과 겹치거나 비슷한 말장난은 절대 쓰지 말고 완전히 새로운 관점/단어로 작성해: ${avoidList}` : ''}
-{"template":"editorial","theme":"classic","filter":"auto","headline":"...","subline":"...","issue":"...","location":"...","igCaption":"...","variants":{"vibe":[{"h":"...","s":"...","i":"...","l":"..."},{"h":"...","s":"...","i":"...","l":"..."}],"burn":[{"h":"...","s":"...","i":"...","l":"..."},{"h":"...","s":"...","i":"...","l":"..."}],"roast":[{"h":"...","s":"...","i":"...","l":"..."},{"h":"...","s":"...","i":"...","l":"..."}]}}`;
+{"template":"<template_id>","theme":"<theme_id>","filter":"<filter_id>","headline":"...","subline":"...","issue":"...","location":"...","igCaption":"...","variants":{"vibe":[{"h":"...","s":"...","i":"...","l":"..."},{"h":"...","s":"...","i":"...","l":"..."}],"burn":[{"h":"...","s":"...","i":"...","l":"..."},{"h":"...","s":"...","i":"...","l":"..."}],"roast":[{"h":"...","s":"...","i":"...","l":"..."},{"h":"...","s":"...","i":"...","l":"..."}]}}`;
 }
 
 async function getCandidateModels(apiKey) {
@@ -101,7 +112,7 @@ export async function onRequestPost(context) {
   }
 
   try {
-    const { imageBase64, spice, lang, avoidHeadlines } = await context.request.json();
+    const { imageBase64, spice, lang, avoidHeadlines, avoidTemplates } = await context.request.json();
     if (!imageBase64) {
       return new Response(JSON.stringify({ error: 'Missing imageBase64' }), {
         status: 400,
@@ -125,7 +136,7 @@ export async function onRequestPost(context) {
         body: JSON.stringify({
           contents: [{
             parts: [
-              { text: buildPrompt(spice, lang, avoidHeadlines) },
+              { text: buildPrompt(spice, lang, avoidHeadlines, avoidTemplates) },
               { inline_data: { mime_type: 'image/jpeg', data: imageBase64 } }
             ]
           }],
@@ -141,7 +152,7 @@ export async function onRequestPost(context) {
           body: JSON.stringify({
             contents: [{
               parts: [
-                { text: buildPrompt(spice, lang, avoidHeadlines) },
+                { text: buildPrompt(spice, lang, avoidHeadlines, avoidTemplates) },
                 { inline_data: { mime_type: 'image/jpeg', data: imageBase64 } }
               ]
             }],
