@@ -1,32 +1,59 @@
-function buildPrompt(spice, lang = 'ko', avoidHeadlines = [], avoidTemplates = []) {
+const TEMPLATE_MOODS = {
+  bridgerton:   { name: 'Dentelle',      ko: '파리 엠보싱 레이스와 붉은 왁스 실 봉인 — 고전적 우아함, 비밀 편지, 로맨틱 살롱 무드', en: 'Parisian embossed lace & crimson wax seal — classic romance, private letter, salon elegance' },
+  editorial:    { name: 'Couture',       ko: '오트 쿠튀르 패션 매거진 커버 — 대담하고 세련된 화보 헤드라인과 런웨이 감각', en: 'Haute couture fashion magazine cover — bold, chic editorial headline & runway poise' },
+  louvre:       { name: 'Cartouche',     ko: '바로크·르네상스 조각 금장 액자와 황동 명판 — 명화 전시 도록처럼 격조 있고 시적인 문장', en: 'Ornate gilded baroque frame & brass museum plaque — dignified, poetic fine-art catalog tone' },
+  mfa:          { name: 'Passe-partout', ko: '월넛 원목과 45° 베벨 화이트 매트 — 절제되고 지적인 현대 미술관 큐레이터 캡션', en: 'Walnut wood & beveled museum mat — restrained, intellectual gallery curator caption' },
+  orsay:        { name: 'Loggia',        ko: '아이보리 석조 아치와 코린트 기둥 회랑 — 유럽 고전 건축의 빛과 그림자, 서정적 여운', en: 'Ivory limestone arch & Corinthian colonnade — classical European architectural light & lyricism' },
+  stainedglass: { name: 'Vitrail',       ko: '대성당 로즈윈도우 스테인드글라스 — 빛이 스며드는 황홀하고 신비로운 색채와 경건한 감탄', en: 'Cathedral rose-window stained glass — luminous, transcendent color and reverent wonder' },
+  illuminated:  { name: 'Codex',         ko: '15세기 금박 채식 양피지 필사본 — 오래된 서사시·연대기의 한 페이지 같은 고전적 문체', en: '15th-century gold-leaf illuminated manuscript — timeless chronicle & poetic parchment verse' },
+  atelier:      { name: 'Atelier',       ko: '파리 메종·향수 라벨 메달리온 — 향기, 질감, 오후의 빛을 기록하는 프렌치 아틀리에 시선', en: 'Parisian maison medallion — sensory notes of scent, texture, and quiet studio afternoon' },
+  receipt:      { name: 'Brasserie',     ko: '파리 클래식 브라세리(비스트로) 영수증 — 센스 있는 주문서·테이블 기록과 경쾌한 미식 위트', en: 'Classic Parisian brasserie check — clever table note, menu wit, and culinary charm' },
+  time:         { name: 'À la Une',      ko: '강렬한 테두리의 매거진 1면 커버 — 시대의 인물·사건처럼 임팩트 있는 1면 선언', en: 'Iconic framed front-page magazine cover — bold, era-defining cover statement' },
+  polaroid:     { name: 'Instantané',    ko: '아날로그 즉석 사진 한 컷 — 사진 밑 여백에 손글씨로 적어둔 듯 솔직하고 따뜻한 찰나의 기억', en: 'Instant analog photograph — candid, warm handwritten-note intimacy capturing a fleeting moment' },
+  newspaper:    { name: 'Gazette',       ko: '클래식 유럽 일간지 1면(La Gazette) — 위트 넘치는 특종 기사·호외 헤드라인 톤', en: 'Classic European broadsheet front page — witty headline journalism & special-edition flair' },
+  moma:         { name: 'Bauhaus',       ko: '스위스·바우하우스 모더니즘 그리드 — 조형미, 선, 색면, 구조를 날카롭게 포착하는 미니멀 카피', en: 'Modernist Bauhaus Swiss grid — sharp architectural phrasing on form, line, and geometry' },
+  guggenheim:   { name: 'Rotunda',       ko: '원형 돔 갤러리 로툰다 — 중심에 시선이 모이는 조각적·건축적 사유와 현대미술 감각', en: 'Circular domed rotunda gallery — centered, sculptural contemporary art contemplation' },
+  kinfolk:      { name: 'Wabi',          ko: '여백과 정적의 와비사비 에디토리얼 — 덜어낼수록 깊어지는 느린 호흡과 담백한 문장', en: 'Wabi-sabi quiet editorial — spare, unhurried words celebrating stillness and negative space' },
+  film35:       { name: 'Négatif',       ko: '35mm 아날로그 필름 스트립과 빛번짐 — 인화실에서 방금 건진 듯한 아날로그 노스탤지어', en: '35mm analog film strip with warm light leak — darkroom nostalgia & raw candid cinema' },
+  postcard:     { name: 'Veduta',        ko: '우표와 소인이 찍힌 유럽 풍경 엽서 — 여행지에서 누군가에게 띄우는 짧은 안부와 풍경 기록', en: 'Vintage European scenic postcard — brief heartfelt travel dispatch from afar' },
+  botanical:    { name: 'Herbier',       ko: '18세기 프랑스 식물 표본 동판화 — 자연과 사물을 세밀하게 관찰한 도감·학명 같은 시적 기록', en: '18th-century French botanical plate — delicate naturalist field-note & poetic taxonomy' },
+  vinyl:        { name: 'Opus',          ko: '12인치 LP 레코드 슬리브 — 앨범 커버처럼 어울리는 트랙 제목과 선율·리듬의 여운', en: '12-inch vinyl LP sleeve — evocative album title & liner-note rhythm as if scored to music' },
+  cinema:       { name: 'Scène',         ko: '누벨바그 2.39:1 아나모픽 시네마 자막 — 영화의 결정적 한 장면 속 명대사 같은 자막체 문구', en: 'French New Wave anamorphic cinema still — iconic film-subtitle line from a pivotal scene' }
+};
+
+function buildPrompt(spice, lang = 'ko', avoidHeadlines = [], avoidTemplates = [], lockedTemplate = null) {
   const avoidList = Array.isArray(avoidHeadlines) && avoidHeadlines.length > 0
     ? avoidHeadlines.slice(-10).map(h => `"${String(h).slice(0, 40)}"`).join(', ')
     : '';
   const avoidTplList = Array.isArray(avoidTemplates) && avoidTemplates.length > 0
     ? avoidTemplates.slice(-3).map(t => `"${String(t)}"`).join(', ')
     : '';
+  const lockedMood = lockedTemplate && TEMPLATE_MOODS[lockedTemplate] ? TEMPLATE_MOODS[lockedTemplate] : null;
   if (lang === 'en') {
     const toneDescEn = {
       vibe: 'Photo Essay: Notice tiny hidden details (light angle, background props, subtle mood) and write a hauntingly relatable, poetic one-line caption.',
       burn: 'Food & Space Critic: If food/drink is shown, act like a Michelin / Culinary Class Wars judge—praise or critique the sear, plating, textures, and give a witty star rating (e.g. ★ 4.8). If non-food, critique the space/vibe like an architecture/design critic.',
       roast: 'Playful Roast: Pinpoint the funniest or most chaotic detail in the photo (cropped edge, weird face, messy desk, photobomb) with a comedic plot twist — never body-shame or be cruel.'
     }[spice] || 'Sharp, observant photo caption & cover director';
+    const frameRuleEn = lockedMood
+      ? `3. [LOCKED FRAME · MATCH FRAME ATMOSPHERE] The user has already chosen the "${lockedMood.name}" ("${lockedTemplate}") frame. You MUST set "template": "${lockedTemplate}" in your JSON, and craft the headline, subline, issue badge, location tag, and Instagram caption so they blend BOTH specific visual details in the photo AND this frame's signature atmosphere (${lockedMood.en}).`
+      : `3. [TEMPLATE & THEME DIVERSITY] Do NOT default to "editorial" or "classic"! Actively match across ALL 20 curated fine-art & architectural templates & 7 luxury themes:
+   - Café/desserts/flowers/portraits/romantic light: "bridgerton" (Dentelle), "atelier" (Atelier), "orsay" (Loggia), "stainedglass" (Vitrail), "illuminated" (Codex), "botanical" (Herbier), "postcard" (Veduta) with "rose", "regency", "champagne", or "cream"
+   - Gallery/architecture/travel/modern art/minimalism: "louvre" (Cartouche), "mfa" (Passe-partout), "moma" (Bauhaus), "guggenheim" (Rotunda), "kinfolk" (Wabi), "editorial" (Couture)
+   - Culinary/analog/editorial/cinematic/witty moments: "receipt" (Brasserie), "time" (À la Une), "polaroid" (Instantané), "newspaper" (Gazette), "film35" (Négatif), "vinyl" (Opus), "cinema" (Scène)${avoidTplList ? `\n   - AVOID these recently used templates unless strictly required by safety rule: ${avoidTplList}` : ''}`;
 
     return `You are WITCUT — a world-class photo essayist, Michelin critic, and comedy copywriter.
 Observe the attached photo closely (food details, lighting, props, expressions, framing) and output ONLY JSON for the best matching template, theme, filter, cover copy, and Instagram/Threads post caption.
 Mode: ${toneDescEn}
 
-Allowed template: "bridgerton", "editorial", "louvre", "mfa", "orsay", "stainedglass", "illuminated", "atelier", "receipt", "time", "polaroid", "newspaper", "moma", "guggenheim", "kinfolk", "film35", "postcard", "botanical", "vinyl", "cinema"
+Allowed template: ${lockedMood ? `"${lockedTemplate}"` : '"bridgerton", "editorial", "louvre", "mfa", "orsay", "stainedglass", "illuminated", "atelier", "receipt", "time", "polaroid", "newspaper", "moma", "guggenheim", "kinfolk", "film35", "postcard", "botanical", "vinyl", "cinema"'}
 Allowed filter: "auto", "mono", "film", "flash"
 Allowed theme: "classic", "rose", "regency", "champagne", "cream", "crimson", "cobalt"
 
 Rules:
-1. [HIGHEST PRIORITY SAFETY RULE] If the photo is a memorial/funeral/hospital/solemn scene or features parents/grandparents/elderly family: regardless of selected mode, NEVER joke or trivialize death/aging, and ALWAYS choose "louvre", "mfa", "bridgerton", "orsay", or "kinfolk" with warm, respectful, dignified tribute copy.
+1. [HIGHEST PRIORITY SAFETY RULE] If the photo is a memorial/funeral/hospital/solemn scene or features parents/grandparents/elderly family: regardless of selected mode, NEVER joke or trivialize death/aging, and ALWAYS write warm, respectful, dignified tribute copy${lockedMood ? '' : ' (choose "louvre", "mfa", "bridgerton", "orsay", or "kinfolk")'}.
 2. [SHARP VISUAL OBSERVATION] Mention specific visual details actually visible in the photo so the user feels "Whoa, how did AI notice THAT?!" Never write generic filler.
-3. [TEMPLATE & THEME DIVERSITY] Do NOT default to "editorial" or "classic"! Actively match across ALL 20 curated fine-art & architectural templates & 7 luxury themes:
-   - Café/desserts/flowers/portraits/romantic light: "bridgerton" (Dentelle), "atelier" (Atelier), "orsay" (Loggia), "stainedglass" (Vitrail), "illuminated" (Codex), "botanical" (Herbier), "postcard" (Veduta) with "rose", "regency", "champagne", or "cream"
-   - Gallery/architecture/travel/modern art/minimalism: "louvre" (Cartouche), "mfa" (Passe-partout), "moma" (Bauhaus), "guggenheim" (Rotunda), "kinfolk" (Wabi), "editorial" (Couture)
-   - Culinary/analog/editorial/cinematic/witty moments: "receipt" (Brasserie), "time" (À la Une), "polaroid" (Instantané), "newspaper" (Gazette), "film35" (Négatif), "vinyl" (Opus), "cinema" (Scène)${avoidTplList ? `\n   - AVOID these recently used templates unless strictly required by safety rule: ${avoidTplList}` : ''}
+${frameRuleEn}
 4. For "burn" (Critic) mode on food/drinks, include a star rating in issue or subline (e.g. "★ 4.9") and vivid sensory words.
 5. Never use body-shaming, hate, or mean-spirited insults on any photo.
 6. headline: Punchy English magazine headline (3 to 7 words).
@@ -44,22 +71,25 @@ Reply ONLY with JSON (include 2 photo-specific alt captions per mode in "variant
     burn: '미식·공간 비평: 음식·카페 사진이면 미슐랭/흑백요리사 심사위원처럼 재료·윤기·플레이팅·국물 색감까지 소름 돋게 짚어내며 별점(예: ★ 4.8)과 촌철살인 평론을 쓰는 톤. 음식이 아니면 공간·분위기 평론가 톤',
     roast: '예능 드립: 나영석 PD 스타일! 사진 속 결정적 웃음/NG 포인트(잘린 사람, 반눈, 어질러진 배경, 표정)를 정확히 짚어내어 1초 만에 피식 터지게 만드는 유쾌한 톤 (외모 비하·조롱 금지)'
   }[spice] || '사진 속 디테일을 소름 돋게 짚어내는 AI 컷라인 에디터 톤';
+  const frameRuleKo = lockedMood
+    ? `3. [프레임 고정 · 무드 반영 필수] 유저가 이미 "${lockedMood.name}"("${lockedTemplate}") 프레임을 직접 선택했습니다. JSON의 "template" 값은 반드시 "${lockedTemplate}"으로 유지하고, 사진 속 디테일과 이 프레임의 고유한 분위기(${lockedMood.ko})가 한 작품처럼 어우러지도록 헤드라인·부제·배지·위치 태그·인스타 캡션을 작성해라.`
+    : `3. [템플릿·테마 다양성 필수] 습관적으로 "editorial"이나 "classic"만 고르지 마라! 20종 아트·건축 에디토리얼 템플릿과 7종 테마를 사진 분위기에 맞게 골고루 써라:
+   - 카페·디저트·꽃·인물·로맨틱한 빛: "bridgerton"(Dentelle), "atelier"(Atelier), "orsay"(Loggia), "stainedglass"(Vitrail), "illuminated"(Codex), "botanical"(Herbier), "postcard"(Veduta) + "rose"/"regency"/"champagne"/"cream" 추천
+   - 갤러리·건축·여행·모던아트·여백: "louvre"(Cartouche), "mfa"(Passe-partout), "moma"(Bauhaus), "guggenheim"(Rotunda), "kinfolk"(Wabi), "editorial"(Couture)
+   - 미식·아날로그·영화·일상·위트: "receipt"(Brasserie), "time"(À la Une), "polaroid"(Instantané), "newspaper"(Gazette), "film35"(Négatif), "vinyl"(Opus), "cinema"(Scène)${avoidTplList ? `\n   - 직전에 이미 쓴 다음 템플릿은 피하고 다른 템플릿을 골라라(안전 규칙 예외 제외): ${avoidTplList}` : ''}`;
 
   return `너는 WITCUT의 수석 AI 에디터(포토 에세이스트 + 미식 평론가 + 대한민국 최고 예능 PD)다.
 첨부된 사진 속 음식 재료, 그릇, 빛, 배경 소품, 표정, 구도를 샅샅이 관찰해서 아래 모드에 가장 잘 어울리는 템플릿·테마·필터·카피·인스타 본문을 JSON으로만 출력해라.
 모드: ${toneDesc}
 
-선택 가능한 template: "bridgerton", "editorial", "louvre", "mfa", "orsay", "stainedglass", "illuminated", "atelier", "receipt", "time", "polaroid", "newspaper", "moma", "guggenheim", "kinfolk", "film35", "postcard", "botanical", "vinyl", "cinema"
+선택 가능한 template: ${lockedMood ? `"${lockedTemplate}"` : '"bridgerton", "editorial", "louvre", "mfa", "orsay", "stainedglass", "illuminated", "atelier", "receipt", "time", "polaroid", "newspaper", "moma", "guggenheim", "kinfolk", "film35", "postcard", "botanical", "vinyl", "cinema"'}
 선택 가능한 filter: "auto", "mono", "film", "flash"
 선택 가능한 theme: "classic", "rose", "regency", "champagne", "cream", "crimson", "cobalt"
 
 규칙:
-1. [최우선 안전 규칙] 사진이 영정사진·추모·장례·병원·엄숙한 분위기이거나 부모님/조부모님/어르신이 나온 경우: 선택된 모드와 무관하게 절대 장난치거나 죽음/노화를 희화화하지 말고, 반드시 "louvre", "mfa", "bridgerton", "orsay", 또는 "kinfolk"로 따뜻하고 품격 있는 존중/기억의 문구만 작성해라.
+1. [최우선 안전 규칙] 사진이 영정사진·추모·장례·병원·엄숙한 분위기이거나 부모님/조부모님/어르신이 나온 경우: 선택된 모드와 무관하게 절대 장난치거나 죽음/노화를 희화화하지 말고, 반드시 따뜻하고 품격 있는 존중/기억의 문구만 작성해라${lockedMood ? '' : '("louvre", "mfa", "bridgerton", "orsay", 또는 "kinfolk" 선택)'}.
 2. [소름 돋는 디테일 관찰] 사진 속에 실제로 보이는 사소한 디테일(예: 반찬 그릇, 김이 모락모락 나는 국물, 테이블 위 영수증, 창밖 빛, 가장자리 잘린 소품 등)을 정확히 언급해서 유저가 "와 AI가 이것까지 봤네?" 하고 소름 돋게 만들어라. 뻔하고 추상적인 칭찬은 금지.
-3. [템플릿·테마 다양성 필수] 습관적으로 "editorial"이나 "classic"만 고르지 마라! 20종 아트·건축 에디토리얼 템플릿과 7종 테마를 사진 분위기에 맞게 골고루 써라:
-   - 카페·디저트·꽃·인물·로맨틱한 빛: "bridgerton"(Dentelle), "atelier"(Atelier), "orsay"(Loggia), "stainedglass"(Vitrail), "illuminated"(Codex), "botanical"(Herbier), "postcard"(Veduta) + "rose"/"regency"/"champagne"/"cream" 추천
-   - 갤러리·건축·여행·모던아트·여백: "louvre"(Cartouche), "mfa"(Passe-partout), "moma"(Bauhaus), "guggenheim"(Rotunda), "kinfolk"(Wabi), "editorial"(Couture)
-   - 미식·아날로그·영화·일상·위트: "receipt"(Brasserie), "time"(À la Une), "polaroid"(Instantané), "newspaper"(Gazette), "film35"(Négatif), "vinyl"(Opus), "cinema"(Scène)${avoidTplList ? `\n   - 직전에 이미 쓴 다음 템플릿은 피하고 다른 템플릿을 골라라(안전 규칙 예외 제외): ${avoidTplList}` : ''}
+${frameRuleKo}
 4. 음식/카페 사진에서 "burn"(미식·공간 비평) 모드일 때는 issue 배지나 부제에 별점(예: "★ 4.8")을 포함하고, 맛/식감/온도를 생생하게 묘사해라.
 5. 외모 비하, 혐오, 상처 주는 조롱은 어떤 사진에서도 절대 금지한다.
 6. headline: 8~16자 이내의 강렬한 한국어 제목.
@@ -113,7 +143,7 @@ module.exports = async function handler(req, res) {
   }
 
   try {
-    const { imageBase64, spice, lang, avoidHeadlines, avoidTemplates } = req.body || {};
+    const { imageBase64, spice, lang, avoidHeadlines, avoidTemplates, lockedTemplate } = req.body || {};
     if (!imageBase64) {
       return res.status(400).json({ error: 'Missing imageBase64' });
     }
@@ -134,7 +164,7 @@ module.exports = async function handler(req, res) {
         body: JSON.stringify({
           contents: [{
             parts: [
-              { text: buildPrompt(spice, lang, avoidHeadlines, avoidTemplates) },
+              { text: buildPrompt(spice, lang, avoidHeadlines, avoidTemplates, lockedTemplate) },
               { inline_data: { mime_type: 'image/jpeg', data: imageBase64 } }
             ]
           }],
@@ -150,7 +180,7 @@ module.exports = async function handler(req, res) {
           body: JSON.stringify({
             contents: [{
               parts: [
-                { text: buildPrompt(spice, lang, avoidHeadlines, avoidTemplates) },
+                { text: buildPrompt(spice, lang, avoidHeadlines, avoidTemplates, lockedTemplate) },
                 { inline_data: { mime_type: 'image/jpeg', data: imageBase64 } }
               ]
             }],
