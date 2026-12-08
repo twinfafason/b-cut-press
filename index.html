@@ -833,7 +833,15 @@
       { id: 'receipt',      label: '영수증',      labelEn: 'Receipt' },
       { id: 'time',         label: 'TIME',       labelEn: 'TIME' },
       { id: 'polaroid',     label: '폴라로이드',  labelEn: 'Polaroid' },
-      { id: 'newspaper',    label: '신문 1면',    labelEn: 'Times' }
+      { id: 'newspaper',    label: '신문 1면',    labelEn: 'Times' },
+      { id: 'moma',         label: 'MoMA 뉴욕',   labelEn: 'MoMA' },
+      { id: 'guggenheim',   label: '구겐하임',    labelEn: 'Guggenheim' },
+      { id: 'kinfolk',      label: '킨포크',      labelEn: 'Kinfolk' },
+      { id: 'film35',       label: '35mm 필름',   labelEn: 'Film 35' },
+      { id: 'postcard',     label: '파리 엽서',   labelEn: 'Postcard' },
+      { id: 'botanical',    label: '보태니컬',    labelEn: 'Botanical' },
+      { id: 'vinyl',        label: 'LP 바이닐',   labelEn: 'Vinyl LP' },
+      { id: 'cinema',       label: '시네마',      labelEn: 'Cinema' }
     ];
 
     const THEMES = {
@@ -1344,40 +1352,47 @@
       fimg.src = src;
     });
 
+    // Per-template curated demo photography (shown before user uploads their own photo!)
+    const TEMPLATE_SAMPLES = {};
+    function getActivePhoto(tplId) {
+      if (state.hasCustomImage && state.img) return state.img;
+      return TEMPLATE_SAMPLES[tplId] || state.img;
+    }
+
     function createSampleImage() {
-      // Load real photorealistic Parisian Café editorial photograph first!
-      const photo = new Image();
-      photo.crossOrigin = 'anonymous';
-      photo.onload = () => {
-        if (!state.hasCustomImage) {
-          state.img = photo;
-          render();
-          scheduleThumbRefresh();
-        }
-      };
-      photo.onerror = () => {
-        // Fallback luminous sunlit gradient if offline
-        const off = document.createElement('canvas');
-        off.width = 960;
-        off.height = 1200;
-        const octx = off.getContext('2d');
-        const base = octx.createLinearGradient(0, 0, 960, 1200);
-        base.addColorStop(0, '#f3d9cf');
-        base.addColorStop(0.5, '#c9b3aa');
-        base.addColorStop(1, '#4c403c');
-        octx.fillStyle = base;
-        octx.fillRect(0, 0, 960, 1200);
-        const fallback = new Image();
-        fallback.onload = () => {
-          if (!state.hasCustomImage) {
-            state.img = fallback;
-            render();
-            scheduleThumbRefresh();
+      // Load real Parisian Café photo as primary hero sample + bespoke curated photos for all other 19 templates
+      const loadDemoImg = (key, src, isPrimary = false) => {
+        const im = new Image();
+        im.crossOrigin = 'anonymous';
+        im.onload = () => {
+          TEMPLATE_SAMPLES[key] = im;
+          if (isPrimary && !state.hasCustomImage) {
+            state.img = im;
           }
+          scheduleFrameAssetRender();
         };
-        fallback.src = off.toDataURL();
+        if (isPrimary) {
+          im.onerror = () => {
+            const off = document.createElement('canvas');
+            off.width = 720; off.height = 1080;
+            const octx = off.getContext('2d');
+            const base = octx.createLinearGradient(0, 0, 720, 1080);
+            base.addColorStop(0, '#f3d9cf'); base.addColorStop(1, '#4c403c');
+            octx.fillStyle = base; octx.fillRect(0, 0, 720, 1080);
+            const fb = new Image();
+            fb.onload = () => { if (!state.hasCustomImage) { state.img = fb; scheduleFrameAssetRender(); } };
+            fb.src = off.toDataURL();
+          };
+        }
+        im.src = src;
       };
-      photo.src = '/frames/sample-cafe.jpg';
+
+      loadDemoImg('bridgerton', '/frames/sample-cafe.jpg', true);
+      TEMPLATES.forEach(t => {
+        if (t.id !== 'bridgerton') {
+          loadDemoImg(t.id, `/frames/samples/${t.id}.jpg`, false);
+        }
+      });
     }
 
     // Cross-platform pixel-level filter & blur cache (100% iOS Safari compatible)
@@ -2120,8 +2135,18 @@
 
     function renderScene(W, H, activeTpl, isMini = false) {
       ctx.clearRect(0, 0, W, H);
-      if (!state.img) return;
+      const photoImg = getActivePhoto(activeTpl);
+      if (!photoImg) return;
+      const savedMainImg = state.img;
+      state.img = photoImg;
+      try {
+        renderSceneInner(W, H, activeTpl, isMini);
+      } finally {
+        state.img = savedMainImg;
+      }
+    }
 
+    function renderSceneInner(W, H, activeTpl, isMini = false) {
       if (!isMini && state.showOriginal) {
         drawCoverImage(state.img, W, H, 0, 0, 0, true);
         return;
@@ -3092,6 +3117,331 @@
         ctx.fillText('SPECIAL EDITION  ·  WITCUT', W / 2, H - 36);
       }
 
+      else if (activeTpl === 'moma') {
+        // MoMA New York Swiss Bauhaus Exhibition Poster
+        const th = THEMES[state.theme] || THEMES.classic;
+        const isDark = state.theme === 'crimson' || state.theme === 'cobalt';
+        const bg = isDark ? th.paper : '#f6f4ef';
+        const ink = isDark ? '#f4f2ec' : '#141414';
+        const barCol = state.theme === 'classic' ? '#1d4ed8' : th.accent;
+
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, W, H);
+
+        // Bold Swiss architectural color block top-left
+        ctx.fillStyle = barCol;
+        ctx.fillRect(58, 58, 220, 18);
+
+        ctx.fillStyle = ink;
+        ctx.font = '900 84px "Pretendard", sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText('MoMA', 54, 164);
+
+        ctx.font = '700 18px "Space Mono", monospace';
+        ctx.textAlign = 'right';
+        ctx.fillStyle = isDark ? 'rgba(244,242,236,0.72)' : 'rgba(20,20,20,0.62)';
+        ctx.fillText(`NEW YORK · ${state.issue}`, W - 58, 126);
+        ctx.fillText('MODERN ARCHIVE 2026', W - 58, 154);
+
+        ctx.strokeStyle = ink;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.moveTo(58, 194); ctx.lineTo(W - 58, 194); ctx.stroke();
+
+        // Asymmetric Swiss Gallery Print
+        const padX = 58, padTop = 224, padBot = Math.round(H * 0.23);
+        drawCoverImage(state.img, W, H, padX, padTop, padBot);
+
+        const textY = H - padBot + 72;
+        ctx.fillStyle = ink;
+        ctx.font = '800 48px "Pretendard", sans-serif';
+        const usedH = wrapText(state.headline, 58, textY, W - 116, 60, 'left');
+
+        ctx.fillStyle = isDark ? 'rgba(244,242,236,0.76)' : 'rgba(20,20,20,0.70)';
+        ctx.font = '400 25px "Pretendard", sans-serif';
+        wrapText(state.subline, 58, textY + usedH + 10, W - 116, 35, 'left');
+
+        ctx.fillStyle = barCol;
+        ctx.fillRect(58, H - 56, W - 116, 6);
+      }
+
+      else if (activeTpl === 'guggenheim') {
+        // Guggenheim Sculptural Alabaster Rotunda Circle Gallery
+        const th = THEMES[state.theme] || THEMES.classic;
+        const isDark = state.theme === 'crimson' || state.theme === 'cobalt';
+        const bg = isDark ? th.paper : (state.theme === 'rose' ? '#faf0f2' : (state.theme === 'regency' ? '#e5eef6' : '#f3efe7'));
+        const ink = isDark ? '#f5f0e6' : '#24201c';
+        const lineCol = isDark ? 'rgba(216,190,137,0.42)' : 'rgba(36,32,28,0.18)';
+
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, W, H);
+
+        // Concentric subtle Guggenheim spiral architectural rings
+        const cx = W / 2, cy = Math.round(H * 0.44);
+        const r = 410;
+        ctx.save();
+        [r + 68, r + 36, r + 14].forEach((rr, i) => {
+          ctx.beginPath();
+          ctx.arc(cx, cy, rr, 0, Math.PI * 2);
+          ctx.strokeStyle = lineCol;
+          ctx.lineWidth = i === 2 ? 2.4 : 1.2;
+          ctx.stroke();
+        });
+        ctx.restore();
+
+        // Top Rotunda Header
+        ctx.fillStyle = ink;
+        ctx.font = '600 20px "Space Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText('G U G G E N H E I M   ·   R O T U N D A', W / 2, 86);
+
+        // Circular Sculptural Photo Window
+        ctx.save();
+        ctx.shadowColor = 'rgba(0,0,0,0.22)';
+        ctx.shadowBlur = 32;
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.fillStyle = '#000';
+        ctx.fill();
+        ctx.restore();
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.clip();
+        drawCoverImage(state.img, W, H, cx - r, cy - r, H - (cy + r));
+        ctx.restore();
+
+        // Serene Architectural Exhibition Placard Below
+        const copyY = cy + r + 116;
+        ctx.fillStyle = ink;
+        ctx.font = '700 44px "Gowun Batang", "Cormorant Garamond", serif';
+        const usedH = wrapText(state.headline, W / 2, copyY, W - 160, 56, 'center');
+        ctx.fillStyle = isDark ? 'rgba(245,240,230,0.72)' : 'rgba(36,32,28,0.68)';
+        ctx.font = 'italic 500 24px "Gowun Batang", "Cormorant Garamond", serif';
+        wrapText(state.subline, W / 2, copyY + usedH + 8, W - 180, 34, 'center');
+
+        ctx.fillStyle = isDark ? '#d8be89' : 'rgba(36,32,28,0.48)';
+        ctx.font = '700 15px "Space Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(`COLLECTION ${state.issue}  ·  ${state.location}`, W / 2, H - 56);
+      }
+
+      else if (activeTpl === 'kinfolk') {
+        // Kinfolk Quiet Luxury Nordic Editorial Spread
+        const isDark = state.theme === 'crimson' || state.theme === 'cobalt';
+        const bg = isDark ? (THEMES[state.theme]?.paper || '#141311') : '#f6f3ec';
+        const ink = isDark ? '#f3ede2' : '#23201c';
+
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, W, H);
+
+        ctx.fillStyle = ink;
+        ctx.font = '400 72px "Cormorant Garamond", "Instrument Serif", serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('K I N F O L K', W / 2, 134);
+
+        ctx.font = '400 16px "Space Mono", monospace';
+        ctx.fillStyle = isDark ? 'rgba(243,237,226,0.58)' : 'rgba(35,32,28,0.52)';
+        ctx.fillText(`WITCUT EDITION  ·  ${state.issue}  ·  SLOW LIVING`, W / 2, 174);
+
+        const padX = 114, padTop = 224, padBot = Math.round(H * 0.24);
+        drawCoverImage(state.img, W, H, padX, padTop, padBot);
+
+        const textY = H - padBot + 90;
+        ctx.fillStyle = ink;
+        ctx.font = '600 38px "Gowun Batang", "Cormorant Garamond", serif';
+        const usedH = wrapText(state.headline, W / 2, textY, W - 220, 50, 'center');
+        ctx.fillStyle = isDark ? 'rgba(243,237,226,0.72)' : 'rgba(35,32,28,0.68)';
+        ctx.font = 'italic 400 22px "Gowun Batang", "Cormorant Garamond", serif';
+        wrapText(state.subline, W / 2, textY + usedH + 8, W - 240, 32, 'center');
+      }
+
+      else if (activeTpl === 'film35') {
+        // Authentic Kodak Portra 400 35mm Film Strip w/ Sprocket Holes
+        ctx.fillStyle = '#12100e';
+        ctx.fillRect(0, 0, W, H);
+
+        // Left & right rounded 35mm sprocket holes
+        ctx.fillStyle = '#070606';
+        ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+        ctx.lineWidth = 1.5;
+        const holeW = 36, holeH = 52, gapY = 98;
+        for (let hy = 46; hy < H - 46; hy += gapY) {
+          [26, W - 26 - holeW].forEach(hx => {
+            ctx.beginPath();
+            ctx.roundRect ? ctx.roundRect(hx, hy, holeW, holeH, 8) : ctx.rect(hx, hy, holeW, holeH);
+            ctx.fill();
+            ctx.stroke();
+          });
+        }
+
+        // Amber Kodak edge-imprint film markings
+        ctx.fillStyle = '#e8a948';
+        ctx.font = '700 18px "Space Mono", monospace';
+        ctx.textAlign = 'left';
+        ctx.fillText('KODAK PORTRA 400', 96, 62);
+        ctx.textAlign = 'center';
+        ctx.fillText('▲ 24A', W / 2, 62);
+        ctx.textAlign = 'right';
+        ctx.fillText('WITCUT 35MM', W - 96, 62);
+
+        const padX = 96, padTop = 94, padBot = Math.round(H * 0.21);
+        drawCoverImage(state.img, W, H, padX, padTop, padBot);
+
+        // Subtle warm analog light leak along right edge of film frame
+        const leak = ctx.createLinearGradient(W - padX - 140, 0, W - padX, 0);
+        leak.addColorStop(0, 'rgba(255, 132, 62, 0)');
+        leak.addColorStop(1, 'rgba(255, 132, 62, 0.22)');
+        ctx.fillStyle = leak;
+        ctx.fillRect(W - padX - 140, padTop, 140, H - padTop - padBot);
+
+        const textY = H - padBot + 78;
+        ctx.fillStyle = '#f4ead8';
+        ctx.font = '700 40px "Gowun Batang", "Pretendard", serif';
+        const usedH = wrapText(state.headline, 96, textY, W - 192, 52, 'left');
+        ctx.fillStyle = 'rgba(244, 234, 216, 0.72)';
+        ctx.font = '400 22px "Pretendard", sans-serif';
+        wrapText(state.subline, 96, textY + usedH + 6, W - 192, 32, 'left');
+
+        ctx.fillStyle = '#e8a948';
+        ctx.font = '700 16px "Space Mono", monospace';
+        ctx.textAlign = 'left';
+        ctx.fillText(`FRAME 24A  ·  ${state.issue}`, 96, H - 36);
+        ctx.textAlign = 'right';
+        ctx.fillText(state.location, W - 96, H - 36);
+      }
+
+      else if (activeTpl === 'botanical') {
+        // Kew Gardens 18th-c. French Botanical Herbarium Plate
+        const isDark = state.theme === 'crimson' || state.theme === 'cobalt';
+        const bg = isDark ? (THEMES[state.theme]?.paper || '#141311') : '#f7f1e3';
+        const ink = isDark ? '#f4ede0' : '#2d2922';
+        const ruleCol = isDark ? '#c9ae7a' : '#8b7a5e';
+
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, W, H);
+
+        // Copperplate double engraved border
+        ctx.strokeStyle = ruleCol;
+        ctx.lineWidth = 2.4;
+        ctx.strokeRect(48, 48, W - 96, H - 96);
+        ctx.lineWidth = 1;
+        ctx.strokeRect(58, 58, W - 116, H - 116);
+
+        ctx.fillStyle = ruleCol;
+        ctx.font = '600 16px "Space Mono", monospace';
+        ctx.textAlign = 'left';
+        ctx.fillText('TAB. XXVI', 86, 102);
+        ctx.textAlign = 'right';
+        ctx.fillText('HERBARIUM WITCUT', W - 86, 102);
+
+        const padX = 112, padTop = 138, padBot = Math.round(H * 0.25);
+        drawCoverImage(state.img, W, H, padX, padTop, padBot);
+        ctx.strokeStyle = ruleCol;
+        ctx.lineWidth = 1.6;
+        ctx.strokeRect(padX, padTop, W - padX * 2, H - padTop - padBot);
+
+        const copyY = H - padBot + 82;
+        ctx.fillStyle = ink;
+        ctx.font = 'italic 700 44px "Cormorant Garamond", "Gowun Batang", serif';
+        const usedH = wrapText(state.headline, W / 2, copyY, W - 200, 56, 'center');
+        ctx.fillStyle = isDark ? 'rgba(244,237,224,0.74)' : 'rgba(45,41,34,0.72)';
+        ctx.font = 'italic 500 23px "Gowun Batang", "Cormorant Garamond", serif';
+        wrapText(state.subline, W / 2, copyY + usedH + 6, W - 220, 32, 'center');
+
+        ctx.fillStyle = ruleCol;
+        ctx.font = '600 15px "Space Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(`FLORA ET MOMENTUM  ·  ${state.location}`, W / 2, H - 82);
+      }
+
+      else if (activeTpl === 'vinyl') {
+        // 12-Inch Matte Cardboard LP Record Sleeve
+        const isDark = state.theme !== 'cream' && state.theme !== 'champagne' && state.theme !== 'rose';
+        const bg = isDark ? '#181614' : (THEMES[state.theme]?.paper || '#f2ece1');
+        const ink = isDark ? '#f3ece0' : '#1c1916';
+        const acc = isDark ? '#d4b886' : '#8c6d3f';
+
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, W, H);
+
+        // Authentic subtle circular LP ring-wear patina on cardboard sleeve
+        const ring = ctx.createRadialGradient(W / 2, H * 0.44, 340, W / 2, H * 0.44, 495);
+        ring.addColorStop(0, 'rgba(255,255,255,0)');
+        ring.addColorStop(0.86, 'rgba(255,255,255,0)');
+        ring.addColorStop(0.93, isDark ? 'rgba(255,245,224,0.06)' : 'rgba(60,45,25,0.06)');
+        ring.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.fillStyle = ring;
+        ctx.fillRect(0, 0, W, H);
+
+        ctx.fillStyle = acc;
+        ctx.font = '700 17px "Space Mono", monospace';
+        ctx.textAlign = 'left';
+        ctx.fillText('SIDE A  ·  33⅓ RPM', 78, 86);
+        ctx.textAlign = 'right';
+        ctx.fillText('STEREO · HI-FI', W - 78, 86);
+
+        // Square LP Album Cover Window
+        const artW = W - 156;
+        const artY = 122;
+        drawCoverImage(state.img, W, H, 78, artY, H - (artY + artW));
+
+        const copyY = artY + artW + 84;
+        ctx.fillStyle = ink;
+        ctx.font = '800 46px "Pretendard", "Gowun Batang", sans-serif';
+        const usedH = wrapText(state.headline, 78, copyY, W - 156, 58, 'left');
+        ctx.fillStyle = isDark ? 'rgba(243,236,224,0.72)' : 'rgba(28,25,22,0.68)';
+        ctx.font = '400 24px "Pretendard", sans-serif';
+        wrapText(state.subline, 78, copyY + usedH + 10, W - 156, 34, 'left');
+
+        ctx.fillStyle = acc;
+        ctx.font = '700 16px "Space Mono", monospace';
+        ctx.textAlign = 'left';
+        ctx.fillText(`WITCUT RECORDS  ·  ${state.issue}`, 78, H - 56);
+        ctx.textAlign = 'right';
+        ctx.fillText(state.location, W - 78, H - 56);
+      }
+
+      else if (activeTpl === 'cinema') {
+        // French New Wave / Wong Kar-wai 2.39:1 Anamorphic Cinema Still
+        ctx.fillStyle = '#090909';
+        ctx.fillRect(0, 0, W, H);
+
+        const barH = Math.round(H * 0.165);
+        drawCoverImage(state.img, W, H, 0, barH, barH);
+
+        // Subtle cinema bottom shadow inside frame for iconic subtitles
+        const subGrad = ctx.createLinearGradient(0, H - barH - 260, 0, H - barH);
+        subGrad.addColorStop(0, 'rgba(0,0,0,0)');
+        subGrad.addColorStop(1, 'rgba(0,0,0,0.78)');
+        ctx.fillStyle = subGrad;
+        ctx.fillRect(0, H - barH - 260, W, 260);
+
+        // Top Festival Credit in black letterbox bar
+        ctx.fillStyle = 'rgba(236, 228, 213, 0.52)';
+        ctx.font = '600 16px "Space Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(`FESTIVAL DE WITCUT  ·  35MM ANAMORPHIC  ·  ${state.location}`, W / 2, Math.round(barH * 0.56));
+
+        // Iconic Pale-Yellow Cinema Subtitles inside bottom of frame
+        ctx.save();
+        ctx.shadowColor = 'rgba(0,0,0,0.92)';
+        ctx.shadowBlur = 10;
+        ctx.fillStyle = '#f8e9a8';
+        ctx.font = '600 38px "Gowun Batang", "Pretendard", serif';
+        const usedH = wrapText(`“${state.headline}”`, W / 2, H - barH - 116, W - 140, 48, 'center');
+        ctx.fillStyle = 'rgba(255, 250, 232, 0.90)';
+        ctx.font = 'italic 500 24px "Gowun Batang", "Cormorant Garamond", serif';
+        wrapText(state.subline, W / 2, H - barH - 116 + usedH + 6, W - 160, 32, 'center');
+        ctx.restore();
+
+        // Bottom Letterbox Cast Credit
+        ctx.fillStyle = 'rgba(236, 228, 213, 0.45)';
+        ctx.font = '600 15px "Space Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(`SCENE ${state.issue}  ·  DIRECTED BY MOMENT`, W / 2, H - Math.round(barH * 0.44));
+      }
+
       // Apply global theme tint & accent hairline when a non-classic theme is active
       const activeTheme = THEMES[state.theme];
       if (activeTheme && activeTheme.id !== 'classic') {
@@ -3099,7 +3449,7 @@
           ctx.fillStyle = activeTheme.tint;
           ctx.fillRect(0, 0, W, H);
         }
-        if (!['time', 'louvre', 'mfa', 'orsay', 'bridgerton', 'stainedglass', 'illuminated', 'atelier', 'polaroid', 'newspaper', 'receipt'].includes(state.template)) {
+        if (!['time', 'louvre', 'mfa', 'orsay', 'bridgerton', 'stainedglass', 'illuminated', 'atelier', 'polaroid', 'newspaper', 'receipt', 'moma', 'guggenheim', 'kinfolk', 'film35', 'postcard', 'botanical', 'vinyl', 'cinema'].includes(state.template)) {
           ctx.strokeStyle = activeTheme.frame;
           ctx.lineWidth = 8;
           ctx.strokeRect(4, 4, W - 8, H - 8);
@@ -3873,23 +4223,26 @@ Reply ONLY with JSON (include 2 photo-specific alt captions per mode in "variant
           float rx = uv.x + flute * 0.011;
 
           // 3 ultra-slow breathing vertical champagne-gold & bronze light pillars
-          float t = uTime * 0.14;
-          float beam1 = exp(-pow((rx - (0.28 + 0.24 * sin(t * 0.72))) * 4.4, 2.0));
-          float beam2 = exp(-pow((rx - (0.72 + 0.22 * cos(t * 0.54 + 1.4))) * 3.8, 2.0));
-          float beam3 = exp(-pow((rx - (0.50 + 0.30 * sin(t * 0.38 + 2.8))) * 5.2, 2.0));
+          float t = uTime * 0.55;
+          float beam1 = exp(-pow((rx - (0.26 + 0.30 * sin(t * 0.72))) * 5.0, 2.0));
+          float beam2 = exp(-pow((rx - (0.74 + 0.26 * cos(t * 0.54 + 1.4))) * 4.4, 2.0));
+          float beam3 = exp(-pow((rx - (0.50 + 0.38 * sin(t * 0.38 + 2.8))) * 6.0, 2.0));
+          // Thin fast-sweeping accent beam so the motion is clearly visible
+          float beam4 = exp(-pow((rx - fract(t * 0.045)) * 16.0, 2.0)) * 0.8;
 
           // Soft vertical falloff (brighter near upper gallery skylight)
           float vGrad = smoothstep(0.0, 0.85, uv.y) * 0.75 + 0.25;
-          float lightField = (beam1 * 0.55 + beam2 * 0.48 + beam3 * 0.36) * vGrad;
+          float lightField = (beam1 * 0.85 + beam2 * 0.75 + beam3 * 0.6 + beam4) * vGrad;
 
           // Deep warm obsidian -> espresso bronze -> brushed champagne gold shimmer
           vec3 obsidian  = vec3(0.058, 0.054, 0.047);
           vec3 bronze    = vec3(0.165, 0.132, 0.092);
           vec3 champagne = vec3(0.831, 0.722, 0.525);
 
-          vec3 col = mix(obsidian, bronze, clamp(lightField * 0.88, 0.0, 1.0));
-          // Delicate vertical specular highlight catching the fluted glass ridges
-          float ridgeSpecular = fluteEdge * (0.022 + lightField * 0.095);
+          vec3 col = mix(obsidian, bronze, clamp(lightField * 1.1, 0.0, 1.0));
+          col += champagne * lightField * 0.16;
+          // Vertical specular highlight catching the fluted glass ridges
+          float ridgeSpecular = fluteEdge * (0.03 + lightField * 0.2);
           col += champagne * ridgeSpecular;
 
           // Subtle center-focus gallery vignette so hero card always commands attention
