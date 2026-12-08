@@ -22,3 +22,22 @@
 1. 저장소를 Cloudflare Pages에 연결합니다.
 2. Settings → Environment variables에 `GEMINI_API_KEY`를 추가합니다.
 3. 배포 완료! (`/functions/api/drip.js`가 `/api/drip`으로 자동 동작)
+
+## 3. 〈살롱 방명록 · 작은 전시실〉 Supabase 연동 (선택)
+방문자들의 후기와 전시 작품을 저장·공유하려면 무료 Supabase 프로젝트에서 아래만 설정하세요:
+1. **SQL Editor**에서 테이블 생성:
+```sql
+create table if not exists witcut_salon (
+  id bigint generated always as identity primary key,
+  author text not null default 'Anonyme',
+  note text default '',
+  template text default 'Atelier',
+  image_url text,
+  approved boolean not null default true,
+  created_at timestamptz not null default now()
+);
+```
+2. **Storage**에서 `salon` 버킷을 생성하고 **Public**으로 설정합니다.
+3. Vercel(또는 Cloudflare) 환경변수에 아래 2개를 추가합니다:
+   - `SUPABASE_URL`
+   - `SUPABASE_SERVICE_ROLE_KEY` (또는 RLS 정책을 연 `SUPABASE_ANON_KEY`)

@@ -604,22 +604,162 @@
 
     .modal-box {
       width: 100%;
-      max-width: 340px;
-      background: #141417;
+      max-width: 356px;
+      max-height: 90dvh;
+      overflow-y: auto;
+      background: #141311;
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 16px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 11px;
       text-align: center;
+      scrollbar-width: none;
     }
+    .modal-box::-webkit-scrollbar { display: none; }
     .modal-box img {
       width: 100%;
-      max-height: 58dvh;
+      max-height: 46dvh;
       object-fit: contain;
       border-radius: 10px;
       border: 1px solid var(--border);
+    }
+    .salon-box {
+      margin-top: 2px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(212, 184, 134, 0.16);
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .salon-box-title {
+      font-family: 'Cormorant Garamond', 'Gowun Batang', serif;
+      font-size: 14px;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .salon-link-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      font-size: 11px;
+      color: var(--muted);
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      font-family: inherit;
+    }
+    .salon-link-btn:hover { color: var(--accent); }
+    .salon-check-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11px;
+      color: rgba(236, 228, 213, 0.72);
+      cursor: pointer;
+      user-select: none;
+    }
+    .salon-check-row input {
+      accent-color: #d4b886;
+      width: 13px;
+      height: 13px;
+      cursor: pointer;
+    }
+    .salon-modal-box {
+      max-width: 410px;
+      text-align: left;
+      gap: 14px;
+    }
+    .salon-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid rgba(212, 184, 134, 0.16);
+      padding-bottom: 10px;
+    }
+    .salon-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      color: var(--text);
+      margin: 0;
+    }
+    .salon-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin: 3px 0 0;
+    }
+    .salon-section-lbl {
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 2px 0 6px;
+    }
+    .salon-notes-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .salon-note-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(212, 184, 134, 0.14);
+      border-radius: 10px;
+      padding: 9px 11px;
+    }
+    .salon-note-text {
+      font-family: 'Gowun Batang', 'Cormorant Garamond', serif;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--text);
+      margin: 0 0 5px;
+    }
+    .salon-note-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+    .salon-wall-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .salon-wall-card {
+      background: #0d0c0a;
+      border: 1px solid rgba(212, 184, 134, 0.18);
+      border-radius: 8px;
+      overflow: hidden;
+      padding: 3px;
+      cursor: pointer;
+      transition: border-color 0.16s ease, transform 0.16s ease;
+    }
+    .salon-wall-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+    .salon-wall-card img {
+      width: 100%;
+      aspect-ratio: 2 / 3;
+      object-fit: cover;
+      border-radius: 5px;
+      border: none;
+      display: block;
+    }
+    .salon-wall-cap {
+      font-size: 9.5px;
+      color: var(--muted);
+      padding: 4px 3px 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .modal-tip {
       font-size: 12px;
@@ -670,6 +810,12 @@
         <span class="brand-logo">WITCUT</span>
       </div>
       <div class="top-actions">
+        <button class="top-icon-btn" id="openSalonBtn" title="살롱 방명록 · 작은 전시실" aria-label="Salon Guestbook">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+            <rect x="7" y="7" width="10" height="10" rx="1"></rect>
+          </svg>
+        </button>
         <button class="top-icon-btn dock-btn" data-drawer="filter" id="dockFilterBtn" title="스타일 · 필터 · 문구 편집" aria-label="Studio Settings">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
             <line x1="4" y1="6" x2="20" y2="6"></line>
@@ -805,13 +951,51 @@
       <p class="modal-tip" id="exportModalTip">저장 완료! 모바일에서는<br><strong>이미지를 꾹 눌러 '사진 저장'</strong>도 가능합니다</p>
       <img id="exportImg" alt="WITCUT 결과 이미지" />
       <div id="igCaptionPreview" style="font-size:11px; color:#d4d4d8; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1); border-radius:10px; padding:8px 10px; margin-bottom:8px; text-align:left; line-height:1.45;"></div>
-      <div style="margin-bottom:10px;">
-        <button class="btn-secondary" id="copyIgTagBtn" style="width:100%; font-size:11px; padding:8px 10px; border-color:rgba(229,255,79,0.35); color:var(--accent);">인스타·스레드 본문 멘트 복사</button>
+      <div style="margin-bottom:4px;">
+        <button class="btn-secondary" id="copyIgTagBtn" style="width:100%; font-size:11px; padding:8px 10px; border-color:rgba(212,184,134,0.35); color:var(--accent);">인스타·스레드 본문 멘트 복사</button>
       </div>
       <div class="input-row" style="grid-template-columns:1fr 1fr;">
         <button class="btn-secondary" id="closeModalBtn">닫기</button>
         <button class="btn-primary" id="shareModalBtn">공유하기</button>
       </div>
+      <div class="salon-box">
+        <div class="salon-box-title">
+          <span id="salonBoxHeading">LIVRE D'OR · 살롱 방명록</span>
+          <button type="button" class="salon-link-btn" id="viewSalonFromExportBtn">전시실 구경하기 →</button>
+        </div>
+        <input type="text" class="input-field" id="salonNoteInput" maxlength="120" placeholder="짧은 감상이나 감사 한 마디 (선택)" />
+        <div class="input-row" style="grid-template-columns:1fr auto; align-items:center;">
+          <input type="text" class="input-field" id="salonAuthorInput" maxlength="20" placeholder="서명 (예: Paris, J.)" />
+          <button type="button" class="btn-secondary" id="salonSubmitBtn" style="padding:8px 12px; font-size:11.5px; white-space:nowrap;">남기기</button>
+        </div>
+        <label class="salon-check-row">
+          <input type="checkbox" id="salonSharePhoto" />
+          <span id="salonShareLabel">내 작품도 작은 살롱 갤러리에 함께 전시하기</span>
+        </label>
+        <div id="salonSubmitStatus" style="font-size:11px; color:var(--accent); display:none;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Miniature Salon Exhibition & Guestbook Modal -->
+  <div class="modal-backdrop" id="salonModal">
+    <div class="modal-box salon-modal-box">
+      <div class="salon-header">
+        <div>
+          <h2 class="salon-title">SALON · LIVRE D'OR</h2>
+          <p class="salon-sub" id="salonModalSub">작은 방명록과 사용자들이 전시한 순간들</p>
+        </div>
+        <button type="button" class="btn-secondary" id="closeSalonBtn" style="padding:6px 12px; font-size:11.5px;">닫기</button>
+      </div>
+      <div>
+        <div class="salon-section-lbl" id="salonWallLbl">EXHIBITION WALL</div>
+        <div class="salon-wall-grid" id="salonWallGrid"></div>
+      </div>
+      <div>
+        <div class="salon-section-lbl" id="salonNotesLbl">GUESTBOOK NOTES</div>
+        <div class="salon-notes-list" id="salonNotesList"></div>
+      </div>
+      <p id="salonHintFoot" style="font-size:10.5px; color:var(--muted); margin:0; line-height:1.45; display:none;"></p>
     </div>
   </div>
 
@@ -1199,7 +1383,20 @@
         aiScanning: '✨ AI가 사진 속 디테일 읽는 중...',
         aiDone: '✨ 아틀리에 문구 완성',
         resetPose: '구도 초기화',
-        shareFallback: '이미지를 꾹 눌러 저장 후 공유하세요'
+        shareFallback: '이미지를 꾹 눌러 저장 후 공유하세요',
+        salonBtnTitle: '살롱 방명록 · 작은 전시실',
+        salonHeading: "LIVRE D'OR · 살롱 방명록",
+        salonViewLink: '전시실 구경하기 →',
+        salonNotePh: '짧은 감상이나 감사 한 마디 (선택)',
+        salonAuthorPh: '서명 (예: Seoul, M.)',
+        salonSubmit: '남기기',
+        salonSubmitting: '기록 중...',
+        salonSharePhoto: '내 작품도 작은 살롱 갤러리에 함께 전시하기',
+        salonSaved: '✓ 살롱 방명록에 따뜻하게 기록되었습니다',
+        salonSub: '작은 방명록과 사용자들이 전시한 순간들',
+        salonWall: 'EXHIBITION WALL',
+        salonNotes: 'GUESTBOOK NOTES',
+        salonEmptyNotes: '첫 번째 방명록 한 마디를 남겨보세요.'
       },
       en: {
         langBtn: 'EN',
@@ -1228,7 +1425,20 @@
         aiScanning: '✨ AI reading hidden details...',
         aiDone: '✨ AI caption & cover ready',
         resetPose: 'Frame Reset',
-        shareFallback: 'Long-press image to save & share'
+        shareFallback: 'Long-press image to save & share',
+        salonBtnTitle: 'Salon Guestbook & Mini Gallery',
+        salonHeading: "LIVRE D'OR · GUESTBOOK",
+        salonViewLink: 'Visit Salon →',
+        salonNotePh: 'Leave a short appreciation note (optional)',
+        salonAuthorPh: 'Signature (e.g. J. in Paris)',
+        salonSubmit: 'Sign',
+        salonSubmitting: 'Saving...',
+        salonSharePhoto: 'Exhibit this framed work in the Salon Gallery',
+        salonSaved: '✓ Recorded in the Salon Guestbook',
+        salonSub: 'Quiet appreciation notes & exhibited works',
+        salonWall: 'EXHIBITION WALL',
+        salonNotes: 'GUESTBOOK NOTES',
+        salonEmptyNotes: 'Be the first to sign the Salon guestbook.'
       }
     };
 
@@ -1274,6 +1484,17 @@
       document.getElementById('copyIgTagBtn').textContent = t.copyIgTag;
       document.getElementById('closeModalBtn').textContent = t.close;
       document.getElementById('shareModalBtn').textContent = t.share;
+      document.getElementById('openSalonBtn').title = t.salonBtnTitle;
+      document.getElementById('salonBoxHeading').textContent = t.salonHeading;
+      document.getElementById('viewSalonFromExportBtn').textContent = t.salonViewLink;
+      document.getElementById('salonNoteInput').placeholder = t.salonNotePh;
+      document.getElementById('salonAuthorInput').placeholder = t.salonAuthorPh;
+      document.getElementById('salonSubmitBtn').textContent = t.salonSubmit;
+      document.getElementById('salonShareLabel').textContent = t.salonSharePhoto;
+      document.getElementById('salonModalSub').textContent = t.salonSub;
+      document.getElementById('salonWallLbl').textContent = t.salonWall;
+      document.getElementById('salonNotesLbl').textContent = t.salonNotes;
+      document.getElementById('closeSalonBtn').textContent = t.close;
 
       document.querySelectorAll('.thumb-item').forEach(el => {
         const tp = TEMPLATES.find(item => item.id === el.dataset.tpl);
@@ -4225,6 +4446,7 @@ ${frameRuleKo}
       const filename = `witcut-${Date.now()}.jpg`;
       const dataUrl = getExportDataUrl();
       igCaptionPreview.textContent = getActiveIgCaption();
+      salonSubmitStatus.style.display = 'none';
 
       if (typeof window.showSaveFilePicker === 'function') {
         try {
@@ -4264,6 +4486,176 @@ ${frameRuleKo}
     });
 
     document.getElementById('closeModalBtn').addEventListener('click', () => exportModal.classList.remove('open'));
+
+    // Salon Guestbook & Miniature Exhibition Gallery
+    const salonModal = document.getElementById('salonModal');
+    const salonWallGrid = document.getElementById('salonWallGrid');
+    const salonNotesList = document.getElementById('salonNotesList');
+    const salonNoteInput = document.getElementById('salonNoteInput');
+    const salonAuthorInput = document.getElementById('salonAuthorInput');
+    const salonSharePhoto = document.getElementById('salonSharePhoto');
+    const salonSubmitBtn = document.getElementById('salonSubmitBtn');
+    const salonSubmitStatus = document.getElementById('salonSubmitStatus');
+    const salonHintFoot = document.getElementById('salonHintFoot');
+
+    function getSalonLocalItems() {
+      try {
+        const raw = localStorage.getItem('witcut_salon_local');
+        const arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function saveSalonLocalItem(entry) {
+      const list = getSalonLocalItems();
+      list.unshift(entry);
+      try {
+        localStorage.setItem('witcut_salon_local', JSON.stringify(list.slice(0, 12)));
+      } catch (_) {}
+    }
+
+    function getSalonThumbDataUrl() {
+      const tw = 420;
+      const th = Math.round(tw * (canvas.height / canvas.width));
+      const c = document.createElement('canvas');
+      c.width = tw;
+      c.height = th;
+      const cctx = c.getContext('2d');
+      cctx.fillStyle = '#0f0e0c';
+      cctx.fillRect(0, 0, tw, th);
+      cctx.drawImage(canvas, 0, 0, tw, th);
+      return c.toDataURL('image/jpeg', 0.80);
+    }
+
+    function renderSalonItems(items, configured) {
+      const t = I18N[state.lang];
+      const fallbackDemo = [
+        { author: 'Curator', note: state.lang === 'en' ? 'Quiet light and a frame that makes an ordinary afternoon feel like a museum print.' : '평범한 오후의 커피 한 잔이 작은 미술관 엽서처럼 남네요. 고맙습니다.', template: 'Dentelle', image_url: '/frames/sample-cafe.jpg', created_at: new Date().toISOString() },
+        { author: 'Atelier M.', note: state.lang === 'en' ? 'Loggia & Vitrail frames are stunning—no clutter, just pure mood.' : 'Loggia랑 Vitrail 프레임이 과하지 않고 정말 우아해요.', template: 'Loggia', image_url: '/frames/samples/orsay.jpg', created_at: new Date().toISOString() },
+        { author: 'N. in Seoul', note: state.lang === 'en' ? 'Kept my framing intact and wrote a caption that matched Opus.' : '프레임 고른 뒤 문구만 바꿔주는 기능이 정말 센스 있습니다.', template: 'Opus', image_url: '/frames/samples/vinyl.jpg', created_at: new Date().toISOString() }
+      ];
+      const merged = items.length > 0 ? items : [...getSalonLocalItems(), ...fallbackDemo];
+
+      const photoItems = merged.filter(x => x.image_url).slice(0, 9);
+      salonWallGrid.innerHTML = '';
+      photoItems.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'salon-wall-card';
+        const img = document.createElement('img');
+        img.src = item.image_url;
+        img.alt = item.template || 'WITCUT';
+        img.loading = 'lazy';
+        const cap = document.createElement('div');
+        cap.className = 'salon-wall-cap';
+        cap.textContent = `${item.template || 'Atelier'} · ${item.author || 'Anonyme'}`;
+        card.appendChild(img);
+        card.appendChild(cap);
+        salonWallGrid.appendChild(card);
+      });
+
+      const noteItems = merged.filter(x => x.note).slice(0, 12);
+      salonNotesList.innerHTML = '';
+      if (noteItems.length === 0) {
+        const empty = document.createElement('p');
+        empty.style.cssText = 'font-size:12px; color:var(--muted); margin:0;';
+        empty.textContent = t.salonEmptyNotes;
+        salonNotesList.appendChild(empty);
+      } else {
+        noteItems.forEach(item => {
+          const box = document.createElement('div');
+          box.className = 'salon-note-card';
+          const p = document.createElement('p');
+          p.className = 'salon-note-text';
+          p.textContent = `“${item.note}”`;
+          const meta = document.createElement('div');
+          meta.className = 'salon-note-meta';
+          const left = document.createElement('span');
+          left.textContent = `— ${item.author || 'Anonyme'}`;
+          const right = document.createElement('span');
+          right.textContent = item.template || 'Atelier';
+          meta.appendChild(left);
+          meta.appendChild(right);
+          box.appendChild(p);
+          box.appendChild(meta);
+          salonNotesList.appendChild(box);
+        });
+      }
+
+      if (!configured) {
+        salonHintFoot.style.display = 'block';
+        salonHintFoot.textContent = state.lang === 'en'
+          ? 'Preview mode: connect Supabase env vars on Vercel to share guestbook & gallery across all visitors.'
+          : '미리보기 모드: Vercel에 Supabase 환경변수를 연결하면 모든 방문자의 방명록과 전시가 실시간 공유됩니다.';
+      } else {
+        salonHintFoot.style.display = 'none';
+      }
+    }
+
+    async function openSalonModal() {
+      salonModal.classList.add('open');
+      renderSalonItems([], true);
+      try {
+        const res = await fetch('/api/gallery');
+        if (res.ok) {
+          const data = await res.json();
+          renderSalonItems(Array.isArray(data.items) ? data.items : [], Boolean(data.configured));
+          return;
+        }
+      } catch (_) {}
+      renderSalonItems([], false);
+    }
+
+    document.getElementById('openSalonBtn').addEventListener('click', openSalonModal);
+    document.getElementById('viewSalonFromExportBtn').addEventListener('click', () => {
+      exportModal.classList.remove('open');
+      openSalonModal();
+    });
+    document.getElementById('closeSalonBtn').addEventListener('click', () => salonModal.classList.remove('open'));
+    salonModal.addEventListener('click', (e) => {
+      if (e.target === salonModal) salonModal.classList.remove('open');
+    });
+
+    salonSubmitBtn.addEventListener('click', async () => {
+      const t = I18N[state.lang];
+      const note = salonNoteInput.value.trim();
+      const author = salonAuthorInput.value.trim() || 'Anonyme';
+      const includePhoto = salonSharePhoto.checked;
+      if (!note && !includePhoto) {
+        salonNoteInput.focus();
+        return;
+      }
+
+      salonSubmitBtn.disabled = true;
+      salonSubmitBtn.textContent = t.salonSubmitting;
+      const tplObj = TEMPLATES.find(x => x.id === state.template);
+      const tplName = tplObj ? tplObj.label : state.template;
+      const imageDataUrl = includePhoto ? getSalonThumbDataUrl() : null;
+
+      try {
+        const res = await fetch('/api/gallery', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ author, note, template: tplName, includePhoto, imageDataUrl })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || data.localOnly || !data.configured) {
+          saveSalonLocalItem({ author, note, template: tplName, image_url: imageDataUrl, created_at: new Date().toISOString() });
+        }
+        salonNoteInput.value = '';
+        salonSharePhoto.checked = false;
+        salonSubmitStatus.style.display = 'block';
+        salonSubmitStatus.textContent = t.salonSaved;
+      } catch (_) {
+        saveSalonLocalItem({ author, note, template: tplName, image_url: imageDataUrl, created_at: new Date().toISOString() });
+        salonSubmitStatus.style.display = 'block';
+        salonSubmitStatus.textContent = t.salonSaved;
+      } finally {
+        salonSubmitBtn.disabled = false;
+        salonSubmitBtn.textContent = t.salonSubmit;
+      }
+    });
     document.getElementById('shareModalBtn').addEventListener('click', () => {
       canvas.toBlob(async (blob) => {
         if (!blob) return;
