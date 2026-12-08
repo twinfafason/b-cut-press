@@ -128,45 +128,50 @@
     .top-actions {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       flex-shrink: 0;
     }
 
-    .top-link {
+    .top-icon-btn {
+      width: 28px;
+      height: 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       background: transparent;
-      border: none;
-      color: var(--muted);
-      font-size: 12px;
-      font-weight: 500;
-      letter-spacing: 0.03em;
-      padding: 4px 2px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      color: rgba(236, 228, 213, 0.56);
       cursor: pointer;
-      font-family: inherit;
-      white-space: nowrap;
-      transition: color 0.15s ease;
+      padding: 0;
+      transition: all 0.16s ease;
     }
-    .top-link:hover,
-    .top-link.active {
+    .top-icon-btn:hover,
+    .top-icon-btn.active {
       color: var(--accent);
+      border-color: rgba(212, 184, 134, 0.35);
+      background: rgba(212, 184, 134, 0.08);
     }
 
     .tpl-counter {
       font-family: 'Cormorant Garamond', 'Instrument Serif', serif;
-      font-size: 16px;
+      font-size: 16.5px;
       font-weight: 500;
       letter-spacing: 0.08em;
-      color: rgba(236, 228, 213, 0.78);
+      color: rgba(236, 228, 213, 0.82);
       min-width: 52px;
       text-align: right;
       white-space: nowrap;
       user-select: none;
     }
 
-    /* Hero Stage with Right-Edge Next-Card Coverflow Peek */
+    /* Hero Stage with Right-Edge Next-Card Coverflow Peek (strictly clipped — zero shift!) */
     .stage-area {
       flex: 1 1 auto;
       min-height: 0;
+      width: 100%;
       position: relative;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -178,6 +183,7 @@
       position: relative;
       width: 100%;
       height: 100%;
+      overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -186,35 +192,42 @@
     .stage-wrap {
       position: relative;
       z-index: 3;
-      background: #171614;
-      border-radius: 16px;
-      overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.82), 0 0 0 1px rgba(212, 184, 134, 0.08);
+      background: transparent;
+      border-radius: 14px;
+      overflow: visible;
+      border: none;
+      box-shadow: none;
       touch-action: none;
       cursor: grab;
       transition: transform 0.22s ease;
     }
     .stage-wrap:active { cursor: grabbing; }
+    .stage-wrap canvas#previewCanvas {
+      border-radius: 12px;
+      filter: drop-shadow(0 24px 48px rgba(0, 0, 0, 0.84));
+    }
+    .stage-wrap.is-diecut canvas#previewCanvas {
+      border-radius: 0;
+      filter: drop-shadow(0 22px 42px rgba(0, 0, 0, 0.88));
+    }
 
     /* Peeking Next Template Card on the right edge */
     .peek-card {
       position: absolute;
       z-index: 1;
-      right: -32%;
+      right: -30%;
       top: 50%;
-      transform: translateY(-50%) rotate(4.5deg) scale(0.84);
-      border-radius: 14px;
+      transform: translateY(-50%) rotate(4.2deg) scale(0.84);
+      border-radius: 12px;
       overflow: hidden;
-      opacity: 0.42;
+      opacity: 0.44;
       box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65);
-      border: 1px solid rgba(255, 255, 255, 0.08);
       cursor: pointer;
       transition: opacity 0.2s ease, transform 0.25s ease;
     }
     .peek-card:hover {
       opacity: 0.64;
-      transform: translateY(-50%) rotate(3deg) scale(0.86);
+      transform: translateY(-50%) rotate(2.8deg) scale(0.86);
     }
     .peek-card canvas {
       display: block;
@@ -614,17 +627,30 @@
   <div class="bg-editorial-wall" aria-hidden="true"></div>
 
   <div class="app-shell">
-    <!-- Serene Minimal Editorial Header -->
+    <!-- Serene Minimal Editorial Header (100% Mockup Silhouette) -->
     <header class="topbar">
       <div class="brand">
         <span class="brand-logo">WITCUT</span>
       </div>
       <div class="top-actions">
-        <button class="top-link dock-btn" data-drawer="filter" id="dockFilterBtn">스타일</button>
-        <button class="top-link dock-btn" data-drawer="copy" id="dockCopyBtn">문구</button>
-        <button class="top-link" id="langBtn" title="Switch Language">KR</button>
-        <button class="top-link" id="editKeyBtn" title="Gemini API 키 변경" aria-label="API Key">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;">
+        <button class="top-icon-btn dock-btn" data-drawer="filter" id="dockFilterBtn" title="스타일 · 필터 · 문구 편집" aria-label="Studio Settings">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" y1="6" x2="20" y2="6"></line>
+            <circle cx="9" cy="6" r="2"></circle>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <circle cx="15" cy="12" r="2"></circle>
+            <line x1="4" y1="18" x2="20" y2="18"></line>
+            <circle cx="10" cy="18" r="2"></circle>
+          </svg>
+        </button>
+        <button class="top-icon-btn dock-btn" data-drawer="copy" id="dockCopyBtn" title="문구 · 톤 편집" aria-label="Edit Caption">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20h9"></path>
+            <path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+          </svg>
+        </button>
+        <button class="top-icon-btn" id="editKeyBtn" title="Gemini API 키 변경" aria-label="API Key">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"></path>
           </svg>
         </button>
@@ -674,6 +700,7 @@
           <button class="pill-btn" data-filter="none">무보정</button>
         </div>
         <div class="pill-row" id="stampRow">
+          <button class="pill-btn" id="langBtn" type="button">KR</button>
           <button class="pill-btn" id="ratioBtn" type="button"><span id="ratioLabel">4:5</span></button>
           <button class="pill-btn" id="beforePipBtn" type="button">BEFORE</button>
           <button class="pill-btn active" data-stamp="">스탬프 없음</button>
@@ -1041,11 +1068,15 @@
       const curStr = String(idx + 1).padStart(2, '0');
       const totStr = String(TEMPLATES.length).padStart(2, '0');
       tplCounterEl.textContent = `${curStr} / ${totStr}`;
+      stageWrap.classList.toggle('is-diecut', state.template === 'bridgerton');
       document.querySelectorAll('.thumb-item').forEach(el => {
         const isAct = el.dataset.tpl === state.template;
         el.classList.toggle('active', isAct);
-        if (isAct) {
-          el.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        if (isAct && thumbStripEl) {
+          // Scroll ONLY inside thumbStripEl — never shift outer page/viewport!
+          const maxScroll = Math.max(0, thumbStripEl.scrollWidth - thumbStripEl.clientWidth);
+          const targetLeft = Math.max(0, Math.min(maxScroll, el.offsetLeft - (thumbStripEl.clientWidth - el.offsetWidth) / 2));
+          thumbStripEl.scrollTo({ left: targetLeft, behavior: 'smooth' });
         }
       });
     }
@@ -1127,8 +1158,8 @@
 
       document.getElementById('langBtn').textContent = t.langBtn;
       document.getElementById('uploadLabel').textContent = t.uploadLabel;
-      document.getElementById('dockFilterBtn').textContent = t.dockFilter;
-      document.getElementById('dockCopyBtn').textContent = t.dockCopy;
+      document.getElementById('dockFilterBtn').title = t.dockFilter;
+      document.getElementById('dockCopyBtn').title = t.dockCopy;
       document.getElementById('aiDripLabel').textContent = t.aiMagic;
       document.getElementById('saveLabel').textContent = t.save;
 
@@ -1255,42 +1286,71 @@
       requestAnimationFrame(() => setTimeout(() => shutterFlash.classList.remove('flash'), 35));
     }
 
-    function createSampleImage() {
-      const off = document.createElement('canvas');
-      off.width = 960;
-      off.height = 1200;
-      const octx = off.getContext('2d');
-      // Luminous sunlit Parisian rose-champagne & soft twilight mist backdrop
-      const base = octx.createLinearGradient(0, 0, 960, 1200);
-      base.addColorStop(0, '#f3d9cf');
-      base.addColorStop(0.38, '#d9b8c4');
-      base.addColorStop(0.72, '#8b7e99');
-      base.addColorStop(1, '#3d354b');
-      octx.fillStyle = base;
-      octx.fillRect(0, 0, 960, 1200);
-
-      // Soft sunlit golden bokeh blooms
-      const blooms = [
-        [240, 260, 340, 'rgba(255, 245, 220, 0.55)'],
-        [740, 340, 300, 'rgba(255, 214, 224, 0.48)'],
-        [480, 620, 380, 'rgba(255, 232, 198, 0.32)'],
-        [200, 920, 280, 'rgba(186, 206, 238, 0.28)']
-      ];
-      blooms.forEach(([bx, by, br, col]) => {
-        const g = octx.createRadialGradient(bx, by, 10, bx, by, br);
-        g.addColorStop(0, col);
-        g.addColorStop(1, 'rgba(255,255,255,0)');
-        octx.fillStyle = g;
-        octx.fillRect(0, 0, 960, 1200);
-      });
-
-      const img = new Image();
-      img.onload = () => {
-        state.img = img;
+    // Preload photorealistic RGBA PNG frame assets
+    const FRAME_ASSETS = {
+      bridgerton: null,
+      renaissance: null,
+      stainedglass: null,
+      illuminated: null
+    };
+    const FRAME_PATHS = {
+      bridgerton: '/frames/frame-lace.png',
+      renaissance: '/frames/frame-renaissance.png',
+      stainedglass: '/frames/frame-stainedglass.png',
+      illuminated: '/frames/frame-abbey.png'
+    };
+    let frameRefreshTimer = null;
+    function scheduleFrameAssetRender() {
+      if (frameRefreshTimer) clearTimeout(frameRefreshTimer);
+      frameRefreshTimer = setTimeout(() => {
         render();
         scheduleThumbRefresh();
+      }, 40);
+    }
+    Object.entries(FRAME_PATHS).forEach(([key, src]) => {
+      const fimg = new Image();
+      fimg.crossOrigin = 'anonymous';
+      fimg.onload = () => {
+        FRAME_ASSETS[key] = fimg;
+        scheduleFrameAssetRender();
       };
-      img.src = off.toDataURL();
+      fimg.src = src;
+    });
+
+    function createSampleImage() {
+      // Load real photorealistic Parisian Café editorial photograph first!
+      const photo = new Image();
+      photo.crossOrigin = 'anonymous';
+      photo.onload = () => {
+        if (!state.hasCustomImage) {
+          state.img = photo;
+          render();
+          scheduleThumbRefresh();
+        }
+      };
+      photo.onerror = () => {
+        // Fallback luminous sunlit gradient if offline
+        const off = document.createElement('canvas');
+        off.width = 960;
+        off.height = 1200;
+        const octx = off.getContext('2d');
+        const base = octx.createLinearGradient(0, 0, 960, 1200);
+        base.addColorStop(0, '#f3d9cf');
+        base.addColorStop(0.5, '#c9b3aa');
+        base.addColorStop(1, '#4c403c');
+        octx.fillStyle = base;
+        octx.fillRect(0, 0, 960, 1200);
+        const fallback = new Image();
+        fallback.onload = () => {
+          if (!state.hasCustomImage) {
+            state.img = fallback;
+            render();
+            scheduleThumbRefresh();
+          }
+        };
+        fallback.src = off.toDataURL();
+      };
+      photo.src = '/frames/sample-cafe.jpg';
     }
 
     // Cross-platform pixel-level filter & blur cache (100% iOS Safari compatible)
@@ -2041,456 +2101,179 @@
       }
 
       if (activeTpl === 'renaissance') {
-        const palettes = {
-          classic:   { frameA: '#f5e4b8', frameB: '#b98f4a', frameC: '#e8d094', mat: '#f8f2e6', ink: '#ffffff', gold: '#ecd298', pearl: '#fffaf0', veil: 'rgba(20,14,10,0.74)' },
-          rose:      { frameA: '#fce4e8', frameB: '#c27b89', frameC: '#f3ccd3', mat: '#fdf2f4', ink: '#ffffff', gold: '#f7d5dc', pearl: '#fff7f8', veil: 'rgba(42,16,24,0.72)' },
-          regency:   { frameA: '#e2eef8', frameB: '#6d8fb0', frameC: '#d8be89', mat: '#eaf1f8', ink: '#ffffff', gold: '#ead39c', pearl: '#f8fbff', veil: 'rgba(16,26,42,0.72)' },
-          champagne: { frameA: '#fbf0cf', frameB: '#c49a52', frameC: '#f0da9e', mat: '#faf5ea', ink: '#ffffff', gold: '#f3dc9f', pearl: '#fffdf5', veil: 'rgba(24,18,12,0.70)' },
-          cream:     { frameA: '#f7ead0', frameB: '#b88b4e', frameC: '#ebd5a7', mat: '#f6efe2', ink: '#ffffff', gold: '#eed7a1', pearl: '#fffaf0', veil: 'rgba(26,20,14,0.70)' },
-          crimson:   { frameA: '#ecd298', frameB: '#9e2636', frameC: '#d4af6e', mat: '#1e0b10', ink: '#fff7eb', gold: '#e8c77f', pearl: '#fff3db', veil: 'rgba(26,8,12,0.78)' },
-          cobalt:    { frameA: '#ecd298', frameB: '#2a4d87', frameC: '#d8be89', mat: '#0e1930', ink: '#f8f3ea', gold: '#ead094', pearl: '#f5f8ff', veil: 'rgba(10,18,36,0.78)' }
-        };
-        const p = palettes[state.theme] || palettes.classic;
+        const frameImg = FRAME_ASSETS.renaissance;
+        if (frameImg) {
+          // Real Museum Florentine Gilded Carved Gold Picture Frame!
+          const padX = Math.round(W * 0.168);
+          const padTop = Math.round(H * 0.102);
+          const padBot = Math.round(H * 0.102);
+          const boxW = W - padX * 2;
+          const boxH = H - padTop - padBot;
 
-        // Luminous Florentine Gilded Gold Background Molding
-        const frameGrad = ctx.createLinearGradient(0, 0, W, H);
-        frameGrad.addColorStop(0, p.frameA);
-        frameGrad.addColorStop(0.32, p.frameB);
-        frameGrad.addColorStop(0.65, p.frameC);
-        frameGrad.addColorStop(1, p.frameB);
-        ctx.fillStyle = frameGrad;
-        ctx.fillRect(0, 0, W, H);
+          drawCoverImage(state.img, W, H, padX, padTop, padBot);
 
-        // Soft cream/gold carved border step
-        ctx.fillStyle = p.mat;
-        ctx.fillRect(22, 22, W - 44, H - 44);
+          // Soft painterly museum vignette inside bottom of photo for legible serif copy
+          const botVeil = ctx.createLinearGradient(0, padTop + boxH - 320, 0, padTop + boxH);
+          botVeil.addColorStop(0, 'rgba(18, 12, 8, 0)');
+          botVeil.addColorStop(0.55, 'rgba(18, 12, 8, 0.45)');
+          botVeil.addColorStop(1, 'rgba(18, 12, 8, 0.78)');
+          ctx.fillStyle = botVeil;
+          ctx.fillRect(padX, padTop + boxH - 320, boxW, 320);
 
-        // Large Luminous Hero Photo (fills 86% width!)
-        const padX = 58, padTop = 58, padBottom = 58;
-        const boxW = W - padX * 2, boxH = H - padTop - padBottom;
+          // Subtle serif gallery caption inside the frame
+          ctx.fillStyle = '#fff9ee';
+          ctx.font = '700 42px "Gowun Batang", "MaruBuri", "Cormorant Garamond", serif';
+          const usedH = wrapText(state.headline, W / 2, padTop + boxH - 134, boxW - 76, 52, 'center');
+          ctx.fillStyle = 'rgba(248, 236, 210, 0.88)';
+          ctx.font = 'italic 500 22px "Gowun Batang", "Cormorant Garamond", serif';
+          wrapText(state.subline, W / 2, padTop + boxH - 134 + usedH + 4, boxW - 86, 30, 'center');
 
-        ctx.save();
-        ctx.shadowColor = 'rgba(25, 16, 8, 0.30)';
-        ctx.shadowBlur = 26;
-        ctx.fillStyle = '#000';
-        ctx.fillRect(padX, padTop, boxW, boxH);
-        ctx.restore();
-
-        drawCoverImage(state.img, W, H, padX, padTop, padBottom);
-
-        // Soft luminous top & bottom Renaissance chiaroscuro veils for crisp copy
-        const topVeil = ctx.createLinearGradient(0, padTop, 0, padTop + 190);
-        topVeil.addColorStop(0, 'rgba(18, 12, 8, 0.44)');
-        topVeil.addColorStop(1, 'rgba(18, 12, 8, 0)');
-        ctx.fillStyle = topVeil;
-        ctx.fillRect(padX, padTop, boxW, 190);
-
-        const botVeil = ctx.createLinearGradient(0, padTop + boxH - 410, 0, padTop + boxH);
-        botVeil.addColorStop(0, 'rgba(18, 12, 8, 0)');
-        botVeil.addColorStop(0.48, 'rgba(18, 12, 8, 0.50)');
-        botVeil.addColorStop(1, p.veil);
-        ctx.fillStyle = botVeil;
-        ctx.fillRect(padX, padTop + boxH - 410, boxW, 410);
-
-        // Multi-step gilded gold frame outline + delicate pearl beading
-        ctx.strokeStyle = p.frameB;
-        ctx.lineWidth = 6;
-        ctx.strokeRect(padX - 3, padTop - 3, boxW + 6, boxH + 6);
-        ctx.strokeStyle = p.gold;
-        ctx.lineWidth = 2;
-        ctx.strokeRect(padX + 12, padTop + 12, boxW - 24, boxH - 24);
-
-        // Baroque Acanthus Gold Filigree in all 4 Corners
-        drawBaroqueCorner(padX + 12, padTop + 12, 1, 1, 118, p.gold, p.pearl);
-        drawBaroqueCorner(padX + boxW - 12, padTop + 12, -1, 1, 118, p.gold, p.pearl);
-        drawBaroqueCorner(padX + 12, padTop + boxH - 12, 1, -1, 118, p.gold, p.pearl);
-        drawBaroqueCorner(padX + boxW - 12, padTop + boxH - 12, -1, -1, 118, p.gold, p.pearl);
-
-        // Top Florentine Cartouche Crest
-        ctx.fillStyle = p.gold;
-        ctx.font = 'italic 600 28px "Cormorant Garamond", "Instrument Serif", serif';
-        ctx.textAlign = 'center';
-        ctx.fillText('✦   A N N O   M M X X V I   ·   F I R E N Z E   ✦', W / 2, padTop + 56);
-
-        // Bottom Luminous Editorial Renaissance Copy
-        const headY = padTop + boxH - 216;
-        ctx.fillStyle = p.ink;
-        ctx.font = '700 50px "Gowun Batang", "MaruBuri", "Cormorant Garamond", serif';
-        const usedH = wrapText(state.headline, W / 2, headY, boxW - 140, 62, 'center');
-
-        const ruleY = headY + usedH - 12;
-        ctx.strokeStyle = p.gold;
-        ctx.lineWidth = 1.6;
-        ctx.beginPath(); ctx.moveTo(W / 2 - 110, ruleY); ctx.lineTo(W / 2 + 110, ruleY); ctx.stroke();
-        drawFleuron(W / 2, ruleY, 7.5, p.gold);
-
-        ctx.fillStyle = 'rgba(255, 250, 240, 0.88)';
-        ctx.font = 'italic 500 26px "Gowun Batang", "Cormorant Garamond", serif';
-        wrapText(state.subline, W / 2, ruleY + 38, boxW - 150, 35, 'center');
-
-        ctx.fillStyle = p.gold;
-        ctx.font = '700 16px "Space Mono", monospace';
-        ctx.textAlign = 'center';
-        ctx.fillText(`WITCUT GALLERIA  ·  ${state.issue}  ·  ${state.location}`, W / 2, padTop + boxH - 28);
+          // Composite real photorealistic carved gold frame on top
+          ctx.drawImage(frameImg, 0, 0, W, H);
+          if (state.theme !== 'classic' && THEMES[state.theme]?.tint) {
+            ctx.fillStyle = THEMES[state.theme].tint;
+            ctx.fillRect(0, 0, W, H);
+          }
+        } else {
+          ctx.fillStyle = '#221a12';
+          ctx.fillRect(0, 0, W, H);
+          drawCoverImage(state.img, W, H, 60, 60, 60);
+        }
       }
 
-      else if (state.template === 'bridgerton') {
-        const palettes = {
-          classic:   { paper: '#f5efe4', lace: '#d9ccb6', gold: '#b59a70', ink: '#574635', sub: 'rgba(87,70,53,0.74)', seal: '#9a382c', sealInk: '#f4d9c4' },
-          rose:      { paper: '#faf0f2', lace: '#e6cdd2', gold: '#b97b89', ink: '#4d242e', sub: 'rgba(77,36,46,0.74)', seal: '#9e384b', sealInk: '#fff2f4' },
-          regency:   { paper: '#e2ebf4', lace: '#ffffff', gold: '#8f7d58', ink: '#223347', sub: 'rgba(34,51,71,0.74)', seal: '#345274', sealInk: '#f5efe5' },
-          champagne: { paper: '#faf5ea', lace: '#dfd0b4', gold: '#b08b4c', ink: '#3d3124', sub: 'rgba(61,49,36,0.74)', seal: '#9b4432', sealInk: '#fae6d0' },
-          cream:     { paper: '#f6efe2', lace: '#dfd3be', gold: '#ad8d5b', ink: '#403224', sub: 'rgba(64,50,36,0.74)', seal: '#943c2e', sealInk: '#f7e5d2' },
-          crimson:   { paper: '#1f0d12', lace: '#dec082', gold: '#e0be7c', ink: '#faf2e6', sub: 'rgba(250,242,230,0.78)', seal: '#a62636', sealInk: '#fae8c8' },
-          cobalt:    { paper: '#101d38', lace: '#e0c690', gold: '#e0c690', ink: '#f7f2e8', sub: 'rgba(247,242,232,0.78)', seal: '#2f528d', sealInk: '#f7e8c8' }
-        };
-        const p = palettes[state.theme] || palettes.classic;
+      else if (activeTpl === 'bridgerton') {
+        const frameImg = FRAME_ASSETS.bridgerton;
+        if (frameImg) {
+          // Real Photorealistic Die-Cut Cotton Lace + 3D Crimson Wax Seal Frame!
+          // Leave canvas outer background transparent so die-cut lace floats cleanly on #11100e!
+          const padX = Math.round(W * 0.232);
+          const padTop = Math.round(H * 0.285);
+          const padBot = Math.round(H * 0.188);
+          const boxW = W - padX * 2;
+          const boxH = H - padTop - padBot;
 
-        ctx.fillStyle = p.paper;
-        ctx.fillRect(0, 0, W, H);
+          ctx.save();
+          drawArchPath(padX, padTop, boxW, boxH);
+          ctx.clip();
+          drawCoverImage(state.img, W, H, padX, padTop, padBot);
+          ctx.restore();
 
-        // Two-tier fluttering Victorian lace embroidery around full border
-        drawLaceBorder(W, H, 18, p.lace, p.gold, p.paper);
-        drawLaceBorder(W, H, 42, p.lace, p.gold, p.paper);
+          // Composite photorealistic transparent lace + embossed paper + 3D wax seal on top!
+          ctx.drawImage(frameImg, 0, 0, W, H);
 
-        // Royal Crown + Laurel "W" Crest (Mockup Signature!)
-        drawRoyalCrest(W / 2, 126, 42, p.gold);
+          // Restrained luxury typography in the blank ivory space below Royal W Crest
+          const isDefaultDemo = !state.hasCustomImage && (state.headline === DEFAULT_COPY.ko.h || state.headline === DEFAULT_COPY.en.h);
+          ctx.textAlign = 'center';
+          if (isDefaultDemo) {
+            ctx.fillStyle = 'rgba(110, 94, 74, 0.85)';
+            ctx.font = '600 18px "Cormorant Garamond", "Space Mono", serif';
+            ctx.fillText('A  M O M E N T ,   B E A U T I F U L L Y   Y O U R S .', W / 2, Math.round(H * 0.198));
 
-        ctx.fillStyle = p.sub;
-        ctx.font = '600 17px "Cormorant Garamond", "Space Mono", serif';
-        ctx.textAlign = 'center';
-        ctx.fillText('A  M O M E N T ,   B E A U T I F U L L Y   Y O U R S .', W / 2, 190);
-
-        ctx.fillStyle = p.ink;
-        ctx.font = '500 66px "Cormorant Garamond", "Instrument Serif", serif';
-        ctx.fillText('W I T C U T', W / 2, 250);
-
-        // Delicate ornamental rule under WITCUT
-        ctx.strokeStyle = p.gold;
-        ctx.lineWidth = 1.4;
-        ctx.beginPath(); ctx.moveTo(W / 2 - 120, 270); ctx.lineTo(W / 2 + 120, 270); ctx.stroke();
-        drawFleuron(W / 2, 270, 7, p.gold);
-
-        // Generous Softly-Arched Portrait Window
-        const archW = 796;
-        const archH = H === 1350 ? 730 : 1140;
-        const archX = (W - archW) / 2;
-        const archY = 300;
-
-        ctx.save();
-        ctx.shadowColor = 'rgba(28, 20, 12, 0.16)';
-        ctx.shadowBlur = 28;
-        ctx.shadowOffsetY = 8;
-        drawArchPath(archX, archY, archW, archH);
-        ctx.fillStyle = p.paper;
-        ctx.fill();
-        ctx.restore();
-
-        ctx.save();
-        drawArchPath(archX, archY, archW, archH);
-        ctx.clip();
-        drawCoverImage(state.img, W, H, archX, archY, H - (archY + archH));
-        ctx.restore();
-
-        // Double gilded Regency arch outline
-        ctx.save();
-        drawArchPath(archX, archY, archW, archH);
-        ctx.strokeStyle = p.gold;
-        ctx.lineWidth = 3.2;
-        ctx.stroke();
-        drawArchPath(archX - 11, archY - 11, archW + 22, archH + 22);
-        ctx.strokeStyle = p.gold;
-        ctx.globalAlpha = 0.52;
-        ctx.lineWidth = 1.4;
-        ctx.stroke();
-        ctx.restore();
-
-        // Centered Deep Crimson-Terracotta Embossed Wax Seal at bottom rim of arch!
-        drawWaxSeal(W / 2, archY + archH + 6, 56, p.seal, p.sealInk, 'W');
-
-        // Graceful Editorial Caption tucked cleanly below the wax seal
-        const textTop = archY + archH + 114;
-        ctx.fillStyle = p.ink;
-        ctx.font = '700 40px "Gowun Batang", "MaruBuri", "Cormorant Garamond", serif';
-        const usedH = wrapText(state.headline, W / 2, textTop, W - 200, 50, 'center');
-
-        ctx.fillStyle = p.sub;
-        ctx.font = 'italic 500 22px "Gowun Batang", "Cormorant Garamond", serif';
-        wrapText(state.subline, W / 2, textTop + usedH + 2, W - 210, 32, 'center');
+            ctx.fillStyle = '#6b5741';
+            ctx.font = '500 72px "Cormorant Garamond", "Instrument Serif", serif';
+            ctx.fillText('W I T C U T', W / 2, Math.round(H * 0.254));
+          } else {
+            ctx.fillStyle = '#5c4a37';
+            ctx.font = '700 36px "Gowun Batang", "MaruBuri", "Cormorant Garamond", serif';
+            const usedH = wrapText(state.headline, W / 2, Math.round(H * 0.206), W * 0.56, 44, 'center');
+            ctx.fillStyle = 'rgba(107, 87, 65, 0.82)';
+            ctx.font = 'italic 500 20px "Gowun Batang", "Cormorant Garamond", serif';
+            wrapText(state.subline, W / 2, Math.round(H * 0.206) + usedH + 2, W * 0.54, 26, 'center');
+          }
+          // Subtle delicate hairline ornament under header text
+          ctx.strokeStyle = 'rgba(148, 126, 94, 0.55)';
+          ctx.lineWidth = 1.4;
+          const lineY = Math.round(H * 0.270);
+          ctx.beginPath(); ctx.moveTo(W / 2 - 96, lineY); ctx.lineTo(W / 2 + 96, lineY); ctx.stroke();
+          drawFleuron(W / 2, lineY, 6, 'rgba(148, 126, 94, 0.72)');
+        } else {
+          ctx.fillStyle = '#f5efe4';
+          ctx.fillRect(0, 0, W, H);
+          drawCoverImage(state.img, W, H, 180, 260, 220);
+        }
       }
 
-      else if (state.template === 'stainedglass') {
-        // Luminous Sainte-Chapelle Cathedral Rose-Window Stained Glass
-        const glassSets = {
-          classic:   { lead: '#2b2230', gold: '#ecd08c', bg: '#211928', jewels: ['#f6a5b8', '#89c4f4', '#f8d778', '#c8a8f0', '#84dfc0', '#f7b28b'], ink: '#fffaf0' },
-          rose:      { lead: '#3a1d28', gold: '#f4d3dc', bg: '#2d1520', jewels: ['#ff9eb5', '#ffd1dc', '#f9c88b', '#e6a8d7', '#fbc4ab', '#f48fb1'], ink: '#fff7f9' },
-          regency:   { lead: '#18283e', gold: '#e8d094', bg: '#152338', jewels: ['#89c4f4', '#b8d8f8', '#f6dc96', '#a8c2ea', '#94dfd8', '#d4b8f2'], ink: '#f8fbff' },
-          champagne: { lead: '#2e2318', gold: '#f3db9c', bg: '#241b12', jewels: ['#f8dc94', '#f4c08a', '#fbe8b8', '#e6b8a2', '#f2d0a4', '#fff0c8'], ink: '#fffdf5' },
-          cream:     { lead: '#362a20', gold: '#eed59c', bg: '#2a2018', jewels: ['#f8d89c', '#f4b4be', '#a6d2f2', '#d8c2ee', '#a2dec4', '#fbd2a8'], ink: '#fffaf0' },
-          crimson:   { lead: '#220b10', gold: '#ebd08a', bg: '#1a080c', jewels: ['#e84a5f', '#f6b352', '#c06c84', '#f87d7d', '#ffd27f', '#9c3d54'], ink: '#fff6eb' },
-          cobalt:    { lead: '#0c162c', gold: '#ecd290', bg: '#0b1428', jewels: ['#4d8af0', '#7ec8f8', '#f5ce74', '#8e7cf0', '#58c8c0', '#d8a6f8'], ink: '#f7f9ff' }
-        };
-        const g = glassSets[state.theme] || glassSets.classic;
+      else if (activeTpl === 'stainedglass') {
+        const frameImg = FRAME_ASSETS.stainedglass;
+        if (frameImg) {
+          // Real Sunlit Sainte-Chapelle Cathedral Rose-Window Stained Glass!
+          const padX = Math.round(W * 0.218);
+          const padTop = Math.round(H * 0.160);
+          const padBot = Math.round(H * 0.150);
+          const boxW = W - padX * 2;
+          const boxH = H - padTop - padBot;
 
-        ctx.fillStyle = g.bg;
-        ctx.fillRect(0, 0, W, H);
+          ctx.save();
+          drawGothicArchPath(padX, padTop, boxW, boxH);
+          ctx.clip();
+          drawCoverImage(state.img, W, H, padX, padTop, padBot);
 
-        // Luminous Sunlit Stained-Glass Facet Mosaic across full perimeter
-        const tileW = 90, tileH = 90;
-        let idx = 0;
-        for (let ty = 0; ty < H + tileH; ty += tileH) {
-          for (let tx = 0; tx < W + tileW; tx += tileW) {
-            const c1 = g.jewels[(idx * 3 + Math.floor(ty / tileH)) % g.jewels.length];
-            const c2 = g.jewels[(idx * 5 + 2) % g.jewels.length];
-            // Diagonal faceted diamond glass panes
-            ctx.save();
-            ctx.globalAlpha = 0.84;
-            ctx.beginPath();
-            ctx.moveTo(tx, ty); ctx.lineTo(tx + tileW, ty); ctx.lineTo(tx + tileW / 2, ty + tileH / 2); ctx.closePath();
-            ctx.fillStyle = c1; ctx.fill();
-            ctx.strokeStyle = g.lead; ctx.lineWidth = 3.2; ctx.stroke();
+          const botVeil = ctx.createLinearGradient(0, padTop + boxH - 290, 0, padTop + boxH);
+          botVeil.addColorStop(0, 'rgba(20, 14, 24, 0)');
+          botVeil.addColorStop(0.55, 'rgba(20, 14, 24, 0.45)');
+          botVeil.addColorStop(1, 'rgba(20, 14, 24, 0.80)');
+          ctx.fillStyle = botVeil;
+          ctx.fillRect(padX, padTop + boxH - 290, boxW, 290);
 
-            ctx.beginPath();
-            ctx.moveTo(tx + tileW, ty); ctx.lineTo(tx + tileW, ty + tileH); ctx.lineTo(tx + tileW / 2, ty + tileH / 2); ctx.closePath();
-            ctx.fillStyle = c2; ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#fff9f0';
+          ctx.font = '700 38px "Gowun Batang", "MaruBuri", "Cormorant Garamond", serif';
+          const usedH = wrapText(state.headline, W / 2, padTop + boxH - 122, boxW - 60, 48, 'center');
+          ctx.fillStyle = 'rgba(255, 244, 226, 0.88)';
+          ctx.font = 'italic 500 21px "Gowun Batang", "Cormorant Garamond", serif';
+          wrapText(state.subline, W / 2, padTop + boxH - 122 + usedH + 4, boxW - 68, 28, 'center');
+          ctx.restore();
 
-            ctx.beginPath();
-            ctx.moveTo(tx + tileW, ty + tileH); ctx.lineTo(tx, ty + tileH); ctx.lineTo(tx + tileW / 2, ty + tileH / 2); ctx.closePath();
-            ctx.fillStyle = c1; ctx.globalAlpha = 0.72; ctx.fill(); ctx.stroke();
-
-            ctx.beginPath();
-            ctx.moveTo(tx, ty + tileH); ctx.lineTo(tx, ty); ctx.lineTo(tx + tileW / 2, ty + tileH / 2); ctx.closePath();
-            ctx.fillStyle = c2; ctx.globalAlpha = 0.76; ctx.fill(); ctx.stroke();
-            ctx.restore();
-            idx++;
+          // Composite real backlit translucent stained glass on top!
+          ctx.drawImage(frameImg, 0, 0, W, H);
+          if (state.theme !== 'classic' && THEMES[state.theme]?.tint) {
+            ctx.fillStyle = THEMES[state.theme].tint;
+            ctx.fillRect(0, 0, W, H);
           }
+        } else {
+          ctx.fillStyle = '#1f1826';
+          ctx.fillRect(0, 0, W, H);
+          drawCoverImage(state.img, W, H, 160, 180, 180);
         }
-
-        // Radiant Rose-Window Sunburst Halo behind the top gothic peak!
-        const roseCx = W / 2, roseCy = 205, roseR = 310;
-        ctx.save();
-        for (let s = 0; s < 16; s++) {
-          const a0 = (s * Math.PI * 2) / 16;
-          const a1 = ((s + 1) * Math.PI * 2) / 16;
-          ctx.beginPath();
-          ctx.moveTo(roseCx, roseCy);
-          ctx.arc(roseCx, roseCy, roseR, a0, a1);
-          ctx.closePath();
-          ctx.fillStyle = g.jewels[s % g.jewels.length];
-          ctx.globalAlpha = 0.88;
-          ctx.fill();
-          ctx.strokeStyle = g.gold;
-          ctx.lineWidth = 2.4;
-          ctx.stroke();
-        }
-        // Sunlit luminous glow pouring through stained glass
-        const sunGlow = ctx.createRadialGradient(roseCx, roseCy, 20, roseCx, roseCy, 460);
-        sunGlow.addColorStop(0, 'rgba(255, 248, 224, 0.56)');
-        sunGlow.addColorStop(0.55, 'rgba(255, 226, 204, 0.18)');
-        sunGlow.addColorStop(1, 'rgba(255, 255, 255, 0)');
-        ctx.fillStyle = sunGlow;
-        ctx.fillRect(0, 0, W, H);
-        ctx.restore();
-
-        // Grand Soaring Pointed Gothic Arch Photo Window (856px wide!)
-        const archW = 856;
-        const archH = H === 1350 ? 920 : 1380;
-        const archX = (W - archW) / 2;
-        const archY = 128;
-
-        ctx.save();
-        drawGothicArchPath(archX, archY, archW, archH);
-        ctx.clip();
-        drawCoverImage(state.img, W, H, archX, archY, H - (archY + archH));
-        // Subtle sunlit warm edge glow inside glass arch
-        const innerGlow = ctx.createLinearGradient(0, archY, 0, archY + 220);
-        innerGlow.addColorStop(0, 'rgba(255, 244, 214, 0.22)');
-        innerGlow.addColorStop(1, 'rgba(255, 244, 214, 0)');
-        ctx.fillStyle = innerGlow;
-        ctx.fillRect(archX, archY, archW, 220);
-        ctx.restore();
-
-        // Ornate Gold & Lead Gothic Cathedral Tracery Arch Outline
-        ctx.save();
-        drawGothicArchPath(archX, archY, archW, archH);
-        ctx.strokeStyle = g.lead;
-        ctx.lineWidth = 14;
-        ctx.stroke();
-        ctx.strokeStyle = g.gold;
-        ctx.lineWidth = 4.5;
-        ctx.stroke();
-
-        drawGothicArchPath(archX - 16, archY - 16, archW + 32, archH + 32);
-        ctx.strokeStyle = g.gold;
-        ctx.globalAlpha = 0.8;
-        ctx.lineWidth = 2;
-        ctx.stroke();
-        ctx.restore();
-
-        // Crown Rose Medallion at the apex of the Gothic Arch
-        drawAbbeyStar(W / 2, archY - 22, 34, g.gold, g.jewels[0]);
-
-        // Luminous Velvet & Gold Cathedral Caption Plinth at Bottom
-        const plinthY = archY + archH + 14;
-        const plinthH = H - plinthY - 30;
-        ctx.save();
-        ctx.fillStyle = g.bg;
-        ctx.globalAlpha = 0.92;
-        ctx.fillRect(58, plinthY, W - 116, plinthH);
-        ctx.globalAlpha = 1;
-        ctx.strokeStyle = g.gold;
-        ctx.lineWidth = 2.6;
-        ctx.strokeRect(58, plinthY, W - 116, plinthH);
-        ctx.globalAlpha = 0.45;
-        ctx.lineWidth = 1;
-        ctx.strokeRect(68, plinthY + 10, W - 136, plinthH - 20);
-        ctx.restore();
-
-        const headY = plinthY + 86;
-        ctx.fillStyle = g.ink;
-        ctx.font = '700 44px "Gowun Batang", "MaruBuri", "Cormorant Garamond", serif';
-        const usedH = wrapText(state.headline, W / 2, headY, W - 190, 56, 'center');
-
-        ctx.fillStyle = 'rgba(255, 248, 236, 0.80)';
-        ctx.font = 'italic 500 24px "Gowun Batang", "Cormorant Garamond", serif';
-        wrapText(state.subline, W / 2, headY + usedH + 6, W - 200, 34, 'center');
-
-        ctx.fillStyle = g.gold;
-        ctx.font = '700 15px "Space Mono", monospace';
-        ctx.textAlign = 'center';
-        ctx.fillText(`✦  SAINTE WITCUT  ·  ${state.issue}  ·  ${state.location}  ✦`, W / 2, plinthY + plinthH - 24);
       }
 
-      else if (state.template === 'illuminated') {
-        // Medieval Abbey Illuminated Manuscript (Luminous Gold Leaf & Fleur-de-lis)
-        const palettes = {
-          classic:   { vellum: '#f8f2e4', borderBg: '#efe4cc', gold: '#b88b3f', gem: '#9e2a3b', ink: '#261d15', sub: 'rgba(38,29,21,0.74)' },
-          rose:      { vellum: '#fdf2f4', borderBg: '#f6dfe4', gold: '#b97b4c', gem: '#b2455e', ink: '#46212b', sub: 'rgba(70,33,43,0.74)' },
-          regency:   { vellum: '#e7eff7', borderBg: '#d4e2f0', gold: '#a58242', gem: '#30547c', ink: '#1d2d42', sub: 'rgba(29,45,66,0.74)' },
-          champagne: { vellum: '#fbf6ea', borderBg: '#f2e6cb', gold: '#b48a3c', gem: '#9e6b32', ink: '#261e16', sub: 'rgba(38,30,22,0.74)' },
-          cream:     { vellum: '#f6efe0', borderBg: '#ece0c6', gold: '#b08340', gem: '#8e3d35', ink: '#261e16', sub: 'rgba(38,30,22,0.74)' },
-          crimson:   { vellum: '#1c0c10', borderBg: '#2b1218', gold: '#dfb970', gem: '#c43244', ink: '#faf1e4', sub: 'rgba(250,241,228,0.78)' },
-          cobalt:    { vellum: '#0f1a32', borderBg: '#18284a', gold: '#e0c078', gem: '#3c68b2', ink: '#f6f1e6', sub: 'rgba(246,241,230,0.78)' }
-        };
-        const p = palettes[state.theme] || palettes.classic;
+      else if (activeTpl === 'illuminated') {
+        const frameImg = FRAME_ASSETS.illuminated;
+        if (frameImg) {
+          // Real 15th-Century Museum Illuminated Vellum Manuscript Frame!
+          const padX = Math.round(W * 0.205);
+          const padTop = Math.round(H * 0.092);
+          const padBot = Math.round(H * 0.258);
+          const boxW = W - padX * 2;
+          const boxH = H - padTop - padBot;
 
-        // Luminous Medieval Vellum Page
-        ctx.fillStyle = p.vellum;
-        ctx.fillRect(0, 0, W, H);
-        ctx.fillStyle = 'rgba(120, 90, 40, 0.022)';
-        for (let i = 0; i < 1800; i++) ctx.fillRect(Math.random() * W, Math.random() * H, 2, 2);
+          ctx.save();
+          drawGothicArchPath(padX, padTop, boxW, boxH);
+          ctx.clip();
+          drawCoverImage(state.img, W, H, padX, padTop, padBot);
+          ctx.restore();
 
-        // Illuminated Manuscript Illuminated Border Band with Repeating Fleur-de-Lis & Lattice
-        const band = 68;
-        ctx.fillStyle = p.borderBg;
-        ctx.fillRect(22, 22, W - 44, band);
-        ctx.fillRect(22, H - 22 - band, W - 44, band);
-        ctx.fillRect(22, 22, band, H - 44);
-        ctx.fillRect(W - 22 - band, 22, band, H - 44);
+          // Composite real vellum + 24k gold fleur-de-lis manuscript border on top!
+          ctx.drawImage(frameImg, 0, 0, W, H);
 
-        // Outer & inner burnished gold leaf borders
-        ctx.strokeStyle = p.gold;
-        ctx.lineWidth = 3.5;
-        ctx.strokeRect(22, 22, W - 44, H - 44);
-        ctx.lineWidth = 2.4;
-        ctx.strokeRect(22 + band, 22 + band, W - 44 - band * 2, H - 44 - band * 2);
+          // Printed gracefully onto the clean antique vellum bottom margin
+          const copyTop = Math.round(H * 0.818);
+          ctx.fillStyle = '#33261a';
+          ctx.font = '700 40px "Gowun Batang", "MaruBuri", "Cormorant Garamond", serif';
+          const usedH = wrapText(state.headline, W / 2, copyTop, W * 0.62, 50, 'center');
 
-        // Repeating Medieval Fleur-de-lis & Diamond Pattern around border band
-        ctx.save();
-        for (let fx = 136; fx <= W - 136; fx += 74) {
-          drawFleurDeLis(fx, 56, 15, p.gold);
-          drawFleurDeLis(fx, H - 56, 15, p.gold);
-          // Delicate gem dot between fleur-de-lis
-          if (fx + 37 <= W - 136) {
-            ctx.fillStyle = p.gem;
-            ctx.beginPath(); ctx.arc(fx + 37, 56, 3.6, 0, Math.PI * 2); ctx.fill();
-            ctx.beginPath(); ctx.arc(fx + 37, H - 56, 3.6, 0, Math.PI * 2); ctx.fill();
-          }
+          ctx.fillStyle = 'rgba(51, 38, 26, 0.78)';
+          ctx.font = 'italic 500 22px "Gowun Batang", "Cormorant Garamond", serif';
+          wrapText(state.subline, W / 2, copyTop + usedH + 4, W * 0.62, 30, 'center');
+
+          ctx.fillStyle = '#9c7838';
+          ctx.font = '700 15px "Space Mono", monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText(`CODEX WITCUT  ·  ${state.issue}  ·  ${state.location}`, W / 2, Math.round(H * 0.946));
+        } else {
+          ctx.fillStyle = '#f8f2e4';
+          ctx.fillRect(0, 0, W, H);
+          drawCoverImage(state.img, W, H, 180, 140, 320);
         }
-        for (let fy = 140; fy <= H - 140; fy += 78) {
-          drawFleurDeLis(56, fy, 14, p.gold);
-          drawFleurDeLis(W - 56, fy, 14, p.gold);
-          if (fy + 39 <= H - 140) {
-            ctx.fillStyle = p.gem;
-            ctx.beginPath(); ctx.arc(56, fy + 39, 3.6, 0, Math.PI * 2); ctx.fill();
-            ctx.beginPath(); ctx.arc(W - 56, fy + 39, 3.6, 0, Math.PI * 2); ctx.fill();
-          }
-        }
-        ctx.restore();
-
-        // 4 Illuminated 8-Point Abbey Gold Stars at Corners
-        drawAbbeyStar(56, 56, 26, p.gold, p.gem);
-        drawAbbeyStar(W - 56, 56, 26, p.gold, p.gem);
-        drawAbbeyStar(56, H - 56, 26, p.gold, p.gem);
-        drawAbbeyStar(W - 56, H - 56, 26, p.gold, p.gem);
-
-        // Abbey Illuminated Header
-        ctx.fillStyle = p.gem;
-        ctx.font = 'italic 600 30px "Cormorant Garamond", "Instrument Serif", serif';
-        ctx.textAlign = 'center';
-        ctx.fillText('Codex Witcut  ·  Anno MMXXVI', W / 2, 138);
-
-        // Generous Gothic Arch Illumination Window (796px wide!)
-        const winW = 796;
-        const winH = H === 1350 ? 790 : 1220;
-        const winX = (W - winW) / 2;
-        const winY = 162;
-
-        ctx.save();
-        drawGothicArchPath(winX, winY, winW, winH);
-        ctx.clip();
-        drawCoverImage(state.img, W, H, winX, winY, H - (winY + winH));
-        ctx.restore();
-
-        // Burnished Gold Leaf Gothic Window Outline + Spandrel Ornaments
-        ctx.save();
-        drawGothicArchPath(winX, winY, winW, winH);
-        ctx.strokeStyle = p.gold;
-        ctx.lineWidth = 5;
-        ctx.stroke();
-        drawGothicArchPath(winX - 10, winY - 10, winW + 20, winH + 20);
-        ctx.strokeStyle = p.gem;
-        ctx.globalAlpha = 0.55;
-        ctx.lineWidth = 1.6;
-        ctx.stroke();
-        ctx.restore();
-
-        // Small gilded Abbey rosettes in upper spandrels
-        drawAbbeyStar(winX + 54, winY + 62, 22, p.gold, p.gem);
-        drawAbbeyStar(winX + winW - 54, winY + 62, 22, p.gold, p.gem);
-
-        // Illuminated Manuscript Copy Section with Rubricated Initial Crest
-        const copyTop = winY + winH + 56;
-        // Illuminated gold/ruby square drop-cap badge on left
-        const badgeSize = 68;
-        const badgeX = 126, badgeY = copyTop - 16;
-        ctx.save();
-        ctx.fillStyle = p.gem;
-        ctx.fillRect(badgeX, badgeY, badgeSize, badgeSize);
-        ctx.strokeStyle = p.gold;
-        ctx.lineWidth = 3.5;
-        ctx.strokeRect(badgeX, badgeY, badgeSize, badgeSize);
-        ctx.lineWidth = 1.2;
-        ctx.strokeRect(badgeX + 6, badgeY + 6, badgeSize - 12, badgeSize - 12);
-        ctx.fillStyle = '#fff6e0';
-        ctx.font = '700 42px "Cormorant Garamond", "Instrument Serif", serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText('W', badgeX + badgeSize / 2, badgeY + badgeSize / 2 + 2);
-        ctx.restore();
-
-        ctx.fillStyle = p.ink;
-        ctx.font = '700 40px "Gowun Batang", "MaruBuri", "Cormorant Garamond", serif';
-        const usedH = wrapText(state.headline, badgeX + badgeSize + 24, copyTop + 18, W - (badgeX + badgeSize + 24) - 124, 52, 'left');
-
-        ctx.fillStyle = p.sub;
-        ctx.font = 'italic 500 23px "Gowun Batang", "Cormorant Garamond", serif';
-        wrapText(state.subline, badgeX + badgeSize + 24, copyTop + 18 + usedH + 4, W - (badgeX + badgeSize + 24) - 124, 33, 'left');
-
-        ctx.fillStyle = p.gold;
-        ctx.font = '700 15px "Space Mono", monospace';
-        ctx.textAlign = 'center';
-        ctx.fillText(`SCRIPTORIUM  ·  ${state.issue}  ·  ${state.location}`, W / 2, H - 108);
       }
 
       else if (state.template === 'atelier') {
@@ -2750,27 +2533,18 @@
       }
 
       else if (state.template === 'editorial') {
-        if (!state.hasCustomImage) {
-          const bg = ctx.createRadialGradient(W / 2, H * 0.42, 40, W / 2, H * 0.42, W * 0.85);
-          bg.addColorStop(0, '#1f2026');
-          bg.addColorStop(0.75, '#111115');
-          bg.addColorStop(1, '#0e0e11');
-          ctx.fillStyle = bg;
-          ctx.fillRect(0, 0, W, H);
-        } else {
-          drawCoverImage(state.img, W, H);
-          const topGrad = ctx.createLinearGradient(0, 0, 0, 360);
-          topGrad.addColorStop(0, 'rgba(0,0,0,0.68)');
-          topGrad.addColorStop(1, 'rgba(0,0,0,0)');
-          ctx.fillStyle = topGrad;
-          ctx.fillRect(0, 0, W, 360);
+        drawCoverImage(state.img, W, H, 0, 0, 0, false, !state.hasCustomImage);
+        const topGrad = ctx.createLinearGradient(0, 0, 0, 360);
+        topGrad.addColorStop(0, 'rgba(0,0,0,0.72)');
+        topGrad.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = topGrad;
+        ctx.fillRect(0, 0, W, 360);
 
-          const botGrad = ctx.createLinearGradient(0, H - 540, 0, H);
-          botGrad.addColorStop(0, 'rgba(0,0,0,0)');
-          botGrad.addColorStop(1, 'rgba(0,0,0,0.86)');
-          ctx.fillStyle = botGrad;
-          ctx.fillRect(0, H - 540, W, 540);
-        }
+        const botGrad = ctx.createLinearGradient(0, H - 540, 0, H);
+        botGrad.addColorStop(0, 'rgba(0,0,0,0)');
+        botGrad.addColorStop(1, 'rgba(0,0,0,0.88)');
+        ctx.fillStyle = botGrad;
+        ctx.fillRect(0, H - 540, W, 540);
 
         ctx.fillStyle = '#ffffff';
         ctx.font = '400 176px "Instrument Serif", serif';
@@ -3907,9 +3681,24 @@ Reply ONLY with JSON (include 2 photo-specific alt captions per mode in "variant
       return `${state.headline}\n${state.subline}\n${tag}`;
     }
 
+    function getExportDataUrl() {
+      if (state.template !== 'bridgerton') {
+        return canvas.toDataURL('image/jpeg', 0.95);
+      }
+      // Composite transparent die-cut lace card onto warm obsidian #11100e for JPEG export
+      const exp = document.createElement('canvas');
+      exp.width = canvas.width;
+      exp.height = canvas.height;
+      const ectx = exp.getContext('2d');
+      ectx.fillStyle = '#11100e';
+      ectx.fillRect(0, 0, exp.width, exp.height);
+      ectx.drawImage(canvas, 0, 0);
+      return exp.toDataURL('image/jpeg', 0.95);
+    }
+
     document.getElementById('saveBtn').addEventListener('click', async () => {
       const filename = `witcut-${Date.now()}.jpg`;
-      const dataUrl = canvas.toDataURL('image/jpeg', 0.95);
+      const dataUrl = getExportDataUrl();
       igCaptionPreview.textContent = getActiveIgCaption();
 
       if (typeof window.showSaveFilePicker === 'function') {
