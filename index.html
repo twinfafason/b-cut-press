@@ -30,14 +30,16 @@
     }
 
     :root {
-      --bg: #09090b;
-      --surface: rgba(18, 18, 22, 0.9);
-      --surface-2: rgba(30, 30, 37, 0.94);
-      --border: rgba(255, 255, 255, 0.14);
-      --text: #f4f4f6;
-      --muted: #9a9aa3;
-      --accent: #e5ff4f;
-      --accent-text: #09090b;
+      --bg: #11100e;
+      --surface: rgba(24, 22, 19, 0.94);
+      --surface-2: rgba(34, 31, 27, 0.96);
+      --border: rgba(212, 184, 134, 0.24);
+      --border-strong: rgba(212, 184, 134, 0.56);
+      --text: #ece4d5;
+      --muted: #9b9182;
+      --accent: #d4b886;
+      --ivory: #e6ddcd;
+      --accent-text: #171512;
     }
 
     * {
@@ -51,15 +53,13 @@
       width: 100%;
       height: 100%;
       min-height: 100vh;
-      background:
-        linear-gradient(180deg, rgba(9, 9, 11, 0.32) 0%, rgba(9, 9, 11, 0.16) 50%, rgba(9, 9, 11, 0.45) 100%),
-        url('/bg-witcut.jpg') center center / cover no-repeat #09090b;
+      background: #11100e;
     }
 
     body {
       margin: 0;
       padding: 0;
-      background: transparent;
+      background: #11100e;
       color: var(--text);
       font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
       position: fixed;
@@ -72,124 +72,112 @@
       align-items: center;
     }
 
-    /* Full-bleed WITCUT Editorial Backdrop */
+    /* Serene Obsidian Gallery Spotlight Backdrop */
     .bg-editorial-wall {
       position: fixed;
-      top: -60px;
-      left: -20px;
-      right: -20px;
-      bottom: -80px;
-      height: 120vh;
+      inset: 0;
       z-index: 0;
       pointer-events: none;
       background:
-        linear-gradient(180deg, rgba(9, 9, 11, 0.32) 0%, rgba(9, 9, 11, 0.16) 50%, rgba(9, 9, 11, 0.45) 100%),
-        url('/bg-witcut.jpg') center center / cover no-repeat;
+        radial-gradient(ellipse 68% 52% at 50% 34%, rgba(212, 184, 134, 0.08) 0%, rgba(17, 16, 14, 0) 72%),
+        linear-gradient(180deg, #131210 0%, #0e0d0b 100%);
     }
 
     .app-shell {
       position: relative;
       z-index: 2;
       width: 100%;
-      max-width: 440px;
+      max-width: 430px;
       height: 100%;
-      max-height: 750px;
+      max-height: 860px;
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      padding: max(14px, env(safe-area-inset-top)) 14px max(16px, env(safe-area-inset-bottom));
+      justify-content: space-between;
+      padding: max(16px, env(safe-area-inset-top)) 18px max(18px, env(safe-area-inset-bottom));
       gap: 10px;
+      overflow: hidden;
     }
 
-    /* Header */
+    /* Luxury Editorial Header */
     .topbar {
       flex: 0 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      padding: 2px 2px 4px;
     }
 
     .brand {
       display: flex;
-      align-items: center;
-      gap: 7px;
+      align-items: baseline;
+      gap: 8px;
       flex-shrink: 0;
     }
 
     .brand-logo {
-      font-family: 'Instrument Serif', serif;
-      font-size: 26px;
-      letter-spacing: -0.02em;
+      font-family: 'Cormorant Garamond', 'Instrument Serif', serif;
+      font-size: 25px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
       color: var(--text);
       line-height: 1;
       white-space: nowrap;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
-    }
-
-    .brand-tag {
-      font-family: 'Space Mono', monospace;
-      font-size: 9px;
-      color: var(--accent);
-      background: rgba(9, 9, 11, 0.75);
-      border: 1px solid rgba(229, 255, 79, 0.45);
-      padding: 2px 6px;
-      border-radius: 999px;
-      letter-spacing: 0.04em;
-      white-space: nowrap;
-    }
-    @media (max-width: 440px) {
-      .brand-tag { display: none; }
     }
 
     .top-actions {
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 12px;
       flex-shrink: 0;
     }
 
-    .icon-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      background: var(--surface);
-      backdrop-filter: blur(10px);
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 999px;
-      padding: 6px 10px;
-      font-size: 11px;
-      font-weight: 600;
+    .top-link {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      padding: 4px 2px;
       cursor: pointer;
       font-family: inherit;
       white-space: nowrap;
-      flex-shrink: 0;
-      transition: all 0.15s ease;
+      transition: color 0.15s ease;
     }
-
-    .icon-pill.active-pill {
-      background: rgba(229, 255, 79, 0.18);
-      border-color: rgba(229, 255, 79, 0.7);
+    .top-link:hover,
+    .top-link.active {
       color: var(--accent);
     }
 
-    .icon-pill.ratio { color: var(--accent); }
+    .tpl-counter {
+      font-family: 'Cormorant Garamond', 'Instrument Serif', serif;
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: rgba(236, 228, 213, 0.78);
+      min-width: 52px;
+      text-align: right;
+      white-space: nowrap;
+      user-select: none;
+    }
 
-    /* Hero Canvas Stage + Attached Swipe Wheel (Zero 70px gap!) */
+    /* Hero Stage with Right-Edge Next-Card Coverflow Peek */
     .stage-area {
       flex: 1 1 auto;
       min-height: 0;
+      position: relative;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 0;
     }
 
     .stage-box-outer {
-      flex: 0 0 auto;
+      position: relative;
       width: 100%;
+      height: 100%;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -197,24 +185,41 @@
 
     .stage-wrap {
       position: relative;
-      background: #101013;
+      z-index: 3;
+      background: #171614;
       border-radius: 16px;
       overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.82), 0 0 0 1px rgba(212, 184, 134, 0.08);
       touch-action: none;
       cursor: grab;
+      transition: transform 0.22s ease;
     }
     .stage-wrap:active { cursor: grabbing; }
 
-    .stage-wrap.is-empty::before {
-      content: "";
+    /* Peeking Next Template Card on the right edge */
+    .peek-card {
       position: absolute;
-      inset: 0;
-      background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0);
-      background-size: 4px 4px;
-      pointer-events: none;
       z-index: 1;
+      right: -32%;
+      top: 50%;
+      transform: translateY(-50%) rotate(4.5deg) scale(0.84);
+      border-radius: 14px;
+      overflow: hidden;
+      opacity: 0.42;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      cursor: pointer;
+      transition: opacity 0.2s ease, transform 0.25s ease;
+    }
+    .peek-card:hover {
+      opacity: 0.64;
+      transform: translateY(-50%) rotate(3deg) scale(0.86);
+    }
+    .peek-card canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
     }
 
     canvas#previewCanvas {
@@ -223,83 +228,40 @@
       display: block;
     }
 
-    /* Floating Borderless Frosted Dropzone (never cuts across arches/lace) */
+    /* Invisible click-through overlay before upload (zero box lines!) */
     .empty-dropzone {
       position: absolute;
       inset: 0;
       border: none;
       background: transparent;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      text-align: center;
       cursor: pointer;
       z-index: 5;
     }
-    .empty-drop-card {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 9px;
-      padding: 18px 22px;
-      border-radius: 20px;
-      background: rgba(15, 13, 18, 0.56);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.34);
-      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
-    }
-    .empty-dropzone:hover .empty-drop-card {
-      transform: translateY(-2px);
-      border-color: rgba(229, 255, 79, 0.72);
-      background: rgba(15, 13, 18, 0.68);
-    }
     .empty-dropzone.hidden { display: none; }
-    .empty-drop-title {
-      font-size: 13px;
-      font-weight: 700;
-      color: #faf8f5;
-      line-height: 1.4;
-      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
-    }
-    .empty-drop-cta {
-      background: var(--accent);
-      color: var(--accent-text);
-      font-size: 12px;
-      font-weight: 800;
-      padding: 9px 16px;
-      border-radius: 999px;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      box-shadow: 0 4px 14px rgba(229, 255, 79, 0.28);
-    }
 
     .shutter-flash {
       position: absolute;
       inset: 0;
-      background: #ffffff;
+      background: #fff9ee;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.22s ease-out;
       z-index: 6;
     }
-    .shutter-flash.flash { opacity: 0.72; transition: none; }
+    .shutter-flash.flash { opacity: 0.55; transition: none; }
 
     .resuscitate-badge {
       position: absolute;
-      bottom: 12px;
+      bottom: 14px;
       left: 50%;
       transform: translateX(-50%) translateY(6px);
-      background: rgba(9, 9, 11, 0.92);
+      background: rgba(17, 16, 14, 0.92);
       color: var(--accent);
-      border: 1px solid rgba(229, 255, 79, 0.45);
+      border: 1px solid var(--border-strong);
       font-size: 11px;
-      font-weight: 700;
-      padding: 4px 11px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      padding: 5px 13px;
       border-radius: 999px;
       pointer-events: none;
       white-space: nowrap;
@@ -316,90 +278,111 @@
     }
     @keyframes pulseBadge {
       0%, 100% { opacity: 0.85; }
-      50% { opacity: 1; box-shadow: 0 0 16px rgba(229, 255, 79, 0.35); }
+      50% { opacity: 1; box-shadow: 0 0 18px rgba(212, 184, 134, 0.35); }
     }
 
-    /* Sleek Swipeable Template Capsule (10px below card) */
-    .tpl-switcher {
+    /* Visual Template Thumbnail Strip (Mockup Signature!) */
+    .thumb-strip {
       flex: 0 0 auto;
       display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      background: rgba(14, 14, 18, 0.84);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 5px 12px;
-      touch-action: pan-y;
-      user-select: none;
-      cursor: ew-resize;
+      align-items: flex-start;
+      gap: 11px;
+      overflow-x: auto;
+      padding: 6px 2px 4px;
+      scrollbar-width: none;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
     }
+    .thumb-strip::-webkit-scrollbar { display: none; }
 
-    .tpl-arrow {
-      background: transparent;
-      border: none;
-      color: var(--text);
-      font-size: 15px;
-      font-weight: 700;
-      padding: 2px 6px;
-      cursor: pointer;
-      line-height: 1;
-      opacity: 0.78;
-    }
-    .tpl-arrow:hover { opacity: 1; color: var(--accent); }
-
-    .tpl-dots {
+    .thumb-item {
+      flex: 0 0 auto;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 3.5px;
-    }
-
-    .tpl-dot {
-      width: 5px;
-      height: 5px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.24);
+      gap: 6px;
+      background: transparent;
       border: none;
       padding: 0;
       cursor: pointer;
-      transition: all 0.2s ease;
+      color: var(--muted);
+      transition: color 0.16s ease, transform 0.16s ease;
     }
-    .tpl-dot.active {
-      width: 14px;
-      background: var(--accent);
+    .thumb-item:active { transform: scale(0.96); }
+
+    .thumb-frame {
+      width: 60px;
+      height: 76px;
+      border-radius: 7px;
+      overflow: hidden;
+      padding: 2px;
+      border: 1.5px solid rgba(255, 255, 255, 0.10);
+      background: #171614;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .thumb-frame canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border-radius: 4.5px;
+      object-fit: cover;
     }
 
-    .tpl-name {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--text);
-      min-width: 86px;
-      text-align: center;
+    .thumb-label {
+      font-family: 'Cormorant Garamond', 'Pretendard', serif;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      color: rgba(236, 228, 213, 0.62);
       white-space: nowrap;
+      line-height: 1;
     }
 
-    /* Sleek Popover Drawer + 1-Row Camera Bar */
+    .thumb-item.active .thumb-frame {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(212, 184, 134, 0.35), 0 6px 16px rgba(0, 0, 0, 0.55);
+    }
+    .thumb-item.active .thumb-label {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Bottom Floating Drawers + Luxury 2-Button Action Bar */
     .bottom-dock-wrap {
       flex: 0 0 auto;
       position: relative;
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 10px;
     }
 
     .popover-drawer {
       display: none;
-      background: var(--surface);
-      backdrop-filter: blur(16px);
-      border: 1px solid var(--border);
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: calc(100% + 10px);
+      z-index: 20;
+      background: rgba(20, 18, 16, 0.96);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-strong);
       border-radius: 14px;
-      padding: 10px 11px;
+      padding: 12px;
       flex-direction: column;
-      gap: 8px;
-      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.55);
+      gap: 9px;
+      box-shadow: 0 -16px 40px rgba(0, 0, 0, 0.72);
     }
     .popover-drawer.open { display: flex; }
+
+    .drawer-section-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: -3px;
+    }
 
     .pill-row {
       display: flex;
@@ -411,46 +394,47 @@
 
     .pill-btn {
       flex: 0 0 auto;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(212, 184, 134, 0.22);
       color: var(--text);
-      border-radius: 9px;
-      padding: 7px 11px;
-      font-size: 12px;
-      font-weight: 600;
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 11.5px;
+      font-weight: 500;
       cursor: pointer;
       font-family: inherit;
       white-space: nowrap;
       transition: all 0.15s ease;
     }
     .pill-btn.active {
-      background: #fff;
-      color: #09090b;
-      border-color: #fff;
+      background: var(--ivory);
+      color: var(--accent-text);
+      border-color: var(--ivory);
+      font-weight: 700;
     }
 
     .spice-row {
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
     }
     .spice-btn {
       flex: 1;
-      background: rgba(9, 9, 11, 0.8);
-      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(212, 184, 134, 0.22);
       color: var(--muted);
       border-radius: 8px;
-      padding: 6px;
-      font-size: 11px;
-      font-weight: 700;
+      padding: 7px 6px;
+      font-size: 11.5px;
+      font-weight: 600;
       cursor: pointer;
       font-family: inherit;
       white-space: nowrap;
     }
     .spice-btn.active {
-      background: var(--surface-2);
+      background: rgba(212, 184, 134, 0.16);
       color: var(--accent);
-      border-color: rgba(229, 255, 79, 0.55);
+      border-color: var(--border-strong);
     }
 
     .copy-inputs {
@@ -460,10 +444,10 @@
     }
     .input-field {
       width: 100%;
-      background: rgba(9, 9, 11, 0.75);
-      border: 1px solid var(--border);
+      background: rgba(12, 11, 10, 0.85);
+      border: 1px solid rgba(212, 184, 134, 0.22);
       border-radius: 8px;
-      padding: 7px 10px;
+      padding: 8px 10px;
       color: var(--text);
       font-size: 12px;
       font-family: inherit;
@@ -476,78 +460,85 @@
       gap: 6px;
     }
 
-    /* 1-Row Camera Action Bar (Candidate 2 Winner!) */
+    /* Luxury 2-Button Editorial Action Bar */
     .dock-bar {
       display: flex;
       align-items: center;
-      gap: 5px;
-      background: var(--surface);
-      backdrop-filter: blur(14px);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 6px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
-    }
-
-    .dock-btn {
-      flex: 1;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      background: var(--surface-2);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      color: var(--text);
-      border-radius: 11px;
-      padding: 11px 4px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      font-family: inherit;
-      white-space: nowrap;
-      transition: all 0.15s ease;
-    }
-    .dock-btn.active {
-      background: #fff;
-      color: #09090b;
+      gap: 10px;
+      padding: 0;
+      background: transparent;
+      border: none;
+      box-shadow: none;
     }
 
     .dock-ai {
-      flex: 1.25;
+      flex: 1;
+      height: 46px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 4px;
-      background: var(--accent);
-      border: none;
-      color: var(--accent-text);
-      border-radius: 11px;
-      padding: 11px 6px;
-      font-size: 12px;
-      font-weight: 800;
+      gap: 7px;
+      background: rgba(20, 18, 15, 0.9);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      border-radius: 7px;
+      padding: 0 12px;
+      font-family: 'Cormorant Garamond', 'Pretendard', serif;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
       cursor: pointer;
-      font-family: inherit;
       white-space: nowrap;
+      transition: all 0.16s ease;
     }
-    .dock-ai:disabled { opacity: 0.6; cursor: wait; }
+    .dock-ai:hover {
+      border-color: var(--accent);
+      background: rgba(212, 184, 134, 0.10);
+    }
+    .dock-ai:disabled { opacity: 0.55; cursor: wait; }
 
-    .dock-save {
-      flex: 1.1;
+    .dock-ivory {
+      flex: 1;
+      height: 46px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 4px;
-      background: #ffffff;
-      border: none;
-      color: #09090b;
-      border-radius: 11px;
-      padding: 11px 6px;
-      font-size: 12px;
-      font-weight: 800;
+      gap: 7px;
+      background: var(--ivory);
+      border: 1px solid var(--ivory);
+      color: var(--accent-text);
+      border-radius: 7px;
+      padding: 0 12px;
+      font-family: 'Cormorant Garamond', 'Pretendard', serif;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
       cursor: pointer;
-      font-family: inherit;
       white-space: nowrap;
+      transition: all 0.16s ease;
     }
+    .dock-ivory:hover {
+      background: #f2eadc;
+    }
+
+    .dock-icon-swap {
+      flex: 0 0 46px;
+      height: 46px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(20, 18, 15, 0.9);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .dock-icon-swap:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .is-hidden { display: none !important; }
 
     /* Modals */
     .modal-backdrop {
@@ -623,73 +614,49 @@
   <div class="bg-editorial-wall" aria-hidden="true"></div>
 
   <div class="app-shell">
-    <!-- Top Bar -->
+    <!-- Serene Minimal Editorial Header -->
     <header class="topbar">
       <div class="brand">
         <span class="brand-logo">WITCUT</span>
-        <span class="brand-tag">AI PHOTO WIT</span>
       </div>
       <div class="top-actions">
-        <button class="icon-pill" id="langBtn" title="Switch Language">KR</button>
-        <button class="icon-pill" id="beforePipBtn" title="원본 미니컷 표시">BEFORE</button>
-        <button class="icon-pill ratio" id="ratioBtn" title="비율 전환"><span id="ratioLabel">4:5</span></button>
-        <button class="icon-pill" id="editKeyBtn" title="Gemini API 키 변경" style="padding:6px 8px;">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <button class="top-link dock-btn" data-drawer="filter" id="dockFilterBtn">스타일</button>
+        <button class="top-link dock-btn" data-drawer="copy" id="dockCopyBtn">문구</button>
+        <button class="top-link" id="langBtn" title="Switch Language">KR</button>
+        <button class="top-link" id="editKeyBtn" title="Gemini API 키 변경" aria-label="API Key">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;">
             <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"></path>
           </svg>
         </button>
-        <button class="icon-pill" id="uploadTrigger">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="5" width="18" height="14" rx="2"></rect>
-            <circle cx="12" cy="12" r="3.5"></circle>
-          </svg>
-          <span id="uploadLabel">사진 선택</span>
-        </button>
+        <span class="tpl-counter" id="tplCounter">01 / 15</span>
         <input type="file" id="fileInput" accept="image/*" />
       </div>
     </header>
 
-    <!-- Maximized Magazine Stage -->
+    <!-- Hero Editorial Card Stage + Peeking Next Card -->
     <main class="stage-area">
       <div class="stage-box-outer" id="stageOuter">
         <div class="stage-wrap is-empty" id="stageWrap">
           <canvas id="previewCanvas"></canvas>
-          <label class="empty-dropzone" id="emptyDropzone" for="fileInput">
-            <div class="empty-drop-card">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e5ff4f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="5" width="18" height="14" rx="2"></rect>
-                <circle cx="12" cy="12" r="3.5"></circle>
-              </svg>
-              <div class="empty-drop-title" id="emptyDropTitle">오늘 찍은 사진 한 장만<br>꺼내주세요</div>
-              <div class="empty-drop-cta" id="emptyDropCta">+ AI가 소름 돋는 멘트 달아주기</div>
-            </div>
-          </label>
+          <label class="empty-dropzone" id="emptyDropzone" for="fileInput" aria-label="Pick a Photo"></label>
           <div class="shutter-flash" id="shutterFlash"></div>
           <div class="resuscitate-badge" id="statusBadge"></div>
         </div>
-      </div>
-
-      <!-- Swipeable Template Capsule (10px below card) -->
-      <div class="tpl-switcher" id="tplSwitcher">
-        <button class="tpl-arrow" id="prevTplBtn" aria-label="이전 템플릿">‹</button>
-        <div class="tpl-dots" id="tplDots"></div>
-        <span class="tpl-name" id="tplName">르네상스 골드</span>
-        <button class="tpl-arrow" id="nextTplBtn" aria-label="다음 템플릿">›</button>
+        <div class="peek-card" id="peekCard" title="Next Template">
+          <canvas id="peekCanvas"></canvas>
+        </div>
       </div>
     </main>
 
-    <!-- Bottom Popover + 1-Row Camera Bar -->
+    <!-- Live Visual Thumbnail Strip -->
+    <nav class="thumb-strip" id="thumbStrip" aria-label="Templates"></nav>
+
+    <!-- Floating Popover Drawers + Luxury 2-Button Action Bar -->
     <footer class="bottom-dock-wrap">
-      <!-- Popover Drawer: Filter & Theme -->
+      <!-- Popover Drawer: Style (Theme · Filter · Stamp · Ratio · Before) -->
       <div class="popover-drawer" id="drawer-filter">
-        <div class="pill-row" id="filterRow">
-          <button class="pill-btn active" data-filter="auto">AI 톤 보정</button>
-          <button class="pill-btn" data-filter="mono">흑백 화보</button>
-          <button class="pill-btn" data-filter="film">필름 그레인</button>
-          <button class="pill-btn" data-filter="flash">파파라치 플래시</button>
-          <button class="pill-btn" data-filter="none">무보정</button>
-        </div>
-        <div class="pill-row" id="themeRow" style="margin-top:8px;">
+        <div class="drawer-section-label" id="lblTheme">THEME</div>
+        <div class="pill-row" id="themeRow">
           <button class="pill-btn active" data-theme="classic">클래식</button>
           <button class="pill-btn" data-theme="rose">로즈 블러쉬</button>
           <button class="pill-btn" data-theme="regency">브리저튼 블루</button>
@@ -698,17 +665,22 @@
           <button class="pill-btn" data-theme="crimson">크림슨 벨벳</button>
           <button class="pill-btn" data-theme="cobalt">로열 네이비</button>
         </div>
-      </div>
-
-      <!-- Popover Drawer: Stamp -->
-      <div class="popover-drawer" id="drawer-stamp">
+        <div class="drawer-section-label" id="lblFilter">FILTER & FRAME</div>
+        <div class="pill-row" id="filterRow">
+          <button class="pill-btn active" data-filter="auto">AI 톤 보정</button>
+          <button class="pill-btn" data-filter="mono">흑백 화보</button>
+          <button class="pill-btn" data-filter="film">필름 그레인</button>
+          <button class="pill-btn" data-filter="flash">파파라치 플래시</button>
+          <button class="pill-btn" data-filter="none">무보정</button>
+        </div>
         <div class="pill-row" id="stampRow">
-          <button class="pill-btn active" data-stamp="">없음</button>
+          <button class="pill-btn" id="ratioBtn" type="button"><span id="ratioLabel">4:5</span></button>
+          <button class="pill-btn" id="beforePipBtn" type="button">BEFORE</button>
+          <button class="pill-btn active" data-stamp="">스탬프 없음</button>
           <button class="pill-btn" data-stamp="오늘의 인생샷">오늘의 인생샷</button>
           <button class="pill-btn" data-stamp="미슐랭 3스타급">미슐랭 3스타급</button>
           <button class="pill-btn" data-stamp="LADY'S CHOICE">LADY'S CHOICE</button>
           <button class="pill-btn" data-stamp="단톡방 영구박제">단톡방 영구박제</button>
-          <button class="pill-btn" data-stamp="월요병 주의보">월요병 주의보</button>
         </div>
       </div>
 
@@ -729,18 +701,37 @@
         </div>
       </div>
 
-      <!-- 1-Row Main Dock -->
+      <!-- Luxury 2-Button Editorial Dock -->
       <div class="dock-bar">
-        <button class="dock-btn" data-drawer="filter" id="dockFilterBtn">필터</button>
-        <button class="dock-btn" data-drawer="stamp" id="dockStampBtn">스탬프</button>
-        <button class="dock-btn" data-drawer="copy" id="dockCopyBtn">문구·톤</button>
         <button class="dock-ai" id="aiDripBtn">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"></path>
           </svg>
           <span id="aiDripLabel">AI 맞춤</span>
         </button>
-        <button class="dock-save" id="saveBtn">저장</button>
+        <button class="dock-ivory" id="uploadTrigger">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+            <circle cx="8.5" cy="10" r="1.5"></circle>
+            <path d="M21 15l-5-5L5 19"></path>
+          </svg>
+          <span id="uploadLabel">사진 선택</span>
+        </button>
+        <button class="dock-ivory is-hidden" id="saveBtn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span id="saveLabel">저장하기</span>
+        </button>
+        <button class="dock-icon-swap is-hidden" id="swapPhotoBtn" title="다른 사진 선택" aria-label="Change Photo">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+            <circle cx="8.5" cy="10" r="1.5"></circle>
+            <path d="M21 15l-5-5L5 19"></path>
+          </svg>
+        </button>
       </div>
     </footer>
   </div>
@@ -778,21 +769,21 @@
 
   <script>
     const TEMPLATES = [
-      { id: 'renaissance',  label: '르네상스 골드',   labelEn: 'Renaissance Gold' },
-      { id: 'bridgerton',   label: '브리저튼 레이스', labelEn: 'Bridgerton Lace' },
-      { id: 'stainedglass', label: '스테인드글라스',  labelEn: 'Cathedral Glass' },
-      { id: 'illuminated',  label: '수도원 필사본',   labelEn: 'Abbey Illuminated' },
-      { id: 'atelier',      label: '아틀리에 꾸뛰르', labelEn: 'Maison Atelier' },
-      { id: 'gallery',      label: '파리 갤러리',     labelEn: 'Paris Gallery' },
-      { id: 'postcard',     label: '빈티지 엽서',     labelEn: 'Vintage Postcard' },
-      { id: 'editorial',    label: 'VOGUE 에디토리얼', labelEn: 'VOGUE Editorial' },
-      { id: 'polaroid',     label: '빈티지 폴라로이드', labelEn: 'Polaroid' },
-      { id: 'player',       label: '지금 재생 중',    labelEn: 'Now Playing' },
-      { id: 'ott',          label: 'OTT 오늘의 1위',  labelEn: 'Top #1 Streaming' },
-      { id: 'receipt',      label: '카페 영수증',     labelEn: 'Cafe Receipt' },
-      { id: 'newspaper',    label: '일간지 1면 특종', labelEn: 'Front Page News' },
-      { id: 'time',         label: 'TIME 올해의 인물', labelEn: 'TIME Cover' },
-      { id: 'breaking',     label: '속보 / 예능 짤',  labelEn: 'Breaking News' }
+      { id: 'bridgerton',   label: '레이스',      labelEn: 'Lace' },
+      { id: 'editorial',    label: 'VOGUE',      labelEn: 'VOGUE' },
+      { id: 'renaissance',  label: '르네상스',    labelEn: 'Renaissance' },
+      { id: 'stainedglass', label: '스테인드',    labelEn: 'Glass' },
+      { id: 'illuminated',  label: '수도원',      labelEn: 'Abbey' },
+      { id: 'atelier',      label: '아틀리에',    labelEn: 'Atelier' },
+      { id: 'receipt',      label: '영수증',      labelEn: 'Receipt' },
+      { id: 'time',         label: 'TIME',       labelEn: 'TIME' },
+      { id: 'polaroid',     label: '폴라로이드',  labelEn: 'Polaroid' },
+      { id: 'gallery',      label: '갤러리',      labelEn: 'Gallery' },
+      { id: 'postcard',     label: '엽서',        labelEn: 'Postcard' },
+      { id: 'newspaper',    label: '신문 1면',    labelEn: 'Times' },
+      { id: 'player',       label: '플레이어',    labelEn: 'Player' },
+      { id: 'ott',          label: 'OTT 1위',    labelEn: 'OTT' },
+      { id: 'breaking',     label: '속보',        labelEn: 'Breaking' }
     ];
 
     const THEMES = {
@@ -982,7 +973,7 @@
     const state = {
       lang: initialLang,
       spice: 'vibe',
-      template: 'renaissance',
+      template: 'bridgerton',
       theme: 'classic',
       filter: 'auto',
       stamp: '',
@@ -1006,7 +997,10 @@
     };
 
     const canvas = document.getElementById('previewCanvas');
-    const ctx = canvas.getContext('2d');
+    let ctx = canvas.getContext('2d');
+    const mainCtx = ctx;
+    const peekCardEl = document.getElementById('peekCard');
+    const peekCanvas = document.getElementById('peekCanvas');
     const stageOuter = document.getElementById('stageOuter');
     const stageWrap = document.getElementById('stageWrap');
     const emptyDropzone = document.getElementById('emptyDropzone');
@@ -1015,48 +1009,70 @@
     const headlineInput = document.getElementById('headlineInput');
     const sublineInput = document.getElementById('sublineInput');
     const issueInput = document.getElementById('issueInput');
-    const tplSwitcherEl = document.getElementById('tplSwitcher');
-    const tplDotsEl = document.getElementById('tplDots');
-    const tplNameEl = document.getElementById('tplName');
+    const thumbStripEl = document.getElementById('thumbStrip');
+    const tplCounterEl = document.getElementById('tplCounter');
     const stageAreaEl = document.querySelector('.stage-area');
 
-    // Render template dots
+    // Build visual thumbnail carousel items
+    const thumbCanvases = new Map();
     TEMPLATES.forEach(t => {
-      const dot = document.createElement('button');
-      dot.className = `tpl-dot ${t.id === state.template ? 'active' : ''}`;
-      dot.dataset.tpl = t.id;
-      dot.setAttribute('aria-label', t.label);
-      dot.addEventListener('click', () => selectTemplate(t.id, true));
-      tplDotsEl.appendChild(dot);
+      const btn = document.createElement('button');
+      btn.className = `thumb-item ${t.id === state.template ? 'active' : ''}`;
+      btn.dataset.tpl = t.id;
+      btn.setAttribute('aria-label', t.label);
+      const frame = document.createElement('div');
+      frame.className = 'thumb-frame';
+      const tc = document.createElement('canvas');
+      tc.width = 144;
+      tc.height = 180;
+      frame.appendChild(tc);
+      const lbl = document.createElement('span');
+      lbl.className = 'thumb-label';
+      lbl.textContent = state.lang === 'en' ? t.labelEn : t.label;
+      btn.appendChild(frame);
+      btn.appendChild(lbl);
+      btn.addEventListener('click', () => selectTemplate(t.id, true));
+      thumbStripEl.appendChild(btn);
+      thumbCanvases.set(t.id, tc);
     });
+
+    function updateCounterAndThumbs() {
+      const idx = Math.max(0, TEMPLATES.findIndex(t => t.id === state.template));
+      const curStr = String(idx + 1).padStart(2, '0');
+      const totStr = String(TEMPLATES.length).padStart(2, '0');
+      tplCounterEl.textContent = `${curStr} / ${totStr}`;
+      document.querySelectorAll('.thumb-item').forEach(el => {
+        const isAct = el.dataset.tpl === state.template;
+        el.classList.toggle('active', isAct);
+        if (isAct) {
+          el.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        }
+      });
+    }
 
     function selectTemplate(tplId, isManual = true) {
       const found = TEMPLATES.find(t => t.id === tplId);
       if (!found) return;
       state.template = found.id;
       if (isManual) state.userPickedTemplate = true;
-      tplNameEl.textContent = state.lang === 'en' ? found.labelEn : found.label;
-      document.querySelectorAll('.tpl-dot').forEach(d => {
-        d.classList.toggle('active', d.dataset.tpl === found.id);
-      });
+      updateCounterAndThumbs();
       render();
     }
+
+    peekCardEl.addEventListener('click', () => stepTemplate(1));
 
     const I18N = {
       ko: {
         langBtn: 'KR',
         uploadLabel: '사진 선택',
-        emptyTitle: '오늘 찍은 사진 한 장만<br>꺼내주세요',
-        emptyCta: '+ AI가 소름 돋는 멘트 달아주기',
-        dockFilter: '필터',
-        dockStamp: '스탬프',
-        dockCopy: '문구·톤',
+        dockFilter: '스타일',
+        dockCopy: '문구',
         aiMagic: 'AI 맞춤',
-        save: '저장',
+        save: '저장하기',
         filters: { auto: 'AI 톤 보정', mono: '흑백 화보', film: '필름 그레인', flash: '파파라치 플래시', none: '무보정' },
         themes: { classic: '클래식', rose: '로즈 블러쉬', regency: '브리저튼 블루', champagne: '샴페인 골드', cream: '크림 빈티지', crimson: '크림슨 벨벳', cobalt: '로열 네이비' },
-        stamps: ['', '오늘의 인생샷', '미슐랭 3스타급', "LADY'S CHOICE", '단톡방 영구박제', '월요병 주의보'],
-        stampLabels: ['없음', '오늘의 인생샷', '미슐랭 3스타급', "LADY'S CHOICE", '단톡방 영구박제', '월요병 주의보'],
+        stamps: ['', '오늘의 인생샷', '미슐랭 3스타급', "LADY'S CHOICE", '단톡방 영구박제'],
+        stampLabels: ['스탬프 없음', '오늘의 인생샷', '미슐랭 3스타급', "LADY'S CHOICE", '단톡방 영구박제'],
         spices: { vibe: '감성 에세이', burn: '미식·비평', roast: '예능 드립' },
         dice: '⚡ 랜덤',
         phHeadline: '메인 헤드라인',
@@ -1075,18 +1091,15 @@
       },
       en: {
         langBtn: 'EN',
-        uploadLabel: 'Pick Photo',
-        emptyTitle: 'Drop any photo<br>from today',
-        emptyCta: '+ Get AI Caption & Cover',
-        dockFilter: 'Filter',
-        dockStamp: 'Stamp',
+        uploadLabel: 'Pick a Photo',
+        dockFilter: 'Style',
         dockCopy: 'Copy',
-        aiMagic: 'AI Magic',
-        save: 'Save',
+        aiMagic: 'AI Caption',
+        save: 'Save Cover',
         filters: { auto: 'Auto Enhance', mono: 'B&W Editorial', film: 'Film Grain', flash: 'Paparazzi Flash', none: 'Original' },
         themes: { classic: 'Classic', rose: 'Rose Blush', regency: 'Regency Blue', champagne: 'Champagne', cream: 'Cream', crimson: 'Crimson', cobalt: 'Royal Navy' },
-        stamps: ['', 'SHOT OF THE DAY', 'MICHELIN 3-STAR', "LADY'S CHOICE", 'HALL OF FAME', 'MONDAY WARNING'],
-        stampLabels: ['None', 'SHOT OF DAY', 'MICHELIN ★', "LADY'S PICK", 'HALL OF FAME', 'MONDAY'],
+        stamps: ['', 'SHOT OF THE DAY', 'MICHELIN 3-STAR', "LADY'S CHOICE", 'HALL OF FAME'],
+        stampLabels: ['No Stamp', 'SHOT OF DAY', 'MICHELIN ★', "LADY'S PICK", 'HALL OF FAME'],
         spices: { vibe: 'Essay', burn: 'Critic', roast: 'Roast' },
         dice: '⚡ Shuffle',
         phHeadline: 'Main Headline',
@@ -1114,13 +1127,10 @@
 
       document.getElementById('langBtn').textContent = t.langBtn;
       document.getElementById('uploadLabel').textContent = t.uploadLabel;
-      document.getElementById('emptyDropTitle').innerHTML = t.emptyTitle;
-      document.getElementById('emptyDropCta').textContent = t.emptyCta;
       document.getElementById('dockFilterBtn').textContent = t.dockFilter;
-      document.getElementById('dockStampBtn').textContent = t.dockStamp;
       document.getElementById('dockCopyBtn').textContent = t.dockCopy;
       document.getElementById('aiDripLabel').textContent = t.aiMagic;
-      document.getElementById('saveBtn').textContent = t.save;
+      document.getElementById('saveLabel').textContent = t.save;
 
       document.querySelectorAll('#filterRow .pill-btn').forEach(btn => {
         if (t.filters[btn.dataset.filter]) btn.textContent = t.filters[btn.dataset.filter];
@@ -1128,7 +1138,7 @@
       document.querySelectorAll('#themeRow .pill-btn').forEach(btn => {
         if (t.themes[btn.dataset.theme]) btn.textContent = t.themes[btn.dataset.theme];
       });
-      document.querySelectorAll('#stampRow .pill-btn').forEach((btn, idx) => {
+      document.querySelectorAll('#stampRow .pill-btn[data-stamp]').forEach((btn, idx) => {
         if (idx < t.stamps.length) {
           const wasActive = btn.classList.contains('active');
           btn.dataset.stamp = t.stamps[idx];
@@ -1149,8 +1159,13 @@
       document.getElementById('closeModalBtn').textContent = t.close;
       document.getElementById('shareModalBtn').textContent = t.share;
 
-      const curTpl = TEMPLATES.find(tp => tp.id === state.template);
-      if (curTpl) tplNameEl.textContent = state.lang === 'en' ? curTpl.labelEn : curTpl.label;
+      document.querySelectorAll('.thumb-item').forEach(el => {
+        const tp = TEMPLATES.find(item => item.id === el.dataset.tpl);
+        if (tp) {
+          const lbl = el.querySelector('.thumb-label');
+          if (lbl) lbl.textContent = state.lang === 'en' ? tp.labelEn : tp.label;
+        }
+      });
 
       if (prevLang !== state.lang) {
         const prevDef = DEFAULT_COPY[prevLang];
@@ -1162,7 +1177,9 @@
           syncInputs();
         }
       }
+      updateCounterAndThumbs();
       render();
+      scheduleThumbRefresh();
     }
 
     document.getElementById('langBtn').addEventListener('click', () => {
@@ -1175,36 +1192,12 @@
       selectTemplate(TEMPLATES[next].id, true);
     }
 
-    document.getElementById('prevTplBtn').addEventListener('click', () => stepTemplate(-1));
-    document.getElementById('nextTplBtn').addEventListener('click', () => stepTemplate(1));
-
-    // Smooth horizontal swipe gesture directly on the template capsule
-    let swStartX = 0, swActive = false;
-    tplSwitcherEl.addEventListener('pointerdown', (e) => {
-      if (e.target.closest('button')) return;
-      swStartX = e.clientX;
-      swActive = true;
-      tplSwitcherEl.setPointerCapture(e.pointerId);
-    });
-    tplSwitcherEl.addEventListener('pointermove', (e) => {
-      if (!swActive) return;
-      const dx = e.clientX - swStartX;
-      if (Math.abs(dx) >= 26) {
-        stepTemplate(dx < 0 ? 1 : -1);
-        swStartX = e.clientX;
-      }
-    });
-    const endSw = () => { swActive = false; };
-    tplSwitcherEl.addEventListener('pointerup', endSw);
-    tplSwitcherEl.addEventListener('pointercancel', endSw);
-
     let lastStageW = 0, lastStageH = 0;
     function fitStage() {
       const areaRect = stageAreaEl.getBoundingClientRect();
       if (!areaRect.width || !areaRect.height) return;
-      const wheelH = tplSwitcherEl.offsetHeight || 32;
-      const availH = Math.max(120, areaRect.height - wheelH - 12);
-      const availW = areaRect.width;
+      const availH = Math.max(160, areaRect.height - 6);
+      const availW = Math.min(areaRect.width * 0.78, areaRect.width - 54);
 
       const targetRatio = state.ratio === '4:5' ? (4 / 5) : (9 / 16);
       const containerRatio = availW / availH;
@@ -1223,6 +1216,8 @@
         lastStageH = nh;
         stageWrap.style.width = `${nw}px`;
         stageWrap.style.height = `${nh}px`;
+        peekCardEl.style.width = `${nw}px`;
+        peekCardEl.style.height = `${nh}px`;
       }
     }
     let resizeRaf = null;
@@ -1293,6 +1288,7 @@
       img.onload = () => {
         state.img = img;
         render();
+        scheduleThumbRefresh();
       };
       img.src = off.toDataURL();
     }
@@ -1913,20 +1909,138 @@
       ctx.restore();
     }
 
+    function drawRoyalCrest(cx, cy, size, color) {
+      // Royal Crown + Laurel Wreath framing a classic serif "W"
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.strokeStyle = color;
+      ctx.fillStyle = color;
+
+      // Delicate twin laurel wreath branches curving around W
+      [-1, 1].forEach(dir => {
+        ctx.beginPath();
+        ctx.arc(0, 2, size * 0.68, dir > 0 ? -Math.PI * 0.32 : Math.PI * 0.62, dir > 0 ? Math.PI * 0.38 : Math.PI * 1.32);
+        ctx.lineWidth = 1.8;
+        ctx.stroke();
+
+        // Tiny laurel leaves along each arc
+        for (let i = 0; i < 6; i++) {
+          const t = -0.25 + i * 0.11;
+          const a = dir > 0 ? t * Math.PI : Math.PI - t * Math.PI;
+          const lx = Math.cos(a) * size * 0.72;
+          const ly = 2 + Math.sin(a) * size * 0.72;
+          ctx.save();
+          ctx.translate(lx, ly);
+          ctx.rotate(a + dir * 0.45);
+          ctx.beginPath();
+          ctx.ellipse(0, 0, size * 0.13, size * 0.055, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+      });
+
+      // Tiny Royal Crown perched above the wreath
+      const crY = -size * 0.74;
+      ctx.beginPath();
+      ctx.moveTo(-size * 0.34, crY + size * 0.22);
+      ctx.lineTo(-size * 0.40, crY - size * 0.08);
+      ctx.lineTo(-size * 0.16, crY + size * 0.06);
+      ctx.lineTo(0, crY - size * 0.18);
+      ctx.lineTo(size * 0.16, crY + size * 0.06);
+      ctx.lineTo(size * 0.40, crY - size * 0.08);
+      ctx.lineTo(size * 0.34, crY + size * 0.22);
+      ctx.closePath();
+      ctx.fill();
+      [[-0.40, -0.11], [0, -0.22], [0.40, -0.11]].forEach(([px, py]) => {
+        ctx.beginPath();
+        ctx.arc(px * size, crY + py * size, 2.8, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // Center monogram "W"
+      ctx.font = `600 ${Math.round(size * 0.72)}px "Cormorant Garamond", "Instrument Serif", serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('W', 0, 4);
+      ctx.restore();
+    }
+
     function render() {
       const W = 1080;
       const H = state.ratio === '4:5' ? 1350 : 1920;
       canvas.width = W;
       canvas.height = H;
+      ctx = mainCtx;
+      renderScene(W, H, state.template, false);
+      renderPeekCard();
+    }
+
+    function renderPeekCard() {
+      if (!state.img || !peekCanvas) return;
+      const idx = TEMPLATES.findIndex(t => t.id === state.template);
+      const nextTpl = TEMPLATES[(idx + 1) % TEMPLATES.length].id;
+      const pw = 324;
+      const ph = state.ratio === '4:5' ? 405 : 576;
+      renderToCanvas(peekCanvas, nextTpl, pw, ph);
+    }
+
+    let thumbRafId = null;
+    function scheduleThumbRefresh() {
+      if (!state.img) return;
+      if (thumbRafId) cancelAnimationFrame(thumbRafId);
+      const list = TEMPLATES.map(t => t.id);
+      let cursor = 0;
+      const step = () => {
+        const end = Math.min(list.length, cursor + 3);
+        for (; cursor < end; cursor++) {
+          const tplId = list[cursor];
+          const tc = thumbCanvases.get(tplId);
+          if (tc) renderToCanvas(tc, tplId, 144, 180);
+        }
+        if (cursor < list.length) {
+          thumbRafId = requestAnimationFrame(step);
+        } else {
+          thumbRafId = null;
+        }
+      };
+      thumbRafId = requestAnimationFrame(step);
+    }
+
+    function renderToCanvas(targetCanvas, tplId, targetW, targetH) {
+      if (!state.img || !targetCanvas) return;
+      const baseW = 1080;
+      const baseH = targetH / targetW > 1.5 ? 1920 : 1350;
+      targetCanvas.width = targetW;
+      targetCanvas.height = targetH;
+      const tctx = targetCanvas.getContext('2d');
+      const prevCtx = ctx;
+      const prevTpl = state.template;
+      const prevShowOrig = state.showOriginal;
+      try {
+        ctx = tctx;
+        state.template = tplId;
+        state.showOriginal = false;
+        ctx.save();
+        ctx.scale(targetW / baseW, targetH / baseH);
+        renderScene(baseW, baseH, tplId, true);
+        ctx.restore();
+      } finally {
+        ctx = prevCtx;
+        state.template = prevTpl;
+        state.showOriginal = prevShowOrig;
+      }
+    }
+
+    function renderScene(W, H, activeTpl, isMini = false) {
       ctx.clearRect(0, 0, W, H);
       if (!state.img) return;
 
-      if (state.showOriginal) {
+      if (!isMini && state.showOriginal) {
         drawCoverImage(state.img, W, H, 0, 0, 0, true);
         return;
       }
 
-      if (state.template === 'renaissance') {
+      if (activeTpl === 'renaissance') {
         const palettes = {
           classic:   { frameA: '#f5e4b8', frameB: '#b98f4a', frameC: '#e8d094', mat: '#f8f2e6', ink: '#ffffff', gold: '#ecd298', pearl: '#fffaf0', veil: 'rgba(20,14,10,0.74)' },
           rose:      { frameA: '#fce4e8', frameB: '#c27b89', frameC: '#f3ccd3', mat: '#fdf2f4', ink: '#ffffff', gold: '#f7d5dc', pearl: '#fff7f8', veil: 'rgba(42,16,24,0.72)' },
@@ -2022,106 +2136,87 @@
 
       else if (state.template === 'bridgerton') {
         const palettes = {
-          classic:   { paper: '#faf5ec', lace: '#d8c096', gold: '#b89050', ink: '#2c241d', sub: 'rgba(44,36,29,0.74)', seal: '#a84d5e', sealInk: '#fff4e4' },
-          rose:      { paper: '#fdf0f3', lace: '#ffffff', gold: '#c27a8b', ink: '#4d242e', sub: 'rgba(77,36,46,0.74)', seal: '#b34860', sealInk: '#fff5f7' },
-          regency:   { paper: '#e0eaf4', lace: '#ffffff', gold: '#a58449', ink: '#1e2f44', sub: 'rgba(30,47,68,0.74)', seal: '#37587c', sealInk: '#f7f2e8' },
-          champagne: { paper: '#fbf7ee', lace: '#dec390', gold: '#b68e47', ink: '#261f18', sub: 'rgba(38,31,24,0.72)', seal: '#b68e47', sealInk: '#fffdf7' },
-          cream:     { paper: '#f7f0e3', lace: '#ffffff', gold: '#b88f54', ink: '#2a2118', sub: 'rgba(42,33,24,0.72)', seal: '#965649', sealInk: '#faf4e8' },
-          crimson:   { paper: '#1f0d12', lace: '#dec082', gold: '#e0be7c', ink: '#faf2e6', sub: 'rgba(250,242,230,0.78)', seal: '#b02538', sealInk: '#fae8c8' },
-          cobalt:    { paper: '#101d38', lace: '#e0c690', gold: '#e0c690', ink: '#f7f2e8', sub: 'rgba(247,242,232,0.78)', seal: '#305490', sealInk: '#f7e8c8' }
+          classic:   { paper: '#f5efe4', lace: '#d9ccb6', gold: '#b59a70', ink: '#574635', sub: 'rgba(87,70,53,0.74)', seal: '#9a382c', sealInk: '#f4d9c4' },
+          rose:      { paper: '#faf0f2', lace: '#e6cdd2', gold: '#b97b89', ink: '#4d242e', sub: 'rgba(77,36,46,0.74)', seal: '#9e384b', sealInk: '#fff2f4' },
+          regency:   { paper: '#e2ebf4', lace: '#ffffff', gold: '#8f7d58', ink: '#223347', sub: 'rgba(34,51,71,0.74)', seal: '#345274', sealInk: '#f5efe5' },
+          champagne: { paper: '#faf5ea', lace: '#dfd0b4', gold: '#b08b4c', ink: '#3d3124', sub: 'rgba(61,49,36,0.74)', seal: '#9b4432', sealInk: '#fae6d0' },
+          cream:     { paper: '#f6efe2', lace: '#dfd3be', gold: '#ad8d5b', ink: '#403224', sub: 'rgba(64,50,36,0.74)', seal: '#943c2e', sealInk: '#f7e5d2' },
+          crimson:   { paper: '#1f0d12', lace: '#dec082', gold: '#e0be7c', ink: '#faf2e6', sub: 'rgba(250,242,230,0.78)', seal: '#a62636', sealInk: '#fae8c8' },
+          cobalt:    { paper: '#101d38', lace: '#e0c690', gold: '#e0c690', ink: '#f7f2e8', sub: 'rgba(247,242,232,0.78)', seal: '#2f528d', sealInk: '#f7e8c8' }
         };
         const p = palettes[state.theme] || palettes.classic;
 
         ctx.fillStyle = p.paper;
         ctx.fillRect(0, 0, W, H);
 
-        // Two-tier fluttering Victorian lace border (outer airy veil + inner crisp scalloped eyelet lace)
+        // Two-tier fluttering Victorian lace embroidery around full border
         drawLaceBorder(W, H, 18, p.lace, p.gold, p.paper);
         drawLaceBorder(W, H, 42, p.lace, p.gold, p.paper);
 
-        // Society Papers Header (compact so the photo arch can be grand & spacious!)
-        ctx.fillStyle = p.ink;
-        ctx.font = '600 22px "Cormorant Garamond", "Instrument Serif", serif';
+        // Royal Crown + Laurel "W" Crest (Mockup Signature!)
+        drawRoyalCrest(W / 2, 126, 42, p.gold);
+
+        ctx.fillStyle = p.sub;
+        ctx.font = '600 17px "Cormorant Garamond", "Space Mono", serif';
         ctx.textAlign = 'center';
-        ctx.fillText("L A D Y   W I T C U T ' S", W / 2, 118);
+        ctx.fillText('A  M O M E N T ,   B E A U T I F U L L Y   Y O U R S .', W / 2, 190);
 
-        ctx.fillStyle = p.gold;
-        ctx.font = 'italic 600 38px "Cormorant Garamond", "Instrument Serif", serif';
-        ctx.fillText('Society Chronicle', W / 2, 156);
+        ctx.fillStyle = p.ink;
+        ctx.font = '500 66px "Cormorant Garamond", "Instrument Serif", serif';
+        ctx.fillText('W I T C U T', W / 2, 250);
 
-        // Grand & Generous Regency Arched Portrait Window (810px wide!)
-        const archW = 810;
-        const archH = H === 1350 ? 790 : 1220;
+        // Delicate ornamental rule under WITCUT
+        ctx.strokeStyle = p.gold;
+        ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.moveTo(W / 2 - 120, 270); ctx.lineTo(W / 2 + 120, 270); ctx.stroke();
+        drawFleuron(W / 2, 270, 7, p.gold);
+
+        // Generous Softly-Arched Portrait Window
+        const archW = 796;
+        const archH = H === 1350 ? 730 : 1140;
         const archX = (W - archW) / 2;
-        const archY = 188;
+        const archY = 300;
 
         ctx.save();
-        ctx.shadowColor = 'rgba(20, 15, 10, 0.18)';
-        ctx.shadowBlur = 30;
-        ctx.shadowOffsetY = 10;
+        ctx.shadowColor = 'rgba(28, 20, 12, 0.16)';
+        ctx.shadowBlur = 28;
+        ctx.shadowOffsetY = 8;
         drawArchPath(archX, archY, archW, archH);
         ctx.fillStyle = p.paper;
         ctx.fill();
         ctx.restore();
 
-        // Clipped photo inside spacious Regency Arch
         ctx.save();
         drawArchPath(archX, archY, archW, archH);
         ctx.clip();
         drawCoverImage(state.img, W, H, archX, archY, H - (archY + archH));
         ctx.restore();
 
-        // Double gilded arch frame + fluttering lace pearl beads along dome
+        // Double gilded Regency arch outline
         ctx.save();
         drawArchPath(archX, archY, archW, archH);
         ctx.strokeStyle = p.gold;
-        ctx.lineWidth = 4;
+        ctx.lineWidth = 3.2;
         ctx.stroke();
-
-        drawArchPath(archX - 12, archY - 12, archW + 24, archH + 24);
+        drawArchPath(archX - 11, archY - 11, archW + 22, archH + 22);
         ctx.strokeStyle = p.gold;
-        ctx.globalAlpha = 0.55;
-        ctx.lineWidth = 1.5;
+        ctx.globalAlpha = 0.52;
+        ctx.lineWidth = 1.4;
         ctx.stroke();
-
-        const domeR = (archW + 38) / 2;
-        const domeCx = W / 2;
-        const domeCy = archY + archW / 2;
-        ctx.fillStyle = p.gold;
-        ctx.globalAlpha = 0.72;
-        for (let i = 0; i <= 28; i++) {
-          const a = Math.PI + (Math.PI * i) / 28;
-          ctx.beginPath();
-          ctx.arc(domeCx + Math.cos(a) * domeR, domeCy + Math.sin(a) * domeR, i % 4 === 0 ? 3.6 : 2.0, 0, Math.PI * 2);
-          ctx.fill();
-        }
         ctx.restore();
 
-        // Fluttering Regency Lace Ribbon Bow crowning the arch!
-        drawLaceRibbonBow(W / 2, archY - 12, 46, p.lace, p.gold);
+        // Centered Deep Crimson-Terracotta Embossed Wax Seal at bottom rim of arch!
+        drawWaxSeal(W / 2, archY + archH + 6, 56, p.seal, p.sealInk, 'W');
 
-        // Antique Wax Seal on bottom-right corner of the arch
-        drawWaxSeal(archX + archW - 22, archY + archH - 14, 52, p.seal, p.sealInk, 'W');
-
-        // Editorial Regency Copy below the arch
-        const textTop = archY + archH + 74;
+        // Graceful Editorial Caption tucked cleanly below the wax seal
+        const textTop = archY + archH + 114;
         ctx.fillStyle = p.ink;
-        ctx.font = '700 44px "Gowun Batang", "MaruBuri", "Cormorant Garamond", serif';
-        const usedH = wrapText(state.headline, W / 2, textTop, W - 200, 56, 'center');
-
-        const ruleY = textTop + usedH - 14;
-        ctx.strokeStyle = p.gold;
-        ctx.lineWidth = 1.4;
-        ctx.beginPath(); ctx.moveTo(W / 2 - 86, ruleY); ctx.lineTo(W / 2 + 86, ruleY); ctx.stroke();
+        ctx.font = '700 40px "Gowun Batang", "MaruBuri", "Cormorant Garamond", serif';
+        const usedH = wrapText(state.headline, W / 2, textTop, W - 200, 50, 'center');
 
         ctx.fillStyle = p.sub;
-        ctx.font = 'italic 500 24px "Gowun Batang", "Cormorant Garamond", serif';
-        wrapText(state.subline, W / 2, ruleY + 34, W - 210, 34, 'center');
-
-        ctx.fillStyle = p.gold;
-        ctx.font = '700 16px "Space Mono", monospace';
-        ctx.textAlign = 'center';
-        ctx.fillText(`MAYFAIR · ${state.issue} · ${state.location}`, W / 2, H - 86);
+        ctx.font = 'italic 500 22px "Gowun Batang", "Cormorant Garamond", serif';
+        wrapText(state.subline, W / 2, textTop + usedH + 2, W - 210, 32, 'center');
       }
 
       else if (state.template === 'stainedglass') {
@@ -3149,19 +3244,26 @@
         }
       }
 
-      drawBeforePip(W, H);
-      drawStamp(W, H);
+      if (!isMini) {
+        drawBeforePip(W, H);
+        drawStamp(W, H);
+      }
     }
 
-    // Popover Drawer toggling (Candidate 2: 1-Row Camera Bar)
+    function closeAllDrawers() {
+      activeDrawer = null;
+      document.querySelectorAll('.dock-btn[data-drawer]').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.popover-drawer').forEach(d => d.classList.remove('open'));
+    }
+
+    // Popover Drawer toggling
     let activeDrawer = null;
     document.querySelectorAll('.dock-btn[data-drawer]').forEach(btn => {
-      btn.addEventListener('click', () => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
         const target = btn.dataset.drawer;
         if (activeDrawer === target) {
-          activeDrawer = null;
-          btn.classList.remove('active');
-          document.getElementById(`drawer-${target}`).classList.remove('open');
+          closeAllDrawers();
         } else {
           document.querySelectorAll('.dock-btn[data-drawer]').forEach(b => b.classList.remove('active'));
           document.querySelectorAll('.popover-drawer').forEach(d => d.classList.remove('open'));
@@ -3169,8 +3271,13 @@
           btn.classList.add('active');
           document.getElementById(`drawer-${target}`).classList.add('open');
         }
-        setTimeout(fitStage, 10);
       });
+    });
+
+    document.addEventListener('click', (e) => {
+      if (activeDrawer && !e.target.closest('.popover-drawer') && !e.target.closest('.dock-btn[data-drawer]')) {
+        closeAllDrawers();
+      }
     });
 
     // Spice, Filter, Stamp, Transform controls
@@ -3197,6 +3304,7 @@
         state.filter = btn.dataset.filter;
         state.userPickedFilter = true;
         render();
+        scheduleThumbRefresh();
       });
     });
 
@@ -3206,12 +3314,13 @@
         btn.classList.add('active');
         state.theme = btn.dataset.theme;
         render();
+        scheduleThumbRefresh();
       });
     });
 
-    document.querySelectorAll('#stampRow .pill-btn').forEach(btn => {
+    document.querySelectorAll('#stampRow .pill-btn[data-stamp]').forEach(btn => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('#stampRow .pill-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('#stampRow .pill-btn[data-stamp]').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         state.stamp = btn.dataset.stamp;
         render();
@@ -3220,7 +3329,7 @@
 
     document.getElementById('beforePipBtn').addEventListener('click', (e) => {
       state.showBeforePip = !state.showBeforePip;
-      e.currentTarget.classList.toggle('active-pill', state.showBeforePip);
+      e.currentTarget.classList.toggle('active', state.showBeforePip);
       render();
     });
 
@@ -3505,6 +3614,7 @@ Reply ONLY with JSON (include 2 photo-specific alt captions per mode in "variant
           syncInputs();
           triggerShutter();
           render();
+          scheduleThumbRefresh();
           showBadge(t.aiDone);
         }
       } catch (err) {
@@ -3526,7 +3636,13 @@ Reply ONLY with JSON (include 2 photo-specific alt captions per mode in "variant
       }
     }
 
-    aiDripBtn.addEventListener('click', () => runAiVisionDrip(false));
+    aiDripBtn.addEventListener('click', () => {
+      if (!state.hasCustomImage) {
+        fileInput.click();
+        return;
+      }
+      runAiVisionDrip(false);
+    });
 
     const editKeyBtn = document.getElementById('editKeyBtn');
     const isLocalHost = location.hostname === 'localhost' || location.hostname === '127.0.0.1' || location.protocol === 'file:';
@@ -3556,7 +3672,11 @@ Reply ONLY with JSON (include 2 photo-specific alt captions per mode in "variant
     });
 
     const fileInput = document.getElementById('fileInput');
-    document.getElementById('uploadTrigger').addEventListener('click', () => fileInput.click());
+    const uploadTriggerBtn = document.getElementById('uploadTrigger');
+    const saveBtnEl = document.getElementById('saveBtn');
+    const swapPhotoBtn = document.getElementById('swapPhotoBtn');
+    uploadTriggerBtn.addEventListener('click', () => fileInput.click());
+    swapPhotoBtn.addEventListener('click', () => fileInput.click());
     let emptySwipeBlockClick = false;
     emptyDropzone.addEventListener('click', (e) => {
       if (emptySwipeBlockClick) {
@@ -3578,9 +3698,13 @@ Reply ONLY with JSON (include 2 photo-specific alt captions per mode in "variant
           state.userPickedFilter = false;
           stageWrap.classList.remove('is-empty');
           emptyDropzone.classList.add('hidden');
+          uploadTriggerBtn.classList.add('is-hidden');
+          saveBtnEl.classList.remove('is-hidden');
+          swapPhotoBtn.classList.remove('is-hidden');
           state.panX = 0; state.panY = 0; state.zoom = 1; state.rotation = 0;
           triggerShutter();
           render();
+          scheduleThumbRefresh();
           runAiVisionDrip(true);
         };
         img.src = ev.target.result;
@@ -3606,7 +3730,7 @@ Reply ONLY with JSON (include 2 photo-specific alt captions per mode in "variant
     }
 
     stageAreaEl.addEventListener('pointerdown', (e) => {
-      if (e.target.closest('.tpl-switcher')) return;
+      if (e.target.closest('.peek-card')) return;
       activePointers.set(e.pointerId, e);
       if (activePointers.size === 1) {
         moved = false;
@@ -3841,7 +3965,9 @@ Reply ONLY with JSON (include 2 photo-specific alt captions per mode in "variant
     applyLanguage(state.lang);
     syncInputs();
     fitStage();
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => render());
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => { render(); scheduleThumbRefresh(); });
+    }
     createSampleImage();
   </script>
 </body>
