@@ -16,17 +16,18 @@ function buildPrompt(spice, lang = 'ko', avoidHeadlines = [], avoidTemplates = [
 Observe the attached photo closely (food details, lighting, props, expressions, framing) and output ONLY JSON for the best matching template, theme, filter, cover copy, and Instagram/Threads post caption.
 Mode: ${toneDescEn}
 
-Allowed template: "editorial", "time", "national", "wanted", "secret", "polaroid", "breaking", "graffiti", "player", "ott", "receipt", "newspaper"
+Allowed template: "bridgerton", "atelier", "gallery", "postcard", "editorial", "polaroid", "player", "ott", "receipt", "time", "newspaper", "national", "breaking"
 Allowed filter: "auto", "mono", "film", "flash"
-Allowed theme: "classic", "cream", "crimson", "acid", "cobalt"
+Allowed theme: "classic", "rose", "regency", "champagne", "cream", "crimson", "cobalt"
 
 Rules:
-1. [HIGHEST PRIORITY SAFETY RULE] If the photo is a memorial/funeral/hospital/solemn scene or features parents/grandparents/elderly family: regardless of selected mode, NEVER joke or trivialize death/aging, avoid "wanted" (DEAD OR ALIVE) and "breaking", and ALWAYS choose "editorial", "polaroid", or "player" with warm, respectful, dignified tribute copy.
+1. [HIGHEST PRIORITY SAFETY RULE] If the photo is a memorial/funeral/hospital/solemn scene or features parents/grandparents/elderly family: regardless of selected mode, NEVER joke or trivialize death/aging, avoid "breaking", and ALWAYS choose "bridgerton", "gallery", "editorial", "polaroid", or "player" with warm, respectful, dignified tribute copy.
 2. [SHARP VISUAL OBSERVATION] Mention specific visual details actually visible in the photo so the user feels "Whoa, how did AI notice THAT?!" Never write generic filler.
-3. [TEMPLATE & THEME DIVERSITY] Do NOT default to "editorial" or "classic"! Actively match across ALL 12 templates:
-   - Food/coffee/cafe: try "receipt", "polaroid", "newspaper", "time", or "editorial"
-   - Scenery/mood/music vibe: try "player", "ott", "polaroid", "national"
-   - Funny/chaotic/friends/pets: try "wanted", "breaking", "secret", "graffiti", "newspaper", "national"${avoidTplList ? `\n   - AVOID these recently used templates unless strictly required by safety rule: ${avoidTplList}` : ''}
+3. [TEMPLATE & THEME DIVERSITY] Do NOT default to "editorial" or "classic"! Actively match across ALL 13 curated templates & 7 luxury themes:
+   - Cafe/desserts/flowers/aesthetic/portraits: try "bridgerton", "atelier", "gallery", "postcard", or "polaroid" with "rose", "regency", "champagne", or "cream"
+   - Food/daily dining: try "receipt", "atelier", "polaroid", "newspaper", "time", or "editorial"
+   - Scenery/mood/music vibe: try "player", "ott", "gallery", "postcard", "national"
+   - Funny/chaotic/friends/pets: try "breaking", "newspaper", "time", "ott", "receipt"${avoidTplList ? `\n   - AVOID these recently used templates unless strictly required by safety rule: ${avoidTplList}` : ''}
 4. For "burn" (Critic) mode on food/drinks, include a star rating in issue or subline (e.g. "★ 4.9") and vivid sensory words.
 5. Never use body-shaming, hate, or mean-spirited insults on any photo.
 6. headline: Punchy English magazine headline (3 to 7 words).
@@ -49,17 +50,18 @@ Reply ONLY with JSON (include 2 photo-specific alt captions per mode in "variant
 첨부된 사진 속 음식 재료, 그릇, 빛, 배경 소품, 표정, 구도를 샅샅이 관찰해서 아래 모드에 가장 잘 어울리는 템플릿·테마·필터·카피·인스타 본문을 JSON으로만 출력해라.
 모드: ${toneDesc}
 
-선택 가능한 template: "editorial", "time", "national", "wanted", "secret", "polaroid", "breaking", "graffiti", "player", "ott", "receipt", "newspaper"
+선택 가능한 template: "bridgerton", "atelier", "gallery", "postcard", "editorial", "polaroid", "player", "ott", "receipt", "time", "newspaper", "national", "breaking"
 선택 가능한 filter: "auto", "mono", "film", "flash"
-선택 가능한 theme: "classic", "cream", "crimson", "acid", "cobalt"
+선택 가능한 theme: "classic", "rose", "regency", "champagne", "cream", "crimson", "cobalt"
 
 규칙:
-1. [최우선 안전 규칙] 사진이 영정사진·추모·장례·병원·엄숙한 분위기이거나 부모님/조부모님/어르신이 나온 경우: 선택된 모드와 무관하게 절대 장난치거나 죽음/노화를 희화화하지 말고, "wanted"(DEAD OR ALIVE)나 "breaking" 템플릿을 피하며, 반드시 "editorial", "polaroid", 또는 "player"로 따뜻하고 품격 있는 존중/기억의 문구만 작성해라.
+1. [최우선 안전 규칙] 사진이 영정사진·추모·장례·병원·엄숙한 분위기이거나 부모님/조부모님/어르신이 나온 경우: 선택된 모드와 무관하게 절대 장난치거나 죽음/노화를 희화화하지 말고, "breaking" 템플릿을 피하며, 반드시 "bridgerton", "gallery", "editorial", "polaroid", 또는 "player"로 따뜻하고 품격 있는 존중/기억의 문구만 작성해라.
 2. [소름 돋는 디테일 관찰] 사진 속에 실제로 보이는 사소한 디테일(예: 반찬 그릇, 김이 모락모락 나는 국물, 테이블 위 영수증, 창밖 빛, 가장자리 잘린 소품 등)을 정확히 언급해서 유저가 "와 AI가 이것까지 봤네?" 하고 소름 돋게 만들어라. 뻔하고 추상적인 칭찬은 금지.
-3. [템플릿·테마 다양성 필수] 습관적으로 "editorial"(보그)이나 "classic"만 고르지 마라! 12종 템플릿과 5종 테마를 사진 분위기에 맞게 골고루 써라:
-   - 음식·카페·디저트: "receipt"(영수증), "polaroid"(폴라로이드), "newspaper"(일간지 특종), "time", "editorial" 중 골고루 선택
-   - 풍경·감성·밤거리·음악 느낌: "player"(재생중), "ott"(OTT 1위), "polaroid", "national"(다큐)
-   - 웃긴 순간·친구·반려동물·사건사고: "wanted", "breaking"(속보), "secret"(기밀문서), "graffiti", "newspaper", "national"${avoidTplList ? `\n   - 직전에 이미 쓴 다음 템플릿은 피하고 다른 템플릿을 골라라(안전 규칙 예외 제외): ${avoidTplList}` : ''}
+3. [템플릿·테마 다양성 필수] 습관적으로 "editorial"(보그)이나 "classic"만 고르지 마라! 13종 세련된 템플릿과 7종 럭셔리 테마를 사진 분위기에 맞게 골고루 써라:
+   - 카페·디저트·꽃·인물·감성샷: "bridgerton"(브리저튼 레이스), "atelier"(아틀리에 꾸뛰르), "gallery"(파리 갤러리), "postcard"(빈티지 엽서), "polaroid" + "rose"/"regency"/"champagne"/"cream" 추천
+   - 음식·식사·맛집: "receipt"(카페 영수증), "atelier", "polaroid", "newspaper"(일간지 특종), "time", "editorial" 중 골고루 선택
+   - 풍경·감성·밤거리·음악 느낌: "player"(재생중), "ott"(OTT 1위), "gallery", "postcard", "national"(다큐)
+   - 웃긴 순간·친구·반려동물·사건사고: "breaking"(속보), "newspaper", "time", "ott", "receipt"${avoidTplList ? `\n   - 직전에 이미 쓴 다음 템플릿은 피하고 다른 템플릿을 골라라(안전 규칙 예외 제외): ${avoidTplList}` : ''}
 4. 음식/카페 사진에서 "burn"(미식·공간 비평) 모드일 때는 issue 배지나 부제에 별점(예: "★ 4.8")을 포함하고, 맛/식감/온도를 생생하게 묘사해라.
 5. 외모 비하, 혐오, 상처 주는 조롱은 어떤 사진에서도 절대 금지한다.
 6. headline: 8~16자 이내의 강렬한 한국어 제목.

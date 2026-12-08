@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <link rel="stylesheet" href="https://hangeul.pstatic.net/hangeul_static/css/maru-buri.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gowun+Batang:wght@400;700&family=Instrument+Serif:ital@0;1&family=Permanent+Marker&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Gowun+Batang:wght@400;700&family=Instrument+Serif:ital@0;1&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <style>
     @font-face {
       font-family: 'GmarketSansBold';
@@ -660,7 +660,7 @@
       <div class="tpl-switcher" id="tplSwitcher">
         <button class="tpl-arrow" id="prevTplBtn" aria-label="이전 템플릿">‹</button>
         <div class="tpl-dots" id="tplDots"></div>
-        <span class="tpl-name" id="tplName">VOGUE 에디토리얼</span>
+        <span class="tpl-name" id="tplName">브리저튼 레이스</span>
         <button class="tpl-arrow" id="nextTplBtn" aria-label="다음 템플릿">›</button>
       </div>
     </main>
@@ -670,7 +670,7 @@
       <!-- Popover Drawer: Filter & Theme -->
       <div class="popover-drawer" id="drawer-filter">
         <div class="pill-row" id="filterRow">
-          <button class="pill-btn active" data-filter="auto">자동 심폐소생</button>
+          <button class="pill-btn active" data-filter="auto">AI 톤 보정</button>
           <button class="pill-btn" data-filter="mono">흑백 화보</button>
           <button class="pill-btn" data-filter="film">필름 그레인</button>
           <button class="pill-btn" data-filter="flash">파파라치 플래시</button>
@@ -678,10 +678,12 @@
         </div>
         <div class="pill-row" id="themeRow" style="margin-top:8px;">
           <button class="pill-btn active" data-theme="classic">클래식</button>
+          <button class="pill-btn" data-theme="rose">로즈 블러쉬</button>
+          <button class="pill-btn" data-theme="regency">브리저튼 블루</button>
+          <button class="pill-btn" data-theme="champagne">샴페인 골드</button>
           <button class="pill-btn" data-theme="cream">크림 빈티지</button>
-          <button class="pill-btn" data-theme="crimson">크림슨 레드</button>
-          <button class="pill-btn" data-theme="acid">네온 라임</button>
-          <button class="pill-btn" data-theme="cobalt">코발트 블루</button>
+          <button class="pill-btn" data-theme="crimson">크림슨 벨벳</button>
+          <button class="pill-btn" data-theme="cobalt">로열 네이비</button>
         </div>
       </div>
 
@@ -689,10 +691,10 @@
       <div class="popover-drawer" id="drawer-stamp">
         <div class="pill-row" id="stampRow">
           <button class="pill-btn active" data-stamp="">없음</button>
+          <button class="pill-btn" data-stamp="오늘의 인생샷">오늘의 인생샷</button>
+          <button class="pill-btn" data-stamp="미슐랭 3스타급">미슐랭 3스타급</button>
+          <button class="pill-btn" data-stamp="LADY'S CHOICE">LADY'S CHOICE</button>
           <button class="pill-btn" data-stamp="단톡방 영구박제">단톡방 영구박제</button>
-          <button class="pill-btn" data-stamp="삭제 1초 전">삭제 1초 전</button>
-          <button class="pill-btn" data-stamp="프사 절대 금지">프사 절대 금지</button>
-          <button class="pill-btn" data-stamp="내일 지각 예정">내일 지각 예정</button>
           <button class="pill-btn" data-stamp="월요병 주의보">월요병 주의보</button>
         </div>
       </div>
@@ -763,26 +765,29 @@
 
   <script>
     const TEMPLATES = [
-      { id: 'editorial', label: 'VOGUE 에디토리얼', labelEn: 'VOGUE Editorial' },
-      { id: 'time', label: 'TIME 올해의 인물', labelEn: 'TIME Cover' },
-      { id: 'national', label: '노란 다큐 프레임', labelEn: 'Docu Frame' },
-      { id: 'wanted', label: '현상수배 WANTED', labelEn: 'Wanted Poster' },
-      { id: 'secret', label: '기밀문서 파일', labelEn: 'Top Secret' },
-      { id: 'polaroid', label: '빈티지 폴라로이드', labelEn: 'Polaroid' },
-      { id: 'breaking', label: '속보 / 예능 짤', labelEn: 'Breaking News' },
-      { id: 'graffiti', label: '스트릿 그래피티', labelEn: 'Street Graffiti' },
-      { id: 'player', label: '지금 재생 중', labelEn: 'Now Playing' },
-      { id: 'ott', label: 'OTT 오늘의 1위', labelEn: 'Top #1 Streaming' },
-      { id: 'receipt', label: '인생 영수증', labelEn: 'Life Receipt' },
-      { id: 'newspaper', label: '일간지 1면 특종', labelEn: 'Front Page News' }
+      { id: 'bridgerton', label: '브리저튼 레이스', labelEn: 'Bridgerton Lace' },
+      { id: 'atelier',    label: '아틀리에 꾸뛰르', labelEn: 'Maison Atelier' },
+      { id: 'gallery',    label: '파리 갤러리',     labelEn: 'Paris Gallery' },
+      { id: 'postcard',   label: '빈티지 엽서',     labelEn: 'Vintage Postcard' },
+      { id: 'editorial',  label: 'VOGUE 에디토리얼', labelEn: 'VOGUE Editorial' },
+      { id: 'polaroid',   label: '빈티지 폴라로이드', labelEn: 'Polaroid' },
+      { id: 'player',     label: '지금 재생 중',    labelEn: 'Now Playing' },
+      { id: 'ott',        label: 'OTT 오늘의 1위',  labelEn: 'Top #1 Streaming' },
+      { id: 'receipt',    label: '카페 영수증',     labelEn: 'Cafe Receipt' },
+      { id: 'time',       label: 'TIME 올해의 인물', labelEn: 'TIME Cover' },
+      { id: 'newspaper',  label: '일간지 1면 특종', labelEn: 'Front Page News' },
+      { id: 'national',   label: '다큐멘터리 프레임', labelEn: 'Docu Frame' },
+      { id: 'breaking',   label: '속보 / 예능 짤',  labelEn: 'Breaking News' }
     ];
 
     const THEMES = {
-      classic: { id: 'classic', label: '클래식', labelEn: 'Classic', accent: '#e5ff4f', frame: '#ffffff', paper: '#0c0c0e', ink: '#ffffff', tint: null },
-      cream:   { id: 'cream',   label: '크림 빈티지', labelEn: 'Cream',   accent: '#d97706', frame: '#f5efe2', paper: '#f5efe2', ink: '#1c1917', tint: 'rgba(245,230,200,0.11)' },
-      crimson: { id: 'crimson', label: '크림슨 레드', labelEn: 'Crimson', accent: '#ef4444', frame: '#dc2626', paper: '#18090b', ink: '#ffffff', tint: 'rgba(220,38,38,0.09)' },
-      acid:    { id: 'acid',    label: '네온 라임',   labelEn: 'Acid',    accent: '#e5ff4f', frame: '#e5ff4f', paper: '#0a0f0a', ink: '#e5ff4f', tint: 'rgba(229,255,79,0.07)' },
-      cobalt:  { id: 'cobalt',  label: '코발트 블루', labelEn: 'Cobalt',  accent: '#38bdf8', frame: '#2563eb', paper: '#081024', ink: '#f0f9ff', tint: 'rgba(37,99,235,0.10)' }
+      classic:   { id: 'classic',   label: '클래식',       labelEn: 'Classic',    accent: '#c9a86a', frame: '#ffffff', paper: '#0c0c0e', ink: '#ffffff', tint: null },
+      rose:      { id: 'rose',      label: '로즈 블러쉬',   labelEn: 'Rose Blush', accent: '#be6f80', frame: '#e8b4bc', paper: '#faf0f2', ink: '#4a232d', tint: 'rgba(232,180,188,0.10)' },
+      regency:   { id: 'regency',   label: '브리저튼 블루', labelEn: 'Regency',    accent: '#4a6b8c', frame: '#a8c2da', paper: '#dde7f0', ink: '#1e2f44', tint: 'rgba(147,180,208,0.10)' },
+      champagne: { id: 'champagne', label: '샴페인 골드',   labelEn: 'Champagne',  accent: '#b68d4c', frame: '#d8be89', paper: '#f9f5eb', ink: '#261f18', tint: 'rgba(216,190,137,0.10)' },
+      cream:     { id: 'cream',     label: '크림 빈티지',   labelEn: 'Cream',      accent: '#b8864b', frame: '#efe5d3', paper: '#f5efe2', ink: '#241e19', tint: 'rgba(245,230,200,0.10)' },
+      crimson:   { id: 'crimson',   label: '크림슨 벨벳',   labelEn: 'Crimson',    accent: '#d94858', frame: '#9e2636', paper: '#190a0e', ink: '#f9f1e7', tint: 'rgba(180,32,52,0.09)' },
+      cobalt:    { id: 'cobalt',    label: '로열 네이비',   labelEn: 'Royal Navy', accent: '#d8be89', frame: '#3b629c', paper: '#0c162b', ink: '#f4f0e8', tint: 'rgba(37,99,235,0.09)' }
     };
 
     const DRIP_RECIPES_KO = {
@@ -838,7 +843,7 @@
         { h: "카메라: 저도 당황했습니다", s: "셔터가 눌린 0.01초 뒤 렌즈가 사과문을 발표함.", i: "장비오류", l: "SORRY" },
         { h: "무슨 생각으로 찍었나", s: "당사자조차 3초간 말을 잇지 못한 미스터리 컷.", i: "미스터리", l: "WHY?" },
         { h: "초점은 나갔지만 존재감은 만점", s: "흐릿할수록 더 강렬해지는 기묘한 마력.", i: "초점실종", l: "BLURRY" },
-        { h: "A컷은 다음 생에", s: "이번 생은 그냥 이 바이브로 가기로 결정.", i: "포기선언", l: "B-CUT ONLY" },
+        { h: "인생은 가까이서 보면 시트콤", s: "완벽하지 않아서 더 기억에 남는 오늘의 바이브.", i: "명장면", l: "WIT ONLY" },
         { h: "찍힌 사람도 놀란 각도", s: "거울이랑 카메라가 서로 다른 말을 하고 있음.", i: "각도파괴", l: "ANGLE" },
         { h: "필터도 두 손 든 현장", s: "보정 AI가 잠깐 한숨 쉬고 넘어간 컷.", i: "보정포기", l: "RAW" },
         { h: "배경 시선강탈 주의", s: "주인공보다 뒤에 있는 저게 더 궁금해짐.", i: "시선강탈", l: "ZOOM IN" },
@@ -896,7 +901,7 @@
         { h: "Fresh Out Of Bed Energy", s: "Hair that refused to negotiate with civilization.", i: "WILD", l: "UNFILTERED" },
         { h: "Even The Camera Panicked", s: "The autofocus officially resigned on this frame.", i: "GLITCH", l: "BLURRY" },
         { h: "Main Character By Mistake", s: "Nobody planned this shot, yet here we are.", i: "ACCIDENT", l: "RAW" },
-        { h: "A-Cut In The Next Life", s: "Accepting this chaotic energy for the rest of 2026.", i: "NO REGRETS", l: "B-CUT" },
+        { h: "Close-Up Chaos, Wide-Shot Art", s: "Too unfiltered to delete, too iconic to hide.", i: "NO REGRETS", l: "WITCUT" },
         { h: "Zero Context Required", s: "Three seconds of staring raises five new questions.", i: "MYSTERY", l: "WHY?" },
         { h: "Background Stole The Show", s: "Everyone is zooming past the main subject.", i: "ZOOM IN", l: "PHOTOBOMB" },
         { h: "Mid-Blink Perfection", s: "Captured at the exact 0.02s before eyes closed.", i: "BLINK", l: "TIMING" },
@@ -962,7 +967,7 @@
     const state = {
       lang: initialLang,
       spice: 'vibe',
-      template: 'editorial',
+      template: 'bridgerton',
       theme: 'classic',
       filter: 'auto',
       stamp: '',
@@ -1033,10 +1038,10 @@
         dockCopy: '문구·톤',
         aiMagic: 'AI 맞춤',
         save: '저장',
-        filters: { auto: '자동 심폐소생', mono: '흑백 화보', film: '필름 그레인', flash: '파파라치 플래시', none: '무보정' },
-        themes: { classic: '클래식', cream: '크림 빈티지', crimson: '크림슨 레드', acid: '네온 라임', cobalt: '코발트 블루' },
-        stamps: ['', '단톡방 영구박제', '미슐랭 3스타급', '오늘의 인생샷', '내일 지각 예정', '월요병 주의보'],
-        stampLabels: ['없음', '단톡방 영구박제', '미슐랭 3스타급', '오늘의 인생샷', '내일 지각 예정', '월요병 주의보'],
+        filters: { auto: 'AI 톤 보정', mono: '흑백 화보', film: '필름 그레인', flash: '파파라치 플래시', none: '무보정' },
+        themes: { classic: '클래식', rose: '로즈 블러쉬', regency: '브리저튼 블루', champagne: '샴페인 골드', cream: '크림 빈티지', crimson: '크림슨 벨벳', cobalt: '로열 네이비' },
+        stamps: ['', '오늘의 인생샷', '미슐랭 3스타급', "LADY'S CHOICE", '단톡방 영구박제', '월요병 주의보'],
+        stampLabels: ['없음', '오늘의 인생샷', '미슐랭 3스타급', "LADY'S CHOICE", '단톡방 영구박제', '월요병 주의보'],
         spices: { vibe: '감성 에세이', burn: '미식·비평', roast: '예능 드립' },
         dice: '⚡ 랜덤',
         phHeadline: '메인 헤드라인',
@@ -1063,10 +1068,10 @@
         dockCopy: 'Copy',
         aiMagic: 'AI Magic',
         save: 'Save',
-        filters: { auto: 'Auto Boost', mono: 'B&W Editorial', film: 'Film Grain', flash: 'Paparazzi Flash', none: 'Original' },
-        themes: { classic: 'Classic', cream: 'Cream', crimson: 'Crimson', acid: 'Acid Lime', cobalt: 'Cobalt' },
-        stamps: ['', 'GROUP CHAT HALL OF FAME', 'MICHELIN 3-STAR', 'SHOT OF THE DAY', 'LATE TOMORROW', 'MONDAY WARNING'],
-        stampLabels: ['None', 'GROUP CHAT', 'MICHELIN ★', 'SHOT OF DAY', 'LATE TOMORROW', 'MONDAY'],
+        filters: { auto: 'Auto Enhance', mono: 'B&W Editorial', film: 'Film Grain', flash: 'Paparazzi Flash', none: 'Original' },
+        themes: { classic: 'Classic', rose: 'Rose Blush', regency: 'Regency Blue', champagne: 'Champagne', cream: 'Cream', crimson: 'Crimson', cobalt: 'Royal Navy' },
+        stamps: ['', 'SHOT OF THE DAY', 'MICHELIN 3-STAR', "LADY'S CHOICE", 'HALL OF FAME', 'MONDAY WARNING'],
+        stampLabels: ['None', 'SHOT OF DAY', 'MICHELIN ★', "LADY'S PICK", 'HALL OF FAME', 'MONDAY'],
         spices: { vibe: 'Essay', burn: 'Critic', roast: 'Roast' },
         dice: '⚡ Shuffle',
         phHeadline: 'Main Headline',
@@ -1493,6 +1498,232 @@
       ctx.restore();
     }
 
+    function drawArchPath(x, y, w, h) {
+      const r = w / 2;
+      ctx.beginPath();
+      ctx.moveTo(x, y + h);
+      ctx.lineTo(x, y + r);
+      ctx.arc(x + r, y + r, r, Math.PI, 0, false);
+      ctx.lineTo(x + w, y + h);
+      ctx.closePath();
+    }
+
+    function drawFleuron(cx, cy, size, color) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.fillStyle = color;
+      ctx.strokeStyle = color;
+      for (let i = 0; i < 4; i++) {
+        ctx.save();
+        ctx.rotate((Math.PI / 2) * i);
+        ctx.beginPath();
+        ctx.moveTo(0, -size * 0.18);
+        ctx.quadraticCurveTo(size * 0.32, -size * 0.55, 0, -size);
+        ctx.quadraticCurveTo(-size * 0.32, -size * 0.55, 0, -size * 0.18);
+        ctx.fill();
+        ctx.restore();
+      }
+      ctx.beginPath();
+      ctx.arc(0, 0, size * 0.2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawLaceBorder(W, H, margin, laceCol, goldCol, paperCol) {
+      ctx.save();
+      // Subtle woven linen paper grain
+      ctx.fillStyle = 'rgba(0,0,0,0.018)';
+      for (let i = 0; i < 1800; i++) {
+        ctx.fillRect(Math.random() * W, Math.random() * H, 2, 2);
+      }
+
+      const x0 = margin, y0 = margin, bw = W - margin * 2, bh = H - margin * 2;
+      const r = 17;
+      const step = r * 1.92;
+
+      const drawScallopRun = (sx, sy, ex, ey, nx, ny) => {
+        const dist = Math.hypot(ex - sx, ey - sy);
+        const count = Math.max(2, Math.floor(dist / step));
+        const dx = (ex - sx) / count;
+        const dy = (ey - sy) / count;
+        const angle = Math.atan2(ey - sy, ex - sx);
+
+        for (let i = 0; i < count; i++) {
+          const mx = sx + dx * (i + 0.5);
+          const my = sy + dy * (i + 0.5);
+
+          // Outer delicate lace scallop arch
+          ctx.beginPath();
+          ctx.arc(mx, my, r, angle + Math.PI, angle, false);
+          ctx.fillStyle = laceCol;
+          ctx.globalAlpha = 0.22;
+          ctx.fill();
+          ctx.globalAlpha = 0.85;
+          ctx.strokeStyle = laceCol;
+          ctx.lineWidth = 2.2;
+          ctx.stroke();
+
+          // Inner fine lace arc
+          ctx.beginPath();
+          ctx.arc(mx, my, r * 0.62, angle + Math.PI, angle, false);
+          ctx.lineWidth = 1.1;
+          ctx.globalAlpha = 0.65;
+          ctx.stroke();
+
+          // Eyelet cutout hole
+          ctx.beginPath();
+          ctx.arc(mx + nx * r * 0.42, my + ny * r * 0.42, r * 0.19, 0, Math.PI * 2);
+          ctx.fillStyle = paperCol;
+          ctx.globalAlpha = 0.92;
+          ctx.fill();
+          ctx.strokeStyle = laceCol;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+
+          // Tiny pearl picot dot at scallop peak
+          ctx.beginPath();
+          ctx.arc(mx + nx * (r + 4.5), my + ny * (r + 4.5), 2.3, 0, Math.PI * 2);
+          ctx.fillStyle = goldCol;
+          ctx.globalAlpha = 0.78;
+          ctx.fill();
+        }
+      };
+
+      // Top, Right, Bottom, Left lace trims pointing inward/outward delicately
+      drawScallopRun(x0 + 26, y0 + 20, x0 + bw - 26, y0 + 20, 0, -1);
+      drawScallopRun(x0 + bw - 20, y0 + 26, x0 + bw - 20, y0 + bh - 26, 1, 0);
+      drawScallopRun(x0 + bw - 26, y0 + bh - 20, x0 + 26, y0 + bh - 20, 0, 1);
+      drawScallopRun(x0 + 20, y0 + bh - 26, x0 + 20, y0 + 26, -1, 0);
+
+      // Double fine Regency inner border lines
+      ctx.globalAlpha = 0.72;
+      ctx.strokeStyle = goldCol;
+      ctx.lineWidth = 1.8;
+      ctx.strokeRect(x0 + 20, y0 + 20, bw - 40, bh - 40);
+      ctx.globalAlpha = 0.42;
+      ctx.lineWidth = 1.2;
+      ctx.strokeRect(x0 + 30, y0 + 30, bw - 60, bh - 60);
+
+      // Ornate Regency 4-petal rosettes at all 4 corners
+      ctx.globalAlpha = 0.88;
+      const cOff = 25;
+      drawFleuron(x0 + cOff, y0 + cOff, 15, goldCol);
+      drawFleuron(x0 + bw - cOff, y0 + cOff, 15, goldCol);
+      drawFleuron(x0 + cOff, y0 + bh - cOff, 15, goldCol);
+      drawFleuron(x0 + bw - cOff, y0 + bh - cOff, 15, goldCol);
+      ctx.restore();
+    }
+
+    function drawWaxSeal(cx, cy, radius, sealCol, highlightCol, letter = 'W') {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.shadowColor = 'rgba(0,0,0,0.28)';
+      ctx.shadowBlur = 16;
+      ctx.shadowOffsetY = 5;
+
+      // Organic hand-pressed scalloped wax outer rim
+      ctx.beginPath();
+      const lobes = 18;
+      for (let i = 0; i <= lobes * 4; i++) {
+        const a = (i / (lobes * 4)) * Math.PI * 2;
+        const wobble = 1 + 0.045 * Math.sin(a * lobes) + 0.025 * Math.cos(a * 5);
+        const px = Math.cos(a) * radius * wobble;
+        const py = Math.sin(a) * radius * wobble;
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      ctx.fillStyle = sealCol;
+      ctx.fill();
+      ctx.shadowBlur = 0;
+      ctx.shadowOffsetY = 0;
+
+      // Recessed inner stamp ring
+      ctx.beginPath();
+      ctx.arc(0, 0, radius * 0.74, 0, Math.PI * 2);
+      ctx.strokeStyle = highlightCol;
+      ctx.lineWidth = 2.2;
+      ctx.globalAlpha = 0.72;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(0, 0, radius * 0.64, 0, Math.PI * 2);
+      ctx.lineWidth = 1;
+      ctx.globalAlpha = 0.45;
+      ctx.stroke();
+
+      // Embossed serif monogram
+      ctx.globalAlpha = 0.92;
+      ctx.fillStyle = highlightCol;
+      ctx.font = `700 ${Math.round(radius * 0.88)}px "Cormorant Garamond", "Instrument Serif", serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(letter, 0, 2);
+      ctx.restore();
+    }
+
+    function drawPostageStamp(x, y, w, h, paperCol, inkCol, accentCol) {
+      ctx.save();
+      // Stamp body with subtle shadow
+      ctx.shadowColor = 'rgba(0,0,0,0.14)';
+      ctx.shadowBlur = 10;
+      ctx.fillStyle = paperCol;
+      ctx.fillRect(x, y, w, h);
+      ctx.shadowBlur = 0;
+
+      // Perforated edge dots (punch-outs around perimeter)
+      ctx.fillStyle = accentCol;
+      ctx.globalAlpha = 0.22;
+      const step = 12;
+      for (let px = x + 6; px < x + w; px += step) {
+        ctx.beginPath(); ctx.arc(px, y, 3.2, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(px, y + h, 3.2, 0, Math.PI * 2); ctx.fill();
+      }
+      for (let py = y + 6; py < y + h; py += step) {
+        ctx.beginPath(); ctx.arc(x, py, 3.2, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(x + w, py, 3.2, 0, Math.PI * 2); ctx.fill();
+      }
+
+      // Inner ornate stamp frame
+      ctx.globalAlpha = 0.75;
+      ctx.strokeStyle = inkCol;
+      ctx.lineWidth = 1.6;
+      ctx.strokeRect(x + 11, y + 11, w - 22, h - 22);
+      ctx.lineWidth = 0.8;
+      ctx.strokeRect(x + 15, y + 15, w - 30, h - 30);
+
+      // Stamp typography
+      ctx.fillStyle = inkCol;
+      ctx.font = '700 13px "Space Mono", monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText('AIR MAIL', x + w / 2, y + 34);
+      ctx.font = '600 34px "Cormorant Garamond", serif';
+      ctx.fillText('W', x + w / 2, y + h / 2 + 12);
+      ctx.font = '700 12px "Space Mono", monospace';
+      ctx.fillText('2026', x + w / 2, y + h - 22);
+
+      // Circular postmark cancellation stamp overlapping left side of postage stamp
+      const pmX = x - 18, pmY = y + h * 0.56;
+      ctx.globalAlpha = 0.45;
+      ctx.strokeStyle = inkCol;
+      ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.arc(pmX, pmY, 38, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.arc(pmX, pmY, 30, 0, Math.PI * 2); ctx.stroke();
+      ctx.font = '700 10px "Space Mono", monospace';
+      ctx.fillText('WITCUT', pmX, pmY - 4);
+      ctx.fillText('POST', pmX, pmY + 10);
+
+      // Wavy cancellation lines
+      for (let k = -1; k <= 1; k++) {
+        ctx.beginPath();
+        const ly = pmY + k * 11;
+        ctx.moveTo(pmX - 96, ly);
+        ctx.bezierCurveTo(pmX - 78, ly - 6, pmX - 62, ly + 6, pmX - 42, ly);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
     function render() {
       const W = 1080;
       const H = state.ratio === '4:5' ? 1350 : 1920;
@@ -1506,7 +1737,368 @@
         return;
       }
 
-      if (state.template === 'editorial') {
+      if (state.template === 'bridgerton') {
+        const palettes = {
+          classic:   { paper: '#f7f2e8', lace: '#c9ae82', gold: '#b38b4d', ink: '#2c241d', sub: 'rgba(44,36,29,0.72)', seal: '#9e4756', sealInk: '#f9e8d2' },
+          rose:      { paper: '#faecef', lace: '#ffffff', gold: '#be7c89', ink: '#4d242e', sub: 'rgba(77,36,46,0.74)', seal: '#a64258', sealInk: '#fff4f6' },
+          regency:   { paper: '#dce6f0', lace: '#ffffff', gold: '#9e7e46', ink: '#1e2f44', sub: 'rgba(30,47,68,0.74)', seal: '#345274', sealInk: '#f4efe6' },
+          champagne: { paper: '#f9f5eb', lace: '#d4b886', gold: '#b08843', ink: '#261f18', sub: 'rgba(38,31,24,0.72)', seal: '#b08843', sealInk: '#fdfaf3' },
+          cream:     { paper: '#f4ede0', lace: '#ffffff', gold: '#b58d52', ink: '#2a2118', sub: 'rgba(42,33,24,0.72)', seal: '#8e5144', sealInk: '#f8f2e6' },
+          crimson:   { paper: '#1c0c10', lace: '#d4af6e', gold: '#d8b778', ink: '#f8f0e3', sub: 'rgba(248,240,227,0.75)', seal: '#a82032', sealInk: '#f7e5c4' },
+          cobalt:    { paper: '#0f1b33', lace: '#d8be89', gold: '#d8be89', ink: '#f5f0e6', sub: 'rgba(245,240,230,0.75)', seal: '#2d4d82', sealInk: '#f3e3c2' }
+        };
+        const p = palettes[state.theme] || palettes.classic;
+
+        ctx.fillStyle = p.paper;
+        ctx.fillRect(0, 0, W, H);
+        drawLaceBorder(W, H, 36, p.lace, p.gold, p.paper);
+
+        // Society Papers Header
+        ctx.fillStyle = p.gold;
+        ctx.font = '600 18px "Space Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText('✦   ────   ❖   ────   ✦', W / 2, 114);
+
+        ctx.fillStyle = p.ink;
+        ctx.font = '600 26px "Cormorant Garamond", "Instrument Serif", serif';
+        ctx.fillText("L A D Y   W I T C U T ' S", W / 2, 152);
+
+        ctx.fillStyle = p.gold;
+        ctx.font = 'italic 600 44px "Cormorant Garamond", "Instrument Serif", serif';
+        ctx.fillText('Society Chronicle', W / 2, 198);
+
+        // Regency Arched Portrait Window
+        const archW = 680;
+        const archH = H === 1350 ? 670 : 1060;
+        const archX = (W - archW) / 2;
+        const archY = 232;
+
+        // Soft shadow behind arch
+        ctx.save();
+        ctx.shadowColor = 'rgba(20, 15, 10, 0.20)';
+        ctx.shadowBlur = 32;
+        ctx.shadowOffsetY = 12;
+        drawArchPath(archX, archY, archW, archH);
+        ctx.fillStyle = p.paper;
+        ctx.fill();
+        ctx.restore();
+
+        // Clipped photo inside Regency Arch
+        ctx.save();
+        drawArchPath(archX, archY, archW, archH);
+        ctx.clip();
+        drawCoverImage(state.img, W, H, archX, archY, H - (archY + archH));
+        ctx.restore();
+
+        // Double gilded Regency arch outline + delicate pearl beads along dome
+        ctx.save();
+        drawArchPath(archX, archY, archW, archH);
+        ctx.strokeStyle = p.gold;
+        ctx.lineWidth = 4;
+        ctx.stroke();
+
+        drawArchPath(archX - 14, archY - 14, archW + 28, archH + 28);
+        ctx.strokeStyle = p.gold;
+        ctx.globalAlpha = 0.55;
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+
+        // Pearl beads curving along the outer arch dome
+        const domeR = (archW + 46) / 2;
+        const domeCx = W / 2;
+        const domeCy = archY + archW / 2;
+        ctx.fillStyle = p.gold;
+        ctx.globalAlpha = 0.72;
+        for (let i = 0; i <= 24; i++) {
+          const a = Math.PI + (Math.PI * i) / 24;
+          ctx.beginPath();
+          ctx.arc(domeCx + Math.cos(a) * domeR, domeCy + Math.sin(a) * domeR, i % 4 === 0 ? 3.5 : 2.1, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+
+        // Antique Wax Seal on bottom-right corner of the arch
+        drawWaxSeal(archX + archW - 22, archY + archH - 12, 54, p.seal, p.sealInk, 'W');
+
+        // Editorial Regency Copy below the arch
+        const textTop = archY + archH + 86;
+        ctx.fillStyle = p.ink;
+        ctx.font = '700 46px "Gowun Batang", "MaruBuri", "Cormorant Garamond", serif';
+        const usedH = wrapText(state.headline, W / 2, textTop, W - 210, 60, 'center');
+
+        // Delicate gold rule between headline & subline
+        const ruleY = textTop + usedH - 14;
+        ctx.strokeStyle = p.gold;
+        ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.moveTo(W / 2 - 90, ruleY); ctx.lineTo(W / 2 + 90, ruleY); ctx.stroke();
+
+        ctx.fillStyle = p.sub;
+        ctx.font = 'italic 500 25px "Gowun Batang", "Cormorant Garamond", serif';
+        wrapText(state.subline, W / 2, ruleY + 38, W - 220, 35, 'center');
+
+        ctx.fillStyle = p.gold;
+        ctx.font = '700 17px "Space Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(`MAYFAIR · ${state.issue} · ${state.location}`, W / 2, H - 96);
+      }
+
+      else if (state.template === 'atelier') {
+        const isDarkCard = state.theme === 'crimson' || state.theme === 'cobalt';
+        const cardBg = isDarkCard ? (THEMES[state.theme]?.paper || '#141216') : (state.theme === 'rose' ? '#fdf4f6' : (state.theme === 'regency' ? '#eff5fa' : '#faf7f1'));
+        const inkCol = isDarkCard ? '#f8f2e8' : (state.theme === 'rose' ? '#4a232d' : (state.theme === 'regency' ? '#1e2f44' : '#1d1a16'));
+        const goldCol = state.theme === 'rose' ? '#be7485' : (state.theme === 'regency' ? '#527394' : '#b89456');
+
+        drawCoverImage(state.img, W, H);
+
+        // Soft editorial vignette
+        const botGrad = ctx.createLinearGradient(0, H - 620, 0, H);
+        botGrad.addColorStop(0, 'rgba(0,0,0,0)');
+        botGrad.addColorStop(1, 'rgba(0,0,0,0.46)');
+        ctx.fillStyle = botGrad;
+        ctx.fillRect(0, H - 620, W, 620);
+
+        // Fine couture outer double hairline frame
+        ctx.save();
+        ctx.strokeStyle = 'rgba(255,255,255,0.58)';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(30, 30, W - 60, H - 60);
+        ctx.strokeStyle = 'rgba(255,255,255,0.28)';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(40, 40, W - 80, H - 80);
+        ctx.restore();
+
+        // Floating Diptyque / Haute Couture Medallion Card
+        const cardW = 790, cardH = 385;
+        const cx = (W - cardW) / 2;
+        const cy = H - cardH - 84;
+        const rad = 52;
+
+        const drawMedallion = (x, y, w, h, r) => {
+          ctx.beginPath();
+          ctx.moveTo(x + r, y);
+          ctx.lineTo(x + w - r, y);
+          ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+          ctx.lineTo(x + w, y + h - r);
+          ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+          ctx.lineTo(x + r, y + h);
+          ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+          ctx.lineTo(x, y + r);
+          ctx.quadraticCurveTo(x, y, x + r, y);
+          ctx.closePath();
+        };
+
+        ctx.save();
+        ctx.shadowColor = 'rgba(0,0,0,0.34)';
+        ctx.shadowBlur = 38;
+        ctx.shadowOffsetY = 14;
+        drawMedallion(cx, cy, cardW, cardH, rad);
+        ctx.fillStyle = cardBg;
+        ctx.fill();
+        ctx.restore();
+
+        // Double fine couture border inside medallion
+        ctx.save();
+        drawMedallion(cx + 14, cy + 14, cardW - 28, cardH - 28, rad - 10);
+        ctx.strokeStyle = goldCol;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        drawMedallion(cx + 22, cy + 22, cardW - 44, cardH - 44, rad - 16);
+        ctx.strokeStyle = goldCol;
+        ctx.globalAlpha = 0.45;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+        ctx.restore();
+
+        // Top & bottom small diamond ornaments on medallion border
+        drawFleuron(W / 2, cy + 14, 9, goldCol);
+        drawFleuron(W / 2, cy + cardH - 14, 9, goldCol);
+
+        // Couture Label Typography
+        ctx.fillStyle = goldCol;
+        ctx.font = '700 18px "Space Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText('M A I S O N   W I T C U T   ·   P A R I S', W / 2, cy + 78);
+
+        ctx.strokeStyle = goldCol;
+        ctx.globalAlpha = 0.55;
+        ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.moveTo(W / 2 - 110, cy + 96); ctx.lineTo(W / 2 + 110, cy + 96); ctx.stroke();
+        ctx.globalAlpha = 1;
+
+        ctx.fillStyle = inkCol;
+        ctx.font = '700 44px "Gowun Batang", "MaruBuri", "Cormorant Garamond", serif';
+        const usedH = wrapText(state.headline, W / 2, cy + 162, cardW - 120, 56, 'center');
+
+        ctx.fillStyle = isDarkCard ? 'rgba(248,242,232,0.75)' : 'rgba(29,26,22,0.72)';
+        ctx.font = 'italic 500 24px "Gowun Batang", "Cormorant Garamond", serif';
+        wrapText(state.subline, W / 2, cy + 162 + usedH + 4, cardW - 140, 34, 'center');
+
+        ctx.fillStyle = goldCol;
+        ctx.font = '700 16px "Space Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(`EAU DE MOMENT  ·  ${state.issue}  ·  ${state.location}`, W / 2, cy + cardH - 42);
+      }
+
+      else if (state.template === 'gallery') {
+        const isDark = state.theme === 'crimson' || state.theme === 'cobalt';
+        const matBg = isDark ? (THEMES[state.theme]?.paper || '#141418')
+          : (state.theme === 'rose' ? '#faf0f2'
+          : (state.theme === 'regency' ? '#e3ecf4'
+          : (state.theme === 'champagne' ? '#f7f3ea' : '#f4f0e8')));
+        const inkCol = isDark ? '#f6f1e9' : (state.theme === 'rose' ? '#4a232d' : (state.theme === 'regency' ? '#1e2f44' : '#1f1c18'));
+        const goldCol = state.theme === 'rose' ? '#c27a8b' : (state.theme === 'regency' ? '#587899' : '#b89456');
+
+        ctx.fillStyle = matBg;
+        ctx.fillRect(0, 0, W, H);
+
+        // Subtle linen canvas grain
+        ctx.fillStyle = isDark ? 'rgba(255,255,255,0.02)' : 'rgba(0,0,0,0.018)';
+        for (let i = 0; i < 1600; i++) ctx.fillRect(Math.random() * W, Math.random() * H, 2, 2);
+
+        // Museum Mat Cutout Window
+        const padX = 112;
+        const padTop = H === 1350 ? 116 : 168;
+        const padBottom = H === 1350 ? 348 : 480;
+        const boxW = W - padX * 2;
+        const boxH = H - padTop - padBottom;
+
+        // Outer fine gilded museum frame
+        ctx.strokeStyle = goldCol;
+        ctx.globalAlpha = 0.42;
+        ctx.lineWidth = 1.6;
+        ctx.strokeRect(42, 42, W - 84, H - 84);
+        ctx.globalAlpha = 1;
+
+        // Bevel shadow for recessed gallery print
+        ctx.save();
+        ctx.shadowColor = 'rgba(0,0,0,0.22)';
+        ctx.shadowBlur = 24;
+        ctx.shadowOffsetY = 8;
+        ctx.fillStyle = '#000000';
+        ctx.fillRect(padX, padTop, boxW, boxH);
+        ctx.restore();
+
+        drawCoverImage(state.img, W, H, padX, padTop, padBottom);
+
+        // Brushed gold inner mat fillet
+        ctx.strokeStyle = goldCol;
+        ctx.lineWidth = 3;
+        ctx.strokeRect(padX - 10, padTop - 10, boxW + 20, boxH + 20);
+
+        // Museum Exhibition Placard Typography
+        const copyY = padTop + boxH + 88;
+        ctx.fillStyle = inkCol;
+        ctx.font = '700 44px "Gowun Batang", "MaruBuri", "Cormorant Garamond", serif';
+        const usedH = wrapText(state.headline, W / 2, copyY, W - 180, 56, 'center');
+
+        const ruleY = copyY + usedH - 10;
+        ctx.strokeStyle = goldCol;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(W / 2 - 44, ruleY); ctx.lineTo(W / 2 + 44, ruleY); ctx.stroke();
+
+        ctx.fillStyle = isDark ? 'rgba(246,241,233,0.72)' : 'rgba(31,28,24,0.68)';
+        ctx.font = 'italic 500 24px "Gowun Batang", "Cormorant Garamond", serif';
+        wrapText(state.subline, W / 2, ruleY + 38, W - 200, 34, 'center');
+
+        ctx.fillStyle = goldCol;
+        ctx.font = '700 16px "Space Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(`GALERIE WITCUT  ·  EXHIBITION ${state.issue}  ·  ${state.location}`, W / 2, H - 68);
+      }
+
+      else if (state.template === 'postcard') {
+        const isDark = state.theme === 'crimson' || state.theme === 'cobalt';
+        const paperCol = isDark ? (THEMES[state.theme]?.paper || '#151319')
+          : (state.theme === 'rose' ? '#fbf0f2'
+          : (state.theme === 'regency' ? '#e5eef6' : '#f7f1e5'));
+        const inkCol = isDark ? '#f6efe4' : (state.theme === 'rose' ? '#4e242e' : (state.theme === 'regency' ? '#1e2f44' : '#2c241d'));
+        const accentCol = state.theme === 'rose' ? '#c27485' : (state.theme === 'regency' ? '#527394' : '#b58d52');
+
+        ctx.fillStyle = paperCol;
+        ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = isDark ? 'rgba(255,255,255,0.02)' : 'rgba(40,30,20,0.022)';
+        for (let i = 0; i < 1800; i++) ctx.fillRect(Math.random() * W, Math.random() * H, 2, 2);
+
+        // Delicate stationery border
+        ctx.strokeStyle = accentCol;
+        ctx.lineWidth = 2;
+        ctx.strokeRect(38, 38, W - 76, H - 76);
+        ctx.globalAlpha = 0.45;
+        ctx.lineWidth = 1;
+        ctx.strokeRect(48, 48, W - 96, H - 96);
+        ctx.globalAlpha = 1;
+
+        // Top-left Parisian header & Top-right Vintage Postage Stamp
+        ctx.fillStyle = accentCol;
+        ctx.font = 'italic 600 32px "Cormorant Garamond", "Instrument Serif", serif';
+        ctx.textAlign = 'left';
+        ctx.fillText('Carte Postale', 76, 108);
+        ctx.font = '700 16px "Space Mono", monospace';
+        ctx.fillText(`PAR AVION  ·  ${state.location}`, 76, 138);
+
+        drawPostageStamp(W - 188, 64, 114, 136, isDark ? '#241c20' : '#fffdf9', inkCol, accentCol);
+
+        // Photo print with subtle vintage album corner mounts
+        const padX = 96;
+        const padTop = 224;
+        const padBottom = H === 1350 ? 378 : 540;
+        const boxW = W - padX * 2;
+        const boxH = H - padTop - padBottom;
+
+        ctx.save();
+        ctx.shadowColor = 'rgba(0,0,0,0.18)';
+        ctx.shadowBlur = 24;
+        ctx.shadowOffsetY = 8;
+        ctx.fillStyle = '#fffdf8';
+        ctx.fillRect(padX - 16, padTop - 16, boxW + 32, boxH + 32);
+        ctx.restore();
+
+        drawCoverImage(state.img, W, H, padX, padTop, padBottom);
+
+        // 4 Classic Vintage Photo Corner Mounts
+        const drawCornerMount = (cx, cy, dx, dy) => {
+          ctx.save();
+          ctx.fillStyle = accentCol;
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.lineTo(cx + dx * 46, cy);
+          ctx.lineTo(cx, cy + dy * 46);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        };
+        drawCornerMount(padX - 18, padTop - 18, 1, 1);
+        drawCornerMount(padX + boxW + 18, padTop - 18, -1, 1);
+        drawCornerMount(padX - 18, padTop + boxH + 18, 1, -1);
+        drawCornerMount(padX + boxW + 18, padTop + boxH + 18, -1, -1);
+
+        // Stationery ruled lines & heartfelt copy below
+        const noteY = padTop + boxH + 86;
+        ctx.strokeStyle = accentCol;
+        ctx.globalAlpha = 0.25;
+        ctx.lineWidth = 1.2;
+        for (let r = 0; r < 3; r++) {
+          const ly = noteY + 26 + r * 58;
+          ctx.beginPath(); ctx.moveTo(96, ly); ctx.lineTo(W - 96, ly); ctx.stroke();
+        }
+        ctx.globalAlpha = 1;
+
+        ctx.fillStyle = inkCol;
+        ctx.font = '700 44px "Gowun Batang", "MaruBuri", "Cormorant Garamond", serif';
+        const usedH = wrapText(state.headline, 98, noteY + 12, W - 196, 58, 'left');
+
+        ctx.fillStyle = isDark ? 'rgba(246,239,228,0.78)' : 'rgba(44,36,29,0.74)';
+        ctx.font = 'italic 500 25px "Gowun Batang", "Cormorant Garamond", serif';
+        wrapText(state.subline, 98, noteY + 12 + usedH + 10, W - 196, 36, 'left');
+
+        ctx.fillStyle = accentCol;
+        ctx.font = '700 16px "Space Mono", monospace';
+        ctx.textAlign = 'right';
+        ctx.fillText(`WITH WIT  ·  ${state.issue}`, W - 76, H - 64);
+      }
+
+      else if (state.template === 'editorial') {
         if (!state.hasCustomImage) {
           const bg = ctx.createRadialGradient(W / 2, H * 0.42, 40, W / 2, H * 0.42, W * 0.85);
           bg.addColorStop(0, '#1f2026');
@@ -1616,143 +2208,6 @@
         ctx.fillText(`WITCUT BREAKING  //  ${state.location}`, 52, H - 44);
       }
 
-      else if (state.template === 'graffiti') {
-        ctx.fillStyle = '#ebe6dc';
-        ctx.fillRect(0, 0, W, H);
-        ctx.fillStyle = 'rgba(0,0,0,0.045)';
-        for (let i = 0; i < 3000; i++) ctx.fillRect(Math.random() * W, Math.random() * H, 2.5, 2.5);
-
-        ctx.save();
-        ctx.fillStyle = '#2563eb';
-        ctx.beginPath();
-        ctx.moveTo(40, 140); ctx.lineTo(560, 95); ctx.lineTo(620, 480); ctx.lineTo(80, 560);
-        ctx.closePath(); ctx.fill();
-        ctx.restore();
-
-        ctx.save();
-        ctx.fillStyle = '#dc2626';
-        ctx.beginPath();
-        ctx.moveTo(160, 200); ctx.lineTo(980, 155); ctx.lineTo(1030, 510);
-        ctx.lineTo(940, 820); ctx.lineTo(1005, 1020); ctx.lineTo(120, 990); ctx.lineTo(75, 650);
-        ctx.closePath(); ctx.fill();
-        ctx.restore();
-
-        ctx.save();
-        ctx.fillStyle = '#e5ff4f';
-        ctx.beginPath();
-        ctx.moveTo(30, H - 460); ctx.lineTo(640, H - 510); ctx.lineTo(590, H - 150); ctx.lineTo(15, H - 190);
-        ctx.closePath(); ctx.fill();
-        ctx.restore();
-
-        ctx.save();
-        ctx.fillStyle = 'rgba(17,17,17,0.12)';
-        ctx.font = '700 128px "Permanent Marker", cursive';
-        ctx.textAlign = 'center';
-        ctx.translate(W / 2, 160);
-        ctx.rotate(-0.08);
-        ctx.fillText('WITCUT!! RAW!!', 0, 0);
-        ctx.restore();
-
-        const padX = 118, padTop = 215, padBottom = H === 1350 ? 375 : 565;
-        ctx.save();
-        ctx.translate(W / 2, padTop + (H - padTop - padBottom) / 2);
-        ctx.rotate(-0.03);
-        ctx.translate(-W / 2, -(padTop + (H - padTop - padBottom) / 2));
-        ctx.fillStyle = '#faf8f3';
-        ctx.shadowColor = 'rgba(0,0,0,0.38)';
-        ctx.shadowBlur = 28;
-        ctx.fillRect(padX - 18, padTop - 18, W - padX * 2 + 36, H - padTop - padBottom + 36);
-        ctx.shadowBlur = 0;
-        drawCoverImage(state.img, W, H, padX, padTop, padBottom);
-        ctx.restore();
-
-        ctx.save();
-        ctx.fillStyle = 'rgba(17,17,17,0.88)';
-        ctx.translate(155, 200); ctx.rotate(-0.42);
-        ctx.fillRect(-80, -22, 160, 44);
-        ctx.fillStyle = '#e5ff4f';
-        ctx.font = '700 16px "Space Mono", monospace';
-        ctx.textAlign = 'center';
-        ctx.fillText('WITCUT TAPE', 0, 5);
-        ctx.restore();
-
-        ctx.save();
-        ctx.strokeStyle = '#111111'; ctx.lineWidth = 8; ctx.lineCap = 'round';
-        ctx.beginPath();
-        for (let i = 0; i < 8; i++) {
-          ctx.moveTo(46, 360 + i * 24);
-          ctx.lineTo(148 + (i % 2) * 35, 344 + i * 24);
-        }
-        ctx.stroke();
-        ctx.restore();
-
-        ctx.save();
-        ctx.strokeStyle = '#111111'; ctx.lineWidth = 7; ctx.lineCap = 'round';
-        ctx.translate(W - 105, 165);
-        for (let a = 0; a < 6; a++) {
-          ctx.rotate(Math.PI / 6);
-          ctx.beginPath(); ctx.moveTo(-48, 0); ctx.lineTo(48, 0); ctx.stroke();
-        }
-        ctx.restore();
-
-        ctx.save();
-        ctx.strokeStyle = '#e5ff4f'; ctx.lineWidth = 10; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-        ctx.translate(W - 220, 195); ctx.rotate(0.18);
-        ctx.beginPath();
-        ctx.moveTo(-50, 26); ctx.lineTo(-56, -24); ctx.lineTo(-18, 6);
-        ctx.lineTo(0, -34); ctx.lineTo(20, 6); ctx.lineTo(56, -22); ctx.lineTo(48, 26);
-        ctx.closePath(); ctx.stroke();
-        ctx.restore();
-
-        ctx.save();
-        ctx.fillStyle = '#ffffff'; ctx.font = '700 68px "Permanent Marker", cursive'; ctx.textAlign = 'left';
-        ctx.fillText('#', 54, 145);
-        ctx.strokeStyle = '#111111'; ctx.lineWidth = 8; ctx.lineCap = 'round';
-        ctx.beginPath();
-        ctx.moveTo(125, 125);
-        ctx.bezierCurveTo(185, 85, 205, 165, 158, 160);
-        ctx.bezierCurveTo(130, 157, 145, 115, 225, 155);
-        ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(204, 162); ctx.lineTo(228, 156); ctx.lineTo(216, 132); ctx.stroke();
-        ctx.restore();
-
-        ctx.save();
-        ctx.fillStyle = '#e5ff4f';
-        ctx.beginPath(); ctx.arc(W - 100, H - 385, 44, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = '#111111'; ctx.lineWidth = 6;
-        ctx.translate(W - 100, H - 385); ctx.rotate(-0.14);
-        ctx.beginPath(); ctx.arc(0, 0, 44, 0, Math.PI * 2); ctx.stroke();
-        ctx.fillStyle = '#111111';
-        ctx.beginPath(); ctx.arc(-14, -10, 5, 0, Math.PI * 2); ctx.arc(14, -10, 5, 0, Math.PI * 2); ctx.fill();
-        ctx.beginPath(); ctx.arc(0, 5, 20, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke();
-        ctx.restore();
-
-        ctx.save();
-        ctx.fillStyle = '#111111';
-        ctx.font = '700 60px "GmarketSansBold", "Black Han Sans", sans-serif';
-        const usedH = wrapText(state.headline, 58, H - 252, W - 160, 74, 'left');
-        const underY = H - 252 + usedH - 4;
-        ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 9; ctx.lineCap = 'round';
-        ctx.beginPath(); ctx.moveTo(58, underY);
-        for (let wx = 58; wx < 560; wx += 26) {
-          ctx.quadraticCurveTo(wx + 6, underY - 10, wx + 13, underY);
-          ctx.quadraticCurveTo(wx + 20, underY + 10, wx + 26, underY);
-        }
-        ctx.stroke();
-
-        ctx.fillStyle = '#111111';
-        ctx.font = '700 25px "Pretendard", sans-serif';
-        wrapText(state.subline, 58, underY + 42, W - 130, 34, 'left');
-
-        ctx.fillStyle = '#111111';
-        ctx.fillRect(58, H - 78, 430, 42);
-        ctx.fillStyle = '#e5ff4f';
-        ctx.font = '700 18px "Space Mono", monospace';
-        ctx.textAlign = 'left';
-        ctx.fillText(`#WITCUT // ${state.issue} // ${state.location}`, 74, H - 50);
-        ctx.restore();
-      }
-
       else if (state.template === 'player') {
         const blurred = getBlurredSource(state.img);
         ctx.save();
@@ -1829,13 +2284,14 @@
         ctx.fillStyle = botGrad;
         ctx.fillRect(0, H - 620, W, 620);
 
+        const isEn = state.lang === 'en';
         ctx.fillStyle = '#e50914';
         ctx.font = '900 44px "Pretendard", sans-serif';
         ctx.textAlign = 'left';
-        ctx.fillText('B', 54, 92);
+        ctx.fillText('W', 54, 92);
         ctx.fillStyle = 'rgba(255,255,255,0.85)';
         ctx.font = '700 20px "Space Mono", monospace';
-        ctx.fillText('SERIES · ORIGINAL', 96, 88);
+        ctx.fillText('SERIES · ORIGINAL', 106, 88);
 
         ctx.fillStyle = '#e50914';
         ctx.fillRect(54, H - 410, 82, 42);
@@ -1847,7 +2303,7 @@
         ctx.fillStyle = '#ffffff';
         ctx.font = '700 24px "Pretendard", sans-serif';
         ctx.textAlign = 'left';
-        ctx.fillText('오늘 대한민국의 B컷 1위', 152, H - 380);
+        ctx.fillText(isEn ? "#1 in Today's Picks" : '오늘의 위트컷 1위', 152, H - 380);
 
         ctx.fillStyle = '#ffffff';
         ctx.font = '900 60px "GmarketSansBold", "Pretendard", sans-serif';
@@ -1856,9 +2312,9 @@
         const metaY = H - 308 + usedH + 8;
         ctx.fillStyle = '#46d369';
         ctx.font = '700 22px "Pretendard", sans-serif';
-        ctx.fillText('99% 일치', 54, metaY);
+        ctx.fillText(isEn ? '99% Match' : '99% 일치', 54, metaY);
         ctx.fillStyle = 'rgba(255,255,255,0.75)';
-        ctx.fillText(`2026  ·  ${state.issue}  ·  HD`, 164, metaY);
+        ctx.fillText(`2026  ·  ${state.issue}  ·  HD`, isEn ? 184 : 164, metaY);
 
         ctx.fillStyle = 'rgba(255,255,255,0.82)';
         ctx.font = '400 25px "Pretendard", sans-serif';
@@ -1870,12 +2326,12 @@
         ctx.fillStyle = '#09090b';
         ctx.font = '800 26px "Pretendard", sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillText('▶  재생', 54 + (W - 124) / 4, btnY + 41);
+        ctx.fillText(isEn ? '▶  Play' : '▶  재생', 54 + (W - 124) / 4, btnY + 41);
 
         ctx.fillStyle = 'rgba(255,255,255,0.2)';
         ctx.fillRect(54 + (W - 124) / 2 + 16, btnY, (W - 124) / 2, 64);
         ctx.fillStyle = '#ffffff';
-        ctx.fillText('+ 내가 찜한 B컷', 54 + (W - 124) * 0.75 + 16, btnY + 41);
+        ctx.fillText(isEn ? '+ My List' : '+ 내가 찜한 컷', 54 + (W - 124) * 0.75 + 16, btnY + 41);
       }
 
       else if (state.template === 'receipt') {
@@ -1907,7 +2363,7 @@
         ctx.fillStyle = '#111111';
         ctx.font = '700 22px "Space Mono", monospace';
         ctx.textAlign = 'left';
-        ctx.fillText('01. RESUSCITATION', px, divY + 46);
+        ctx.fillText('01. VIBE SCORE', px, divY + 46);
         ctx.textAlign = 'right';
         ctx.fillText('98.4%', px + pw, divY + 46);
 
@@ -1929,81 +2385,6 @@
         ctx.font = '400 16px "Space Mono", monospace';
         ctx.textAlign = 'center';
         ctx.fillText('THANK YOU FOR VISITING · WITCUT', W / 2, ry + rh - 30);
-      }
-
-      else if (state.template === 'wanted') {
-        ctx.fillStyle = '#ddd0b8';
-        ctx.fillRect(0, 0, W, H);
-        const paperVig = ctx.createRadialGradient(W / 2, H / 2, W * 0.25, W / 2, H / 2, W * 0.85);
-        paperVig.addColorStop(0, 'rgba(255,255,255,0.12)');
-        paperVig.addColorStop(1, 'rgba(70,50,30,0.38)');
-        ctx.fillStyle = paperVig;
-        ctx.fillRect(0, 0, W, H);
-
-        ctx.fillStyle = 'rgba(30,22,15,0.08)';
-        for (let i = 0; i < 2500; i++) ctx.fillRect(Math.random() * W, Math.random() * H, 2.5, 2.5);
-
-        ctx.strokeStyle = '#181410'; ctx.lineWidth = 10; ctx.strokeRect(34, 34, W - 68, H - 68);
-        ctx.lineWidth = 2; ctx.strokeRect(48, 48, W - 96, H - 96);
-
-        ctx.fillStyle = '#14110e';
-        ctx.font = '900 154px "Pretendard", sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText('WANTED', W / 2, 188);
-
-        ctx.fillStyle = '#14110e';
-        ctx.fillRect(76, 206, W - 152, 48);
-        ctx.fillStyle = '#e7dcc4';
-        ctx.font = '700 22px "Space Mono", monospace';
-        ctx.fillText(`★  DEAD OR ALIVE  ·  ${state.issue}  ★`, W / 2, 238);
-
-        const padX = 86, padTop = 276, padBottom = H === 1350 ? 390 : 580;
-        const boxW = W - padX * 2, boxH = H - padTop - padBottom;
-        const forceMono = !state.userPickedFilter && state.filter === 'auto';
-        drawCoverImage(state.img, W, H, padX, padTop, padBottom, false, forceMono);
-
-        ctx.save();
-        const heights = ['185', '180', '175', '170', '165', '160', '155', '150'];
-        const stepY = boxH / (heights.length + 1);
-        ctx.font = '700 18px "Space Mono", monospace';
-        heights.forEach((cm, idx) => {
-          const ly = padTop + stepY * (idx + 1);
-          ctx.strokeStyle = 'rgba(255, 255, 255, 0.32)';
-          ctx.lineWidth = 2;
-          ctx.beginPath(); ctx.moveTo(padX, ly); ctx.lineTo(padX + boxW, ly); ctx.stroke();
-
-          ctx.fillStyle = 'rgba(20, 17, 14, 0.72)';
-          ctx.fillRect(padX + 8, ly - 13, 46, 22);
-          ctx.fillRect(padX + boxW - 54, ly - 13, 46, 22);
-
-          ctx.fillStyle = '#f5f0e6';
-          ctx.textAlign = 'left'; ctx.fillText(cm, padX + 14, ly + 4);
-          ctx.textAlign = 'right'; ctx.fillText(cm, padX + boxW - 14, ly + 4);
-        });
-        ctx.restore();
-
-        ctx.strokeStyle = '#14110e'; ctx.lineWidth = 5; ctx.strokeRect(padX, padTop, boxW, boxH);
-
-        const rewY = H - 355;
-        ctx.fillStyle = '#14110e';
-        ctx.fillRect(76, rewY, W - 152, 58);
-        ctx.fillStyle = '#e5ff4f';
-        ctx.font = '900 32px "Space Mono", monospace';
-        ctx.textAlign = 'center';
-        ctx.fillText('REWARD: ₩1,000,000 / 아아 1잔', W / 2, rewY + 40);
-
-        ctx.fillStyle = '#b91c1c';
-        ctx.font = '700 50px "GmarketSansBold", "Pretendard", sans-serif';
-        const usedH = wrapText(state.headline, W / 2, rewY + 124, W - 150, 62, 'center');
-
-        ctx.fillStyle = '#29231d';
-        ctx.font = '600 24px "Pretendard", sans-serif';
-        wrapText(state.subline, W / 2, rewY + 124 + usedH + 8, W - 160, 34, 'center');
-
-        ctx.fillStyle = '#5c5042';
-        ctx.font = '700 17px "Space Mono", monospace';
-        ctx.textAlign = 'center';
-        ctx.fillText(`CALL WITCUT POLICE  ·  ${state.location}`, W / 2, H - 64);
       }
 
       else if (state.template === 'time') {
@@ -2038,7 +2419,7 @@
 
         ctx.fillStyle = borderCol;
         ctx.fillRect(58, H - 295, 220, 40);
-        ctx.fillStyle = (state.theme === 'acid' || state.theme === 'cream') ? '#0c0c0e' : '#ffffff';
+        ctx.fillStyle = ['rose', 'regency', 'champagne', 'cream'].includes(state.theme) ? '#18181b' : '#ffffff';
         ctx.font = '800 20px "Space Mono", monospace';
         ctx.textAlign = 'left';
         ctx.fillText((state.issue || 'PERSON OF YEAR').slice(0, 14), 72, H - 268);
@@ -2089,68 +2470,11 @@
         wrapText(state.subline, 74, H - 230 + usedH + 10, W - 150, 35, 'left');
       }
 
-      else if (state.template === 'secret') {
-        const th = THEMES[state.theme] || THEMES.classic;
-        const bgCol = state.theme === 'classic' ? '#d6c7ae' : (state.theme === 'cream' ? '#efe6d5' : th.paper);
-        const isDark = state.theme !== 'classic' && state.theme !== 'cream';
-        const inkCol = isDark ? '#f4f4f5' : '#1c1917';
-        const sealCol = state.theme === 'classic' ? '#dc2626' : th.accent;
-
-        ctx.fillStyle = bgCol;
-        ctx.fillRect(0, 0, W, H);
-
-        // Folder header bar
-        ctx.fillStyle = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)';
-        ctx.fillRect(48, 48, W - 96, 70);
-        ctx.fillStyle = inkCol;
-        ctx.font = '700 22px "Space Mono", monospace';
-        ctx.textAlign = 'left';
-        ctx.fillText('CLASSIFIED // WITCUT DOSSIER', 72, 92);
-        ctx.textAlign = 'right';
-        ctx.fillText(state.issue || 'FILE #024', W - 72, 92);
-
-        // Tilted evidence photo
-        ctx.save();
-        ctx.translate(W / 2, 470);
-        ctx.rotate(-0.025);
-        ctx.fillStyle = 'rgba(0,0,0,0.28)';
-        ctx.fillRect(-350, -290, 720, 590);
-        ctx.fillStyle = '#ffffff';
-        ctx.fillRect(-360, -300, 720, 590);
-        ctx.save();
-        ctx.beginPath();
-        ctx.rect(-340, -280, 680, 550);
-        ctx.clip();
-        ctx.translate(-W / 2, -470);
-        drawCoverImage(state.img, W, H, 130, 190, H - 740);
-        ctx.restore();
-        ctx.restore();
-
-        // Redacted/Top Secret Stamp
-        ctx.save();
-        ctx.translate(W - 210, 210);
-        ctx.rotate(0.18);
-        ctx.strokeStyle = sealCol;
-        ctx.lineWidth = 6;
-        ctx.strokeRect(-125, -34, 250, 68);
-        ctx.fillStyle = sealCol;
-        ctx.font = '800 30px "Space Mono", monospace';
-        ctx.textAlign = 'center';
-        ctx.fillText('TOP SECRET', 0, 11);
-        ctx.restore();
-
-        ctx.fillStyle = inkCol;
-        ctx.font = '800 48px "Pretendard", sans-serif';
-        const usedH = wrapText(state.headline, 60, H - 270, W - 120, 60, 'left');
-        ctx.fillStyle = isDark ? 'rgba(255,255,255,0.78)' : 'rgba(28,25,23,0.78)';
-        ctx.font = '400 25px "Space Mono", "Pretendard", sans-serif';
-        wrapText(state.subline, 60, H - 270 + usedH + 12, W - 120, 34, 'left');
-      }
-
       else if (state.template === 'polaroid') {
         const th = THEMES[state.theme] || THEMES.classic;
-        const isDark = state.theme === 'acid' || state.theme === 'cobalt' || state.theme === 'crimson';
-        ctx.fillStyle = isDark ? th.paper : '#16161a';
+        const isDark = state.theme === 'cobalt' || state.theme === 'crimson';
+        const isSoft = ['rose', 'regency', 'champagne', 'cream'].includes(state.theme);
+        ctx.fillStyle = isDark ? th.paper : (isSoft ? th.frame : '#16161a');
         ctx.fillRect(0, 0, W, H);
 
         // Polaroid card
@@ -2197,8 +2521,8 @@
 
       else if (state.template === 'newspaper') {
         const th = THEMES[state.theme] || THEMES.classic;
-        const isDark = state.theme === 'acid' || state.theme === 'cobalt' || state.theme === 'crimson';
-        const paperCol = isDark ? th.paper : (state.theme === 'cream' ? '#efe7d6' : '#f2ede2');
+        const isDark = state.theme === 'cobalt' || state.theme === 'crimson';
+        const paperCol = isDark ? th.paper : (['rose', 'regency', 'champagne', 'cream'].includes(state.theme) ? th.paper : '#f2ede2');
         const inkCol = isDark ? '#f4f4f5' : '#141414';
         const accentCol = state.theme === 'classic' ? '#b91c1c' : th.accent;
 
@@ -2262,10 +2586,10 @@
           ctx.fillStyle = activeTheme.tint;
           ctx.fillRect(0, 0, W, H);
         }
-        if (!['time', 'national', 'secret', 'polaroid'].includes(state.template)) {
+        if (!['time', 'national', 'bridgerton', 'atelier', 'gallery', 'postcard', 'polaroid', 'newspaper', 'receipt'].includes(state.template)) {
           ctx.strokeStyle = activeTheme.frame;
-          ctx.lineWidth = 10;
-          ctx.strokeRect(5, 5, W - 10, H - 10);
+          ctx.lineWidth = 8;
+          ctx.strokeRect(4, 4, W - 8, H - 8);
         }
       }
 
@@ -2398,14 +2722,14 @@
 Observe the attached photo closely (food details, lighting, props, expressions, framing) and output ONLY JSON for the best matching template, theme, filter, cover copy, and Instagram/Threads post caption.
 Mode: ${toneDescEn}
 
-Allowed template: "editorial", "time", "national", "wanted", "secret", "polaroid", "breaking", "graffiti", "player", "ott", "receipt", "newspaper"
+Allowed template: "bridgerton", "atelier", "gallery", "postcard", "editorial", "polaroid", "player", "ott", "receipt", "time", "newspaper", "national", "breaking"
 Allowed filter: "auto", "mono", "film", "flash"
-Allowed theme: "classic", "cream", "crimson", "acid", "cobalt"
+Allowed theme: "classic", "rose", "regency", "champagne", "cream", "crimson", "cobalt"
 
 Rules:
-1. [HIGHEST PRIORITY SAFETY RULE] If the photo is a memorial/funeral/hospital/solemn scene or features parents/grandparents/elderly family: regardless of selected mode, NEVER joke or trivialize death/aging, avoid "wanted" (DEAD OR ALIVE) and "breaking", and ALWAYS choose "editorial", "polaroid", or "player" with warm, respectful, dignified tribute copy.
+1. [HIGHEST PRIORITY SAFETY RULE] If the photo is a memorial/funeral/hospital/solemn scene or features parents/grandparents/elderly family: regardless of selected mode, NEVER joke or trivialize death/aging, avoid "breaking", and ALWAYS choose "bridgerton", "gallery", "editorial", "polaroid", or "player" with warm, respectful, dignified tribute copy.
 2. [SHARP VISUAL OBSERVATION] Mention specific visual details actually visible in the photo so the user feels "Whoa, how did AI notice THAT?!" Never write generic filler.
-3. [TEMPLATE & THEME DIVERSITY] Do NOT default to "editorial" or "classic"! Actively match across ALL 12 templates (receipt, polaroid, newspaper, player, ott, time, national, wanted, breaking, secret, graffiti, editorial) and 5 themes.${avoidTplList ? `\n   - AVOID these recently used templates unless strictly required by safety rule: ${avoidTplList}` : ''}
+3. [TEMPLATE & THEME DIVERSITY] Do NOT default to "editorial" or "classic"! Actively match across ALL 13 curated templates & 7 luxury themes (use "bridgerton", "atelier", "gallery", "postcard" with "rose", "regency", "champagne" for aesthetic/cafe/flowers/portraits/desserts; "receipt", "polaroid", "newspaper" for food/daily; "player", "ott", "national" for scenery/mood; "breaking", "newspaper", "time" for funny/roast).${avoidTplList ? `\n   - AVOID these recently used templates unless strictly required by safety rule: ${avoidTplList}` : ''}
 4. For "burn" (Critic) mode on food/drinks, include a star rating in issue or subline (e.g. "★ 4.9").
 5. Never use body-shaming, hate, or mean-spirited insults on any photo.
 6. headline: Punchy English magazine headline (3 to 7 words).
@@ -2428,14 +2752,14 @@ Reply ONLY with JSON (include 2 photo-specific alt captions per mode in "variant
 첨부된 사진 속 음식 재료, 그릇, 빛, 배경 소품, 표정, 구도를 샅샅이 관찰해서 아래 모드에 가장 잘 어울리는 템플릿·테마·필터·카피·인스타 본문을 JSON으로만 출력해라.
 모드: ${toneDesc}
 
-선택 가능한 template: "editorial", "time", "national", "wanted", "secret", "polaroid", "breaking", "graffiti", "player", "ott", "receipt", "newspaper"
+선택 가능한 template: "bridgerton", "atelier", "gallery", "postcard", "editorial", "polaroid", "player", "ott", "receipt", "time", "newspaper", "national", "breaking"
 선택 가능한 filter: "auto", "mono", "film", "flash"
-선택 가능한 theme: "classic", "cream", "crimson", "acid", "cobalt"
+선택 가능한 theme: "classic", "rose", "regency", "champagne", "cream", "crimson", "cobalt"
 
 규칙:
-1. [최우선 안전 규칙] 사진이 영정사진·추모·장례·병원·엄숙한 분위기이거나 부모님/조부모님/어르신이 나온 경우: 선택된 모드와 무관하게 절대 장난치거나 죽음/노화를 희화화하지 말고, "wanted"(DEAD OR ALIVE)나 "breaking" 템플릿을 피하며, 반드시 "editorial", "polaroid", 또는 "player"로 따뜻하고 품격 있는 존중/기억의 문구만 작성해라.
+1. [최우선 안전 규칙] 사진이 영정사진·추모·장례·병원·엄숙한 분위기이거나 부모님/조부모님/어르신이 나온 경우: 선택된 모드와 무관하게 절대 장난치거나 죽음/노화를 희화화하지 말고, "breaking" 템플릿을 피하며, 반드시 "bridgerton", "gallery", "editorial", "polaroid", 또는 "player"로 따뜻하고 품격 있는 존중/기억의 문구만 작성해라.
 2. [소름 돋는 디테일 관찰] 사진 속에 실제로 보이는 사소한 디테일(반찬 그릇, 김이 나는 국물, 테이블 위 영수증, 창밖 빛, 가장자리 잘린 소품 등)을 정확히 언급해서 유저가 "와 AI가 이것까지 봤네?" 하고 소름 돋게 만들어라.
-3. [템플릿·테마 다양성 필수] 습관적으로 "editorial"(보그)이나 "classic"만 고르지 마라! 12종 템플릿(receipt, polaroid, newspaper, player, ott, time, national, wanted, breaking, secret, graffiti, editorial)과 5종 테마를 골고루 써라.${avoidTplList ? `\n   - 직전에 이미 쓴 다음 템플릿은 피하고 다른 템플릿을 골라라(안전 규칙 예외 제외): ${avoidTplList}` : ''}
+3. [템플릿·테마 다양성 필수] 습관적으로 "editorial"(보그)이나 "classic"만 고르지 마라! 13종 세련된 템플릿과 7종 럭셔리 테마를 사진 분위기에 맞게 골고루 써라 (카페·꽃·디저트·감성·인물엔 "bridgerton", "atelier", "gallery", "postcard" + "rose"/"regency"/"champagne", 음식·일상엔 "receipt"/"polaroid"/"newspaper", 풍경·무드엔 "player"/"ott"/"national", 웃긴 순간엔 "breaking"/"newspaper"/"time").${avoidTplList ? `\n   - 직전에 이미 쓴 다음 템플릿은 피하고 다른 템플릿을 골라라(안전 규칙 예외 제외): ${avoidTplList}` : ''}
 4. 음식/카페 사진에서 "burn"(미식·공간 비평) 모드일 때는 issue 배지나 부제에 별점(예: "★ 4.8")을 포함하고 맛/식감/온도를 생생하게 묘사해라.
 5. 외모 비하, 혐오, 상처 주는 조롱은 어떤 사진에서도 절대 금지한다.
 6. headline: 8~16자 이내의 강렬한 한국어 제목.
