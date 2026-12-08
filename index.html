@@ -223,37 +223,47 @@
       display: block;
     }
 
-    /* Option 1 Empty Studio Dropzone */
+    /* Floating Borderless Frosted Dropzone (never cuts across arches/lace) */
     .empty-dropzone {
       position: absolute;
-      left: 5%;
-      right: 5%;
-      top: 21.5%;
-      bottom: 24.5%;
-      border: 1.5px dashed rgba(255, 255, 255, 0.24);
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.02);
+      inset: 0;
+      border: none;
+      background: transparent;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      padding: 16px;
+      padding: 20px;
       text-align: center;
       cursor: pointer;
       z-index: 5;
-      transition: border-color 0.15s ease, background 0.15s ease;
     }
-    .empty-dropzone:hover {
-      border-color: var(--accent);
-      background: rgba(229, 255, 79, 0.05);
+    .empty-drop-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 9px;
+      padding: 18px 22px;
+      border-radius: 20px;
+      background: rgba(15, 13, 18, 0.56);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.34);
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+    }
+    .empty-dropzone:hover .empty-drop-card {
+      transform: translateY(-2px);
+      border-color: rgba(229, 255, 79, 0.72);
+      background: rgba(15, 13, 18, 0.68);
     }
     .empty-dropzone.hidden { display: none; }
     .empty-drop-title {
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 700;
-      color: #f4f4f6;
+      color: #faf8f5;
       line-height: 1.4;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
     }
     .empty-drop-cta {
       background: var(--accent);
@@ -265,6 +275,7 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
+      box-shadow: 0 4px 14px rgba(229, 255, 79, 0.28);
     }
 
     .shutter-flash {
@@ -341,12 +352,12 @@
     .tpl-dots {
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 3.5px;
     }
 
     .tpl-dot {
-      width: 6px;
-      height: 6px;
+      width: 5px;
+      height: 5px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.24);
       border: none;
@@ -355,7 +366,7 @@
       transition: all 0.2s ease;
     }
     .tpl-dot.active {
-      width: 16px;
+      width: 14px;
       background: var(--accent);
     }
 
@@ -644,12 +655,14 @@
         <div class="stage-wrap is-empty" id="stageWrap">
           <canvas id="previewCanvas"></canvas>
           <label class="empty-dropzone" id="emptyDropzone" for="fileInput">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#e5ff4f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="5" width="18" height="14" rx="2"></rect>
-              <circle cx="12" cy="12" r="3.5"></circle>
-            </svg>
-            <div class="empty-drop-title" id="emptyDropTitle">오늘 찍은 사진 한 장만<br>꺼내주세요</div>
-            <div class="empty-drop-cta" id="emptyDropCta">+ AI가 소름 돋는 멘트 달아주기</div>
+            <div class="empty-drop-card">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e5ff4f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                <circle cx="12" cy="12" r="3.5"></circle>
+              </svg>
+              <div class="empty-drop-title" id="emptyDropTitle">오늘 찍은 사진 한 장만<br>꺼내주세요</div>
+              <div class="empty-drop-cta" id="emptyDropCta">+ AI가 소름 돋는 멘트 달아주기</div>
+            </div>
           </label>
           <div class="shutter-flash" id="shutterFlash"></div>
           <div class="resuscitate-badge" id="statusBadge"></div>
@@ -660,7 +673,7 @@
       <div class="tpl-switcher" id="tplSwitcher">
         <button class="tpl-arrow" id="prevTplBtn" aria-label="이전 템플릿">‹</button>
         <div class="tpl-dots" id="tplDots"></div>
-        <span class="tpl-name" id="tplName">브리저튼 레이스</span>
+        <span class="tpl-name" id="tplName">르네상스 골드</span>
         <button class="tpl-arrow" id="nextTplBtn" aria-label="다음 템플릿">›</button>
       </div>
     </main>
@@ -765,19 +778,21 @@
 
   <script>
     const TEMPLATES = [
-      { id: 'bridgerton', label: '브리저튼 레이스', labelEn: 'Bridgerton Lace' },
-      { id: 'atelier',    label: '아틀리에 꾸뛰르', labelEn: 'Maison Atelier' },
-      { id: 'gallery',    label: '파리 갤러리',     labelEn: 'Paris Gallery' },
-      { id: 'postcard',   label: '빈티지 엽서',     labelEn: 'Vintage Postcard' },
-      { id: 'editorial',  label: 'VOGUE 에디토리얼', labelEn: 'VOGUE Editorial' },
-      { id: 'polaroid',   label: '빈티지 폴라로이드', labelEn: 'Polaroid' },
-      { id: 'player',     label: '지금 재생 중',    labelEn: 'Now Playing' },
-      { id: 'ott',        label: 'OTT 오늘의 1위',  labelEn: 'Top #1 Streaming' },
-      { id: 'receipt',    label: '카페 영수증',     labelEn: 'Cafe Receipt' },
-      { id: 'time',       label: 'TIME 올해의 인물', labelEn: 'TIME Cover' },
-      { id: 'newspaper',  label: '일간지 1면 특종', labelEn: 'Front Page News' },
-      { id: 'national',   label: '다큐멘터리 프레임', labelEn: 'Docu Frame' },
-      { id: 'breaking',   label: '속보 / 예능 짤',  labelEn: 'Breaking News' }
+      { id: 'renaissance',  label: '르네상스 골드',   labelEn: 'Renaissance Gold' },
+      { id: 'bridgerton',   label: '브리저튼 레이스', labelEn: 'Bridgerton Lace' },
+      { id: 'stainedglass', label: '스테인드글라스',  labelEn: 'Cathedral Glass' },
+      { id: 'illuminated',  label: '수도원 필사본',   labelEn: 'Abbey Illuminated' },
+      { id: 'atelier',      label: '아틀리에 꾸뛰르', labelEn: 'Maison Atelier' },
+      { id: 'gallery',      label: '파리 갤러리',     labelEn: 'Paris Gallery' },
+      { id: 'postcard',     label: '빈티지 엽서',     labelEn: 'Vintage Postcard' },
+      { id: 'editorial',    label: 'VOGUE 에디토리얼', labelEn: 'VOGUE Editorial' },
+      { id: 'polaroid',     label: '빈티지 폴라로이드', labelEn: 'Polaroid' },
+      { id: 'player',       label: '지금 재생 중',    labelEn: 'Now Playing' },
+      { id: 'ott',          label: 'OTT 오늘의 1위',  labelEn: 'Top #1 Streaming' },
+      { id: 'receipt',      label: '카페 영수증',     labelEn: 'Cafe Receipt' },
+      { id: 'newspaper',    label: '일간지 1면 특종', labelEn: 'Front Page News' },
+      { id: 'time',         label: 'TIME 올해의 인물', labelEn: 'TIME Cover' },
+      { id: 'breaking',     label: '속보 / 예능 짤',  labelEn: 'Breaking News' }
     ];
 
     const THEMES = {
@@ -967,7 +982,7 @@
     const state = {
       lang: initialLang,
       spice: 'vibe',
-      template: 'bridgerton',
+      template: 'renaissance',
       theme: 'classic',
       filter: 'auto',
       stamp: '',
@@ -1250,11 +1265,29 @@
       off.width = 960;
       off.height = 1200;
       const octx = off.getContext('2d');
-      const bg = octx.createRadialGradient(480, 504, 40, 480, 504, 720);
-      bg.addColorStop(0, '#1d1d22');
-      bg.addColorStop(1, '#101013');
-      octx.fillStyle = bg;
+      // Luminous sunlit Parisian rose-champagne & soft twilight mist backdrop
+      const base = octx.createLinearGradient(0, 0, 960, 1200);
+      base.addColorStop(0, '#f3d9cf');
+      base.addColorStop(0.38, '#d9b8c4');
+      base.addColorStop(0.72, '#8b7e99');
+      base.addColorStop(1, '#3d354b');
+      octx.fillStyle = base;
       octx.fillRect(0, 0, 960, 1200);
+
+      // Soft sunlit golden bokeh blooms
+      const blooms = [
+        [240, 260, 340, 'rgba(255, 245, 220, 0.55)'],
+        [740, 340, 300, 'rgba(255, 214, 224, 0.48)'],
+        [480, 620, 380, 'rgba(255, 232, 198, 0.32)'],
+        [200, 920, 280, 'rgba(186, 206, 238, 0.28)']
+      ];
+      blooms.forEach(([bx, by, br, col]) => {
+        const g = octx.createRadialGradient(bx, by, 10, bx, by, br);
+        g.addColorStop(0, col);
+        g.addColorStop(1, 'rgba(255,255,255,0)');
+        octx.fillStyle = g;
+        octx.fillRect(0, 0, 960, 1200);
+      });
 
       const img = new Image();
       img.onload = () => {
@@ -1724,6 +1757,162 @@
       ctx.restore();
     }
 
+    function drawGothicArchPath(x, y, w, h) {
+      // Pointed Gothic Cathedral Arch (soaring Sainte-Chapelle silhouette)
+      const springY = y + w * 0.48;
+      ctx.beginPath();
+      ctx.moveTo(x, y + h);
+      ctx.lineTo(x, springY);
+      ctx.quadraticCurveTo(x, y + w * 0.12, x + w / 2, y);
+      ctx.quadraticCurveTo(x + w, y + w * 0.12, x + w, springY);
+      ctx.lineTo(x + w, y + h);
+      ctx.closePath();
+    }
+
+    function drawBaroqueCorner(x, y, sx, sy, size, goldCol, pearlCol) {
+      // Renaissance Florentine acanthus scroll & pearl filigree corner
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(sx, sy);
+      ctx.strokeStyle = goldCol;
+      ctx.fillStyle = goldCol;
+      ctx.lineCap = 'round';
+
+      // Outer sweeping acanthus S-scroll along top & left
+      ctx.lineWidth = 3.2;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.bezierCurveTo(size * 0.36, -size * 0.06, size * 0.52, size * 0.28, size * 0.88, size * 0.08);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.bezierCurveTo(-size * 0.06, size * 0.36, size * 0.28, size * 0.52, size * 0.08, size * 0.88);
+      ctx.stroke();
+
+      // Inner delicate volute curls
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(size * 0.14, size * 0.14);
+      ctx.bezierCurveTo(size * 0.42, size * 0.08, size * 0.46, size * 0.32, size * 0.32, size * 0.32);
+      ctx.bezierCurveTo(size * 0.22, size * 0.32, size * 0.24, size * 0.22, size * 0.30, size * 0.24);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(size * 0.14, size * 0.14);
+      ctx.bezierCurveTo(size * 0.08, size * 0.42, size * 0.32, size * 0.46, size * 0.32, size * 0.32);
+      ctx.stroke();
+
+      // Diagonal blossom petal & pearl cabochon
+      ctx.beginPath();
+      ctx.moveTo(size * 0.05, size * 0.05);
+      ctx.quadraticCurveTo(size * 0.26, size * 0.06, size * 0.38, size * 0.38);
+      ctx.quadraticCurveTo(size * 0.06, size * 0.26, size * 0.05, size * 0.05);
+      ctx.globalAlpha = 0.28;
+      ctx.fill();
+      ctx.globalAlpha = 0.92;
+      ctx.stroke();
+
+      // Luminous pearl cabochons
+      [
+        [size * 0.12, size * 0.12, 6.2],
+        [size * 0.56, size * 0.13, 3.6],
+        [size * 0.13, size * 0.56, 3.6],
+        [size * 0.88, size * 0.08, 3.0],
+        [size * 0.08, size * 0.88, 3.0]
+      ].forEach(([px, py, pr]) => {
+        ctx.beginPath();
+        ctx.arc(px, py, pr, 0, Math.PI * 2);
+        ctx.fillStyle = pearlCol;
+        ctx.fill();
+        ctx.strokeStyle = goldCol;
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+      });
+      ctx.restore();
+    }
+
+    function drawFleurDeLis(cx, cy, size, color) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.fillStyle = color;
+      // Central spear petal
+      ctx.beginPath();
+      ctx.moveTo(0, -size);
+      ctx.quadraticCurveTo(size * 0.34, -size * 0.32, 0, size * 0.42);
+      ctx.quadraticCurveTo(-size * 0.34, -size * 0.32, 0, -size);
+      ctx.fill();
+      // Left & right curling petals
+      [-1, 1].forEach(dir => {
+        ctx.beginPath();
+        ctx.moveTo(0, size * 0.18);
+        ctx.bezierCurveTo(dir * size * 0.25, -size * 0.45, dir * size * 0.88, -size * 0.42, dir * size * 0.68, size * 0.12);
+        ctx.bezierCurveTo(dir * size * 0.54, size * 0.32, dir * size * 0.24, size * 0.18, 0, size * 0.32);
+        ctx.fill();
+      });
+      // Horizontal heraldic tie bar
+      ctx.fillRect(-size * 0.42, size * 0.14, size * 0.84, size * 0.14);
+      ctx.restore();
+    }
+
+    function drawAbbeyStar(cx, cy, r, goldCol, gemCol) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      // 8-point illuminated manuscript star
+      ctx.beginPath();
+      for (let i = 0; i < 16; i++) {
+        const a = (i * Math.PI) / 8;
+        const rad = i % 2 === 0 ? r : r * 0.42;
+        const px = Math.cos(a) * rad, py = Math.sin(a) * rad;
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      ctx.fillStyle = goldCol;
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(0, 0, r * 0.30, 0, Math.PI * 2);
+      ctx.fillStyle = gemCol;
+      ctx.fill();
+      ctx.strokeStyle = '#fff9ec';
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawLaceRibbonBow(cx, cy, size, laceCol, goldCol) {
+      // Fluttering Bridgerton ribbon bow crest above arch
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.strokeStyle = goldCol;
+      ctx.fillStyle = laceCol;
+      [-1, 1].forEach(dir => {
+        // Upper bow loop
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.bezierCurveTo(dir * size * 0.55, -size * 0.65, dir * size * 1.18, -size * 0.22, dir * size * 0.72, size * 0.18);
+        ctx.quadraticCurveTo(dir * size * 0.35, size * 0.22, 0, 0);
+        ctx.globalAlpha = 0.32;
+        ctx.fill();
+        ctx.globalAlpha = 0.85;
+        ctx.lineWidth = 2.2;
+        ctx.stroke();
+
+        // Fluttering tail ribbon
+        ctx.beginPath();
+        ctx.moveTo(dir * size * 0.08, size * 0.06);
+        ctx.bezierCurveTo(dir * size * 0.38, size * 0.36, dir * size * 0.65, size * 0.28, dir * size * 0.92, size * 0.62);
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      });
+      ctx.beginPath();
+      ctx.arc(0, 0, 6.5, 0, Math.PI * 2);
+      ctx.fillStyle = goldCol;
+      ctx.globalAlpha = 0.95;
+      ctx.fill();
+      ctx.restore();
+    }
+
     function render() {
       const W = 1080;
       const H = state.ratio === '4:5' ? 1350 : 1920;
@@ -1737,109 +1926,476 @@
         return;
       }
 
-      if (state.template === 'bridgerton') {
+      if (state.template === 'renaissance') {
         const palettes = {
-          classic:   { paper: '#f7f2e8', lace: '#c9ae82', gold: '#b38b4d', ink: '#2c241d', sub: 'rgba(44,36,29,0.72)', seal: '#9e4756', sealInk: '#f9e8d2' },
-          rose:      { paper: '#faecef', lace: '#ffffff', gold: '#be7c89', ink: '#4d242e', sub: 'rgba(77,36,46,0.74)', seal: '#a64258', sealInk: '#fff4f6' },
-          regency:   { paper: '#dce6f0', lace: '#ffffff', gold: '#9e7e46', ink: '#1e2f44', sub: 'rgba(30,47,68,0.74)', seal: '#345274', sealInk: '#f4efe6' },
-          champagne: { paper: '#f9f5eb', lace: '#d4b886', gold: '#b08843', ink: '#261f18', sub: 'rgba(38,31,24,0.72)', seal: '#b08843', sealInk: '#fdfaf3' },
-          cream:     { paper: '#f4ede0', lace: '#ffffff', gold: '#b58d52', ink: '#2a2118', sub: 'rgba(42,33,24,0.72)', seal: '#8e5144', sealInk: '#f8f2e6' },
-          crimson:   { paper: '#1c0c10', lace: '#d4af6e', gold: '#d8b778', ink: '#f8f0e3', sub: 'rgba(248,240,227,0.75)', seal: '#a82032', sealInk: '#f7e5c4' },
-          cobalt:    { paper: '#0f1b33', lace: '#d8be89', gold: '#d8be89', ink: '#f5f0e6', sub: 'rgba(245,240,230,0.75)', seal: '#2d4d82', sealInk: '#f3e3c2' }
+          classic:   { frameA: '#f5e4b8', frameB: '#b98f4a', frameC: '#e8d094', mat: '#f8f2e6', ink: '#ffffff', gold: '#ecd298', pearl: '#fffaf0', veil: 'rgba(20,14,10,0.74)' },
+          rose:      { frameA: '#fce4e8', frameB: '#c27b89', frameC: '#f3ccd3', mat: '#fdf2f4', ink: '#ffffff', gold: '#f7d5dc', pearl: '#fff7f8', veil: 'rgba(42,16,24,0.72)' },
+          regency:   { frameA: '#e2eef8', frameB: '#6d8fb0', frameC: '#d8be89', mat: '#eaf1f8', ink: '#ffffff', gold: '#ead39c', pearl: '#f8fbff', veil: 'rgba(16,26,42,0.72)' },
+          champagne: { frameA: '#fbf0cf', frameB: '#c49a52', frameC: '#f0da9e', mat: '#faf5ea', ink: '#ffffff', gold: '#f3dc9f', pearl: '#fffdf5', veil: 'rgba(24,18,12,0.70)' },
+          cream:     { frameA: '#f7ead0', frameB: '#b88b4e', frameC: '#ebd5a7', mat: '#f6efe2', ink: '#ffffff', gold: '#eed7a1', pearl: '#fffaf0', veil: 'rgba(26,20,14,0.70)' },
+          crimson:   { frameA: '#ecd298', frameB: '#9e2636', frameC: '#d4af6e', mat: '#1e0b10', ink: '#fff7eb', gold: '#e8c77f', pearl: '#fff3db', veil: 'rgba(26,8,12,0.78)' },
+          cobalt:    { frameA: '#ecd298', frameB: '#2a4d87', frameC: '#d8be89', mat: '#0e1930', ink: '#f8f3ea', gold: '#ead094', pearl: '#f5f8ff', veil: 'rgba(10,18,36,0.78)' }
+        };
+        const p = palettes[state.theme] || palettes.classic;
+
+        // Luminous Florentine Gilded Gold Background Molding
+        const frameGrad = ctx.createLinearGradient(0, 0, W, H);
+        frameGrad.addColorStop(0, p.frameA);
+        frameGrad.addColorStop(0.32, p.frameB);
+        frameGrad.addColorStop(0.65, p.frameC);
+        frameGrad.addColorStop(1, p.frameB);
+        ctx.fillStyle = frameGrad;
+        ctx.fillRect(0, 0, W, H);
+
+        // Soft cream/gold carved border step
+        ctx.fillStyle = p.mat;
+        ctx.fillRect(22, 22, W - 44, H - 44);
+
+        // Large Luminous Hero Photo (fills 86% width!)
+        const padX = 58, padTop = 58, padBottom = 58;
+        const boxW = W - padX * 2, boxH = H - padTop - padBottom;
+
+        ctx.save();
+        ctx.shadowColor = 'rgba(25, 16, 8, 0.30)';
+        ctx.shadowBlur = 26;
+        ctx.fillStyle = '#000';
+        ctx.fillRect(padX, padTop, boxW, boxH);
+        ctx.restore();
+
+        drawCoverImage(state.img, W, H, padX, padTop, padBottom);
+
+        // Soft luminous top & bottom Renaissance chiaroscuro veils for crisp copy
+        const topVeil = ctx.createLinearGradient(0, padTop, 0, padTop + 190);
+        topVeil.addColorStop(0, 'rgba(18, 12, 8, 0.44)');
+        topVeil.addColorStop(1, 'rgba(18, 12, 8, 0)');
+        ctx.fillStyle = topVeil;
+        ctx.fillRect(padX, padTop, boxW, 190);
+
+        const botVeil = ctx.createLinearGradient(0, padTop + boxH - 410, 0, padTop + boxH);
+        botVeil.addColorStop(0, 'rgba(18, 12, 8, 0)');
+        botVeil.addColorStop(0.48, 'rgba(18, 12, 8, 0.50)');
+        botVeil.addColorStop(1, p.veil);
+        ctx.fillStyle = botVeil;
+        ctx.fillRect(padX, padTop + boxH - 410, boxW, 410);
+
+        // Multi-step gilded gold frame outline + delicate pearl beading
+        ctx.strokeStyle = p.frameB;
+        ctx.lineWidth = 6;
+        ctx.strokeRect(padX - 3, padTop - 3, boxW + 6, boxH + 6);
+        ctx.strokeStyle = p.gold;
+        ctx.lineWidth = 2;
+        ctx.strokeRect(padX + 12, padTop + 12, boxW - 24, boxH - 24);
+
+        // Baroque Acanthus Gold Filigree in all 4 Corners
+        drawBaroqueCorner(padX + 12, padTop + 12, 1, 1, 118, p.gold, p.pearl);
+        drawBaroqueCorner(padX + boxW - 12, padTop + 12, -1, 1, 118, p.gold, p.pearl);
+        drawBaroqueCorner(padX + 12, padTop + boxH - 12, 1, -1, 118, p.gold, p.pearl);
+        drawBaroqueCorner(padX + boxW - 12, padTop + boxH - 12, -1, -1, 118, p.gold, p.pearl);
+
+        // Top Florentine Cartouche Crest
+        ctx.fillStyle = p.gold;
+        ctx.font = 'italic 600 28px "Cormorant Garamond", "Instrument Serif", serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('✦   A N N O   M M X X V I   ·   F I R E N Z E   ✦', W / 2, padTop + 56);
+
+        // Bottom Luminous Editorial Renaissance Copy
+        const headY = padTop + boxH - 216;
+        ctx.fillStyle = p.ink;
+        ctx.font = '700 50px "Gowun Batang", "MaruBuri", "Cormorant Garamond", serif';
+        const usedH = wrapText(state.headline, W / 2, headY, boxW - 140, 62, 'center');
+
+        const ruleY = headY + usedH - 12;
+        ctx.strokeStyle = p.gold;
+        ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.moveTo(W / 2 - 110, ruleY); ctx.lineTo(W / 2 + 110, ruleY); ctx.stroke();
+        drawFleuron(W / 2, ruleY, 7.5, p.gold);
+
+        ctx.fillStyle = 'rgba(255, 250, 240, 0.88)';
+        ctx.font = 'italic 500 26px "Gowun Batang", "Cormorant Garamond", serif';
+        wrapText(state.subline, W / 2, ruleY + 38, boxW - 150, 35, 'center');
+
+        ctx.fillStyle = p.gold;
+        ctx.font = '700 16px "Space Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(`WITCUT GALLERIA  ·  ${state.issue}  ·  ${state.location}`, W / 2, padTop + boxH - 28);
+      }
+
+      else if (state.template === 'bridgerton') {
+        const palettes = {
+          classic:   { paper: '#faf5ec', lace: '#d8c096', gold: '#b89050', ink: '#2c241d', sub: 'rgba(44,36,29,0.74)', seal: '#a84d5e', sealInk: '#fff4e4' },
+          rose:      { paper: '#fdf0f3', lace: '#ffffff', gold: '#c27a8b', ink: '#4d242e', sub: 'rgba(77,36,46,0.74)', seal: '#b34860', sealInk: '#fff5f7' },
+          regency:   { paper: '#e0eaf4', lace: '#ffffff', gold: '#a58449', ink: '#1e2f44', sub: 'rgba(30,47,68,0.74)', seal: '#37587c', sealInk: '#f7f2e8' },
+          champagne: { paper: '#fbf7ee', lace: '#dec390', gold: '#b68e47', ink: '#261f18', sub: 'rgba(38,31,24,0.72)', seal: '#b68e47', sealInk: '#fffdf7' },
+          cream:     { paper: '#f7f0e3', lace: '#ffffff', gold: '#b88f54', ink: '#2a2118', sub: 'rgba(42,33,24,0.72)', seal: '#965649', sealInk: '#faf4e8' },
+          crimson:   { paper: '#1f0d12', lace: '#dec082', gold: '#e0be7c', ink: '#faf2e6', sub: 'rgba(250,242,230,0.78)', seal: '#b02538', sealInk: '#fae8c8' },
+          cobalt:    { paper: '#101d38', lace: '#e0c690', gold: '#e0c690', ink: '#f7f2e8', sub: 'rgba(247,242,232,0.78)', seal: '#305490', sealInk: '#f7e8c8' }
         };
         const p = palettes[state.theme] || palettes.classic;
 
         ctx.fillStyle = p.paper;
         ctx.fillRect(0, 0, W, H);
-        drawLaceBorder(W, H, 36, p.lace, p.gold, p.paper);
 
-        // Society Papers Header
-        ctx.fillStyle = p.gold;
-        ctx.font = '600 18px "Space Mono", monospace';
-        ctx.textAlign = 'center';
-        ctx.fillText('✦   ────   ❖   ────   ✦', W / 2, 114);
+        // Two-tier fluttering Victorian lace border (outer airy veil + inner crisp scalloped eyelet lace)
+        drawLaceBorder(W, H, 18, p.lace, p.gold, p.paper);
+        drawLaceBorder(W, H, 42, p.lace, p.gold, p.paper);
 
+        // Society Papers Header (compact so the photo arch can be grand & spacious!)
         ctx.fillStyle = p.ink;
-        ctx.font = '600 26px "Cormorant Garamond", "Instrument Serif", serif';
-        ctx.fillText("L A D Y   W I T C U T ' S", W / 2, 152);
+        ctx.font = '600 22px "Cormorant Garamond", "Instrument Serif", serif';
+        ctx.textAlign = 'center';
+        ctx.fillText("L A D Y   W I T C U T ' S", W / 2, 118);
 
         ctx.fillStyle = p.gold;
-        ctx.font = 'italic 600 44px "Cormorant Garamond", "Instrument Serif", serif';
-        ctx.fillText('Society Chronicle', W / 2, 198);
+        ctx.font = 'italic 600 38px "Cormorant Garamond", "Instrument Serif", serif';
+        ctx.fillText('Society Chronicle', W / 2, 156);
 
-        // Regency Arched Portrait Window
-        const archW = 680;
-        const archH = H === 1350 ? 670 : 1060;
+        // Grand & Generous Regency Arched Portrait Window (810px wide!)
+        const archW = 810;
+        const archH = H === 1350 ? 790 : 1220;
         const archX = (W - archW) / 2;
-        const archY = 232;
+        const archY = 188;
 
-        // Soft shadow behind arch
         ctx.save();
-        ctx.shadowColor = 'rgba(20, 15, 10, 0.20)';
-        ctx.shadowBlur = 32;
-        ctx.shadowOffsetY = 12;
+        ctx.shadowColor = 'rgba(20, 15, 10, 0.18)';
+        ctx.shadowBlur = 30;
+        ctx.shadowOffsetY = 10;
         drawArchPath(archX, archY, archW, archH);
         ctx.fillStyle = p.paper;
         ctx.fill();
         ctx.restore();
 
-        // Clipped photo inside Regency Arch
+        // Clipped photo inside spacious Regency Arch
         ctx.save();
         drawArchPath(archX, archY, archW, archH);
         ctx.clip();
         drawCoverImage(state.img, W, H, archX, archY, H - (archY + archH));
         ctx.restore();
 
-        // Double gilded Regency arch outline + delicate pearl beads along dome
+        // Double gilded arch frame + fluttering lace pearl beads along dome
         ctx.save();
         drawArchPath(archX, archY, archW, archH);
         ctx.strokeStyle = p.gold;
         ctx.lineWidth = 4;
         ctx.stroke();
 
-        drawArchPath(archX - 14, archY - 14, archW + 28, archH + 28);
+        drawArchPath(archX - 12, archY - 12, archW + 24, archH + 24);
         ctx.strokeStyle = p.gold;
         ctx.globalAlpha = 0.55;
-        ctx.lineWidth = 1.6;
+        ctx.lineWidth = 1.5;
         ctx.stroke();
 
-        // Pearl beads curving along the outer arch dome
-        const domeR = (archW + 46) / 2;
+        const domeR = (archW + 38) / 2;
         const domeCx = W / 2;
         const domeCy = archY + archW / 2;
         ctx.fillStyle = p.gold;
         ctx.globalAlpha = 0.72;
-        for (let i = 0; i <= 24; i++) {
-          const a = Math.PI + (Math.PI * i) / 24;
+        for (let i = 0; i <= 28; i++) {
+          const a = Math.PI + (Math.PI * i) / 28;
           ctx.beginPath();
-          ctx.arc(domeCx + Math.cos(a) * domeR, domeCy + Math.sin(a) * domeR, i % 4 === 0 ? 3.5 : 2.1, 0, Math.PI * 2);
+          ctx.arc(domeCx + Math.cos(a) * domeR, domeCy + Math.sin(a) * domeR, i % 4 === 0 ? 3.6 : 2.0, 0, Math.PI * 2);
           ctx.fill();
         }
         ctx.restore();
 
+        // Fluttering Regency Lace Ribbon Bow crowning the arch!
+        drawLaceRibbonBow(W / 2, archY - 12, 46, p.lace, p.gold);
+
         // Antique Wax Seal on bottom-right corner of the arch
-        drawWaxSeal(archX + archW - 22, archY + archH - 12, 54, p.seal, p.sealInk, 'W');
+        drawWaxSeal(archX + archW - 22, archY + archH - 14, 52, p.seal, p.sealInk, 'W');
 
         // Editorial Regency Copy below the arch
-        const textTop = archY + archH + 86;
+        const textTop = archY + archH + 74;
         ctx.fillStyle = p.ink;
-        ctx.font = '700 46px "Gowun Batang", "MaruBuri", "Cormorant Garamond", serif';
-        const usedH = wrapText(state.headline, W / 2, textTop, W - 210, 60, 'center');
+        ctx.font = '700 44px "Gowun Batang", "MaruBuri", "Cormorant Garamond", serif';
+        const usedH = wrapText(state.headline, W / 2, textTop, W - 200, 56, 'center');
 
-        // Delicate gold rule between headline & subline
         const ruleY = textTop + usedH - 14;
         ctx.strokeStyle = p.gold;
         ctx.lineWidth = 1.4;
-        ctx.beginPath(); ctx.moveTo(W / 2 - 90, ruleY); ctx.lineTo(W / 2 + 90, ruleY); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(W / 2 - 86, ruleY); ctx.lineTo(W / 2 + 86, ruleY); ctx.stroke();
 
         ctx.fillStyle = p.sub;
-        ctx.font = 'italic 500 25px "Gowun Batang", "Cormorant Garamond", serif';
-        wrapText(state.subline, W / 2, ruleY + 38, W - 220, 35, 'center');
+        ctx.font = 'italic 500 24px "Gowun Batang", "Cormorant Garamond", serif';
+        wrapText(state.subline, W / 2, ruleY + 34, W - 210, 34, 'center');
 
         ctx.fillStyle = p.gold;
-        ctx.font = '700 17px "Space Mono", monospace';
+        ctx.font = '700 16px "Space Mono", monospace';
         ctx.textAlign = 'center';
-        ctx.fillText(`MAYFAIR · ${state.issue} · ${state.location}`, W / 2, H - 96);
+        ctx.fillText(`MAYFAIR · ${state.issue} · ${state.location}`, W / 2, H - 86);
+      }
+
+      else if (state.template === 'stainedglass') {
+        // Luminous Sainte-Chapelle Cathedral Rose-Window Stained Glass
+        const glassSets = {
+          classic:   { lead: '#2b2230', gold: '#ecd08c', bg: '#211928', jewels: ['#f6a5b8', '#89c4f4', '#f8d778', '#c8a8f0', '#84dfc0', '#f7b28b'], ink: '#fffaf0' },
+          rose:      { lead: '#3a1d28', gold: '#f4d3dc', bg: '#2d1520', jewels: ['#ff9eb5', '#ffd1dc', '#f9c88b', '#e6a8d7', '#fbc4ab', '#f48fb1'], ink: '#fff7f9' },
+          regency:   { lead: '#18283e', gold: '#e8d094', bg: '#152338', jewels: ['#89c4f4', '#b8d8f8', '#f6dc96', '#a8c2ea', '#94dfd8', '#d4b8f2'], ink: '#f8fbff' },
+          champagne: { lead: '#2e2318', gold: '#f3db9c', bg: '#241b12', jewels: ['#f8dc94', '#f4c08a', '#fbe8b8', '#e6b8a2', '#f2d0a4', '#fff0c8'], ink: '#fffdf5' },
+          cream:     { lead: '#362a20', gold: '#eed59c', bg: '#2a2018', jewels: ['#f8d89c', '#f4b4be', '#a6d2f2', '#d8c2ee', '#a2dec4', '#fbd2a8'], ink: '#fffaf0' },
+          crimson:   { lead: '#220b10', gold: '#ebd08a', bg: '#1a080c', jewels: ['#e84a5f', '#f6b352', '#c06c84', '#f87d7d', '#ffd27f', '#9c3d54'], ink: '#fff6eb' },
+          cobalt:    { lead: '#0c162c', gold: '#ecd290', bg: '#0b1428', jewels: ['#4d8af0', '#7ec8f8', '#f5ce74', '#8e7cf0', '#58c8c0', '#d8a6f8'], ink: '#f7f9ff' }
+        };
+        const g = glassSets[state.theme] || glassSets.classic;
+
+        ctx.fillStyle = g.bg;
+        ctx.fillRect(0, 0, W, H);
+
+        // Luminous Sunlit Stained-Glass Facet Mosaic across full perimeter
+        const tileW = 90, tileH = 90;
+        let idx = 0;
+        for (let ty = 0; ty < H + tileH; ty += tileH) {
+          for (let tx = 0; tx < W + tileW; tx += tileW) {
+            const c1 = g.jewels[(idx * 3 + Math.floor(ty / tileH)) % g.jewels.length];
+            const c2 = g.jewels[(idx * 5 + 2) % g.jewels.length];
+            // Diagonal faceted diamond glass panes
+            ctx.save();
+            ctx.globalAlpha = 0.84;
+            ctx.beginPath();
+            ctx.moveTo(tx, ty); ctx.lineTo(tx + tileW, ty); ctx.lineTo(tx + tileW / 2, ty + tileH / 2); ctx.closePath();
+            ctx.fillStyle = c1; ctx.fill();
+            ctx.strokeStyle = g.lead; ctx.lineWidth = 3.2; ctx.stroke();
+
+            ctx.beginPath();
+            ctx.moveTo(tx + tileW, ty); ctx.lineTo(tx + tileW, ty + tileH); ctx.lineTo(tx + tileW / 2, ty + tileH / 2); ctx.closePath();
+            ctx.fillStyle = c2; ctx.fill(); ctx.stroke();
+
+            ctx.beginPath();
+            ctx.moveTo(tx + tileW, ty + tileH); ctx.lineTo(tx, ty + tileH); ctx.lineTo(tx + tileW / 2, ty + tileH / 2); ctx.closePath();
+            ctx.fillStyle = c1; ctx.globalAlpha = 0.72; ctx.fill(); ctx.stroke();
+
+            ctx.beginPath();
+            ctx.moveTo(tx, ty + tileH); ctx.lineTo(tx, ty); ctx.lineTo(tx + tileW / 2, ty + tileH / 2); ctx.closePath();
+            ctx.fillStyle = c2; ctx.globalAlpha = 0.76; ctx.fill(); ctx.stroke();
+            ctx.restore();
+            idx++;
+          }
+        }
+
+        // Radiant Rose-Window Sunburst Halo behind the top gothic peak!
+        const roseCx = W / 2, roseCy = 205, roseR = 310;
+        ctx.save();
+        for (let s = 0; s < 16; s++) {
+          const a0 = (s * Math.PI * 2) / 16;
+          const a1 = ((s + 1) * Math.PI * 2) / 16;
+          ctx.beginPath();
+          ctx.moveTo(roseCx, roseCy);
+          ctx.arc(roseCx, roseCy, roseR, a0, a1);
+          ctx.closePath();
+          ctx.fillStyle = g.jewels[s % g.jewels.length];
+          ctx.globalAlpha = 0.88;
+          ctx.fill();
+          ctx.strokeStyle = g.gold;
+          ctx.lineWidth = 2.4;
+          ctx.stroke();
+        }
+        // Sunlit luminous glow pouring through stained glass
+        const sunGlow = ctx.createRadialGradient(roseCx, roseCy, 20, roseCx, roseCy, 460);
+        sunGlow.addColorStop(0, 'rgba(255, 248, 224, 0.56)');
+        sunGlow.addColorStop(0.55, 'rgba(255, 226, 204, 0.18)');
+        sunGlow.addColorStop(1, 'rgba(255, 255, 255, 0)');
+        ctx.fillStyle = sunGlow;
+        ctx.fillRect(0, 0, W, H);
+        ctx.restore();
+
+        // Grand Soaring Pointed Gothic Arch Photo Window (856px wide!)
+        const archW = 856;
+        const archH = H === 1350 ? 920 : 1380;
+        const archX = (W - archW) / 2;
+        const archY = 128;
+
+        ctx.save();
+        drawGothicArchPath(archX, archY, archW, archH);
+        ctx.clip();
+        drawCoverImage(state.img, W, H, archX, archY, H - (archY + archH));
+        // Subtle sunlit warm edge glow inside glass arch
+        const innerGlow = ctx.createLinearGradient(0, archY, 0, archY + 220);
+        innerGlow.addColorStop(0, 'rgba(255, 244, 214, 0.22)');
+        innerGlow.addColorStop(1, 'rgba(255, 244, 214, 0)');
+        ctx.fillStyle = innerGlow;
+        ctx.fillRect(archX, archY, archW, 220);
+        ctx.restore();
+
+        // Ornate Gold & Lead Gothic Cathedral Tracery Arch Outline
+        ctx.save();
+        drawGothicArchPath(archX, archY, archW, archH);
+        ctx.strokeStyle = g.lead;
+        ctx.lineWidth = 14;
+        ctx.stroke();
+        ctx.strokeStyle = g.gold;
+        ctx.lineWidth = 4.5;
+        ctx.stroke();
+
+        drawGothicArchPath(archX - 16, archY - 16, archW + 32, archH + 32);
+        ctx.strokeStyle = g.gold;
+        ctx.globalAlpha = 0.8;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.restore();
+
+        // Crown Rose Medallion at the apex of the Gothic Arch
+        drawAbbeyStar(W / 2, archY - 22, 34, g.gold, g.jewels[0]);
+
+        // Luminous Velvet & Gold Cathedral Caption Plinth at Bottom
+        const plinthY = archY + archH + 14;
+        const plinthH = H - plinthY - 30;
+        ctx.save();
+        ctx.fillStyle = g.bg;
+        ctx.globalAlpha = 0.92;
+        ctx.fillRect(58, plinthY, W - 116, plinthH);
+        ctx.globalAlpha = 1;
+        ctx.strokeStyle = g.gold;
+        ctx.lineWidth = 2.6;
+        ctx.strokeRect(58, plinthY, W - 116, plinthH);
+        ctx.globalAlpha = 0.45;
+        ctx.lineWidth = 1;
+        ctx.strokeRect(68, plinthY + 10, W - 136, plinthH - 20);
+        ctx.restore();
+
+        const headY = plinthY + 86;
+        ctx.fillStyle = g.ink;
+        ctx.font = '700 44px "Gowun Batang", "MaruBuri", "Cormorant Garamond", serif';
+        const usedH = wrapText(state.headline, W / 2, headY, W - 190, 56, 'center');
+
+        ctx.fillStyle = 'rgba(255, 248, 236, 0.80)';
+        ctx.font = 'italic 500 24px "Gowun Batang", "Cormorant Garamond", serif';
+        wrapText(state.subline, W / 2, headY + usedH + 6, W - 200, 34, 'center');
+
+        ctx.fillStyle = g.gold;
+        ctx.font = '700 15px "Space Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(`✦  SAINTE WITCUT  ·  ${state.issue}  ·  ${state.location}  ✦`, W / 2, plinthY + plinthH - 24);
+      }
+
+      else if (state.template === 'illuminated') {
+        // Medieval Abbey Illuminated Manuscript (Luminous Gold Leaf & Fleur-de-lis)
+        const palettes = {
+          classic:   { vellum: '#f8f2e4', borderBg: '#efe4cc', gold: '#b88b3f', gem: '#9e2a3b', ink: '#261d15', sub: 'rgba(38,29,21,0.74)' },
+          rose:      { vellum: '#fdf2f4', borderBg: '#f6dfe4', gold: '#b97b4c', gem: '#b2455e', ink: '#46212b', sub: 'rgba(70,33,43,0.74)' },
+          regency:   { vellum: '#e7eff7', borderBg: '#d4e2f0', gold: '#a58242', gem: '#30547c', ink: '#1d2d42', sub: 'rgba(29,45,66,0.74)' },
+          champagne: { vellum: '#fbf6ea', borderBg: '#f2e6cb', gold: '#b48a3c', gem: '#9e6b32', ink: '#261e16', sub: 'rgba(38,30,22,0.74)' },
+          cream:     { vellum: '#f6efe0', borderBg: '#ece0c6', gold: '#b08340', gem: '#8e3d35', ink: '#261e16', sub: 'rgba(38,30,22,0.74)' },
+          crimson:   { vellum: '#1c0c10', borderBg: '#2b1218', gold: '#dfb970', gem: '#c43244', ink: '#faf1e4', sub: 'rgba(250,241,228,0.78)' },
+          cobalt:    { vellum: '#0f1a32', borderBg: '#18284a', gold: '#e0c078', gem: '#3c68b2', ink: '#f6f1e6', sub: 'rgba(246,241,230,0.78)' }
+        };
+        const p = palettes[state.theme] || palettes.classic;
+
+        // Luminous Medieval Vellum Page
+        ctx.fillStyle = p.vellum;
+        ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = 'rgba(120, 90, 40, 0.022)';
+        for (let i = 0; i < 1800; i++) ctx.fillRect(Math.random() * W, Math.random() * H, 2, 2);
+
+        // Illuminated Manuscript Illuminated Border Band with Repeating Fleur-de-Lis & Lattice
+        const band = 68;
+        ctx.fillStyle = p.borderBg;
+        ctx.fillRect(22, 22, W - 44, band);
+        ctx.fillRect(22, H - 22 - band, W - 44, band);
+        ctx.fillRect(22, 22, band, H - 44);
+        ctx.fillRect(W - 22 - band, 22, band, H - 44);
+
+        // Outer & inner burnished gold leaf borders
+        ctx.strokeStyle = p.gold;
+        ctx.lineWidth = 3.5;
+        ctx.strokeRect(22, 22, W - 44, H - 44);
+        ctx.lineWidth = 2.4;
+        ctx.strokeRect(22 + band, 22 + band, W - 44 - band * 2, H - 44 - band * 2);
+
+        // Repeating Medieval Fleur-de-lis & Diamond Pattern around border band
+        ctx.save();
+        for (let fx = 136; fx <= W - 136; fx += 74) {
+          drawFleurDeLis(fx, 56, 15, p.gold);
+          drawFleurDeLis(fx, H - 56, 15, p.gold);
+          // Delicate gem dot between fleur-de-lis
+          if (fx + 37 <= W - 136) {
+            ctx.fillStyle = p.gem;
+            ctx.beginPath(); ctx.arc(fx + 37, 56, 3.6, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.arc(fx + 37, H - 56, 3.6, 0, Math.PI * 2); ctx.fill();
+          }
+        }
+        for (let fy = 140; fy <= H - 140; fy += 78) {
+          drawFleurDeLis(56, fy, 14, p.gold);
+          drawFleurDeLis(W - 56, fy, 14, p.gold);
+          if (fy + 39 <= H - 140) {
+            ctx.fillStyle = p.gem;
+            ctx.beginPath(); ctx.arc(56, fy + 39, 3.6, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.arc(W - 56, fy + 39, 3.6, 0, Math.PI * 2); ctx.fill();
+          }
+        }
+        ctx.restore();
+
+        // 4 Illuminated 8-Point Abbey Gold Stars at Corners
+        drawAbbeyStar(56, 56, 26, p.gold, p.gem);
+        drawAbbeyStar(W - 56, 56, 26, p.gold, p.gem);
+        drawAbbeyStar(56, H - 56, 26, p.gold, p.gem);
+        drawAbbeyStar(W - 56, H - 56, 26, p.gold, p.gem);
+
+        // Abbey Illuminated Header
+        ctx.fillStyle = p.gem;
+        ctx.font = 'italic 600 30px "Cormorant Garamond", "Instrument Serif", serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('Codex Witcut  ·  Anno MMXXVI', W / 2, 138);
+
+        // Generous Gothic Arch Illumination Window (796px wide!)
+        const winW = 796;
+        const winH = H === 1350 ? 790 : 1220;
+        const winX = (W - winW) / 2;
+        const winY = 162;
+
+        ctx.save();
+        drawGothicArchPath(winX, winY, winW, winH);
+        ctx.clip();
+        drawCoverImage(state.img, W, H, winX, winY, H - (winY + winH));
+        ctx.restore();
+
+        // Burnished Gold Leaf Gothic Window Outline + Spandrel Ornaments
+        ctx.save();
+        drawGothicArchPath(winX, winY, winW, winH);
+        ctx.strokeStyle = p.gold;
+        ctx.lineWidth = 5;
+        ctx.stroke();
+        drawGothicArchPath(winX - 10, winY - 10, winW + 20, winH + 20);
+        ctx.strokeStyle = p.gem;
+        ctx.globalAlpha = 0.55;
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+        ctx.restore();
+
+        // Small gilded Abbey rosettes in upper spandrels
+        drawAbbeyStar(winX + 54, winY + 62, 22, p.gold, p.gem);
+        drawAbbeyStar(winX + winW - 54, winY + 62, 22, p.gold, p.gem);
+
+        // Illuminated Manuscript Copy Section with Rubricated Initial Crest
+        const copyTop = winY + winH + 56;
+        // Illuminated gold/ruby square drop-cap badge on left
+        const badgeSize = 68;
+        const badgeX = 126, badgeY = copyTop - 16;
+        ctx.save();
+        ctx.fillStyle = p.gem;
+        ctx.fillRect(badgeX, badgeY, badgeSize, badgeSize);
+        ctx.strokeStyle = p.gold;
+        ctx.lineWidth = 3.5;
+        ctx.strokeRect(badgeX, badgeY, badgeSize, badgeSize);
+        ctx.lineWidth = 1.2;
+        ctx.strokeRect(badgeX + 6, badgeY + 6, badgeSize - 12, badgeSize - 12);
+        ctx.fillStyle = '#fff6e0';
+        ctx.font = '700 42px "Cormorant Garamond", "Instrument Serif", serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('W', badgeX + badgeSize / 2, badgeY + badgeSize / 2 + 2);
+        ctx.restore();
+
+        ctx.fillStyle = p.ink;
+        ctx.font = '700 40px "Gowun Batang", "MaruBuri", "Cormorant Garamond", serif';
+        const usedH = wrapText(state.headline, badgeX + badgeSize + 24, copyTop + 18, W - (badgeX + badgeSize + 24) - 124, 52, 'left');
+
+        ctx.fillStyle = p.sub;
+        ctx.font = 'italic 500 23px "Gowun Batang", "Cormorant Garamond", serif';
+        wrapText(state.subline, badgeX + badgeSize + 24, copyTop + 18 + usedH + 4, W - (badgeX + badgeSize + 24) - 124, 33, 'left');
+
+        ctx.fillStyle = p.gold;
+        ctx.font = '700 15px "Space Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(`SCRIPTORIUM  ·  ${state.issue}  ·  ${state.location}`, W / 2, H - 108);
       }
 
       else if (state.template === 'atelier') {
@@ -2586,7 +3142,7 @@
           ctx.fillStyle = activeTheme.tint;
           ctx.fillRect(0, 0, W, H);
         }
-        if (!['time', 'national', 'bridgerton', 'atelier', 'gallery', 'postcard', 'polaroid', 'newspaper', 'receipt'].includes(state.template)) {
+        if (!['time', 'renaissance', 'bridgerton', 'stainedglass', 'illuminated', 'atelier', 'gallery', 'postcard', 'polaroid', 'newspaper', 'receipt'].includes(state.template)) {
           ctx.strokeStyle = activeTheme.frame;
           ctx.lineWidth = 8;
           ctx.strokeRect(4, 4, W - 8, H - 8);
@@ -2722,14 +3278,14 @@
 Observe the attached photo closely (food details, lighting, props, expressions, framing) and output ONLY JSON for the best matching template, theme, filter, cover copy, and Instagram/Threads post caption.
 Mode: ${toneDescEn}
 
-Allowed template: "bridgerton", "atelier", "gallery", "postcard", "editorial", "polaroid", "player", "ott", "receipt", "time", "newspaper", "national", "breaking"
+Allowed template: "renaissance", "bridgerton", "stainedglass", "illuminated", "atelier", "gallery", "postcard", "editorial", "polaroid", "player", "ott", "receipt", "newspaper", "time", "breaking"
 Allowed filter: "auto", "mono", "film", "flash"
 Allowed theme: "classic", "rose", "regency", "champagne", "cream", "crimson", "cobalt"
 
 Rules:
-1. [HIGHEST PRIORITY SAFETY RULE] If the photo is a memorial/funeral/hospital/solemn scene or features parents/grandparents/elderly family: regardless of selected mode, NEVER joke or trivialize death/aging, avoid "breaking", and ALWAYS choose "bridgerton", "gallery", "editorial", "polaroid", or "player" with warm, respectful, dignified tribute copy.
+1. [HIGHEST PRIORITY SAFETY RULE] If the photo is a memorial/funeral/hospital/solemn scene or features parents/grandparents/elderly family: regardless of selected mode, NEVER joke or trivialize death/aging, avoid "breaking", and ALWAYS choose "renaissance", "bridgerton", "gallery", "editorial", "polaroid", or "player" with warm, respectful, dignified tribute copy.
 2. [SHARP VISUAL OBSERVATION] Mention specific visual details actually visible in the photo so the user feels "Whoa, how did AI notice THAT?!" Never write generic filler.
-3. [TEMPLATE & THEME DIVERSITY] Do NOT default to "editorial" or "classic"! Actively match across ALL 13 curated templates & 7 luxury themes (use "bridgerton", "atelier", "gallery", "postcard" with "rose", "regency", "champagne" for aesthetic/cafe/flowers/portraits/desserts; "receipt", "polaroid", "newspaper" for food/daily; "player", "ott", "national" for scenery/mood; "breaking", "newspaper", "time" for funny/roast).${avoidTplList ? `\n   - AVOID these recently used templates unless strictly required by safety rule: ${avoidTplList}` : ''}
+3. [TEMPLATE & THEME DIVERSITY] Do NOT default to "editorial" or "classic"! Actively match across ALL 15 curated templates & 7 luxury themes (use "renaissance", "bridgerton", "stainedglass", "illuminated", "atelier", "gallery", "postcard" with "rose", "regency", "champagne" for aesthetic/cafe/flowers/architecture/portraits/desserts; "receipt", "polaroid", "newspaper" for food/daily; "player", "ott" for scenery/mood; "breaking", "newspaper", "time" for funny/roast).${avoidTplList ? `\n   - AVOID these recently used templates unless strictly required by safety rule: ${avoidTplList}` : ''}
 4. For "burn" (Critic) mode on food/drinks, include a star rating in issue or subline (e.g. "★ 4.9").
 5. Never use body-shaming, hate, or mean-spirited insults on any photo.
 6. headline: Punchy English magazine headline (3 to 7 words).
@@ -2752,14 +3308,14 @@ Reply ONLY with JSON (include 2 photo-specific alt captions per mode in "variant
 첨부된 사진 속 음식 재료, 그릇, 빛, 배경 소품, 표정, 구도를 샅샅이 관찰해서 아래 모드에 가장 잘 어울리는 템플릿·테마·필터·카피·인스타 본문을 JSON으로만 출력해라.
 모드: ${toneDesc}
 
-선택 가능한 template: "bridgerton", "atelier", "gallery", "postcard", "editorial", "polaroid", "player", "ott", "receipt", "time", "newspaper", "national", "breaking"
+선택 가능한 template: "renaissance", "bridgerton", "stainedglass", "illuminated", "atelier", "gallery", "postcard", "editorial", "polaroid", "player", "ott", "receipt", "newspaper", "time", "breaking"
 선택 가능한 filter: "auto", "mono", "film", "flash"
 선택 가능한 theme: "classic", "rose", "regency", "champagne", "cream", "crimson", "cobalt"
 
 규칙:
-1. [최우선 안전 규칙] 사진이 영정사진·추모·장례·병원·엄숙한 분위기이거나 부모님/조부모님/어르신이 나온 경우: 선택된 모드와 무관하게 절대 장난치거나 죽음/노화를 희화화하지 말고, "breaking" 템플릿을 피하며, 반드시 "bridgerton", "gallery", "editorial", "polaroid", 또는 "player"로 따뜻하고 품격 있는 존중/기억의 문구만 작성해라.
+1. [최우선 안전 규칙] 사진이 영정사진·추모·장례·병원·엄숙한 분위기이거나 부모님/조부모님/어르신이 나온 경우: 선택된 모드와 무관하게 절대 장난치거나 죽음/노화를 희화화하지 말고, "breaking" 템플릿을 피하며, 반드시 "renaissance", "bridgerton", "gallery", "editorial", "polaroid", 또는 "player"로 따뜻하고 품격 있는 존중/기억의 문구만 작성해라.
 2. [소름 돋는 디테일 관찰] 사진 속에 실제로 보이는 사소한 디테일(반찬 그릇, 김이 나는 국물, 테이블 위 영수증, 창밖 빛, 가장자리 잘린 소품 등)을 정확히 언급해서 유저가 "와 AI가 이것까지 봤네?" 하고 소름 돋게 만들어라.
-3. [템플릿·테마 다양성 필수] 습관적으로 "editorial"(보그)이나 "classic"만 고르지 마라! 13종 세련된 템플릿과 7종 럭셔리 테마를 사진 분위기에 맞게 골고루 써라 (카페·꽃·디저트·감성·인물엔 "bridgerton", "atelier", "gallery", "postcard" + "rose"/"regency"/"champagne", 음식·일상엔 "receipt"/"polaroid"/"newspaper", 풍경·무드엔 "player"/"ott"/"national", 웃긴 순간엔 "breaking"/"newspaper"/"time").${avoidTplList ? `\n   - 직전에 이미 쓴 다음 템플릿은 피하고 다른 템플릿을 골라라(안전 규칙 예외 제외): ${avoidTplList}` : ''}
+3. [템플릿·테마 다양성 필수] 습관적으로 "editorial"(보그)이나 "classic"만 고르지 마라! 15종 세련된 템플릿과 7종 럭셔리 테마를 사진 분위기에 맞게 골고루 써라 (카페·꽃·디저트·여행·건축·감성·인물엔 "renaissance", "bridgerton", "stainedglass", "illuminated", "atelier", "gallery", "postcard" + "rose"/"regency"/"champagne", 음식·일상엔 "receipt"/"polaroid"/"newspaper", 풍경·무드엔 "player"/"ott", 웃긴 순간엔 "breaking"/"newspaper"/"time").${avoidTplList ? `\n   - 직전에 이미 쓴 다음 템플릿은 피하고 다른 템플릿을 골라라(안전 규칙 예외 제외): ${avoidTplList}` : ''}
 4. 음식/카페 사진에서 "burn"(미식·공간 비평) 모드일 때는 issue 배지나 부제에 별점(예: "★ 4.8")을 포함하고 맛/식감/온도를 생생하게 묘사해라.
 5. 외모 비하, 혐오, 상처 주는 조롱은 어떤 사진에서도 절대 금지한다.
 6. headline: 8~16자 이내의 강렬한 한국어 제목.
