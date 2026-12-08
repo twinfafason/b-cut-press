@@ -72,7 +72,16 @@
       align-items: center;
     }
 
-    /* Serene Obsidian Gallery Spotlight Backdrop */
+    /* Luxury Architectural Fluted Glass WebGL Backdrop */
+    #bgFlutedCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      display: block;
+    }
     .bg-editorial-wall {
       position: fixed;
       inset: 0;
@@ -80,6 +89,7 @@
       pointer-events: none;
       background:
         radial-gradient(ellipse 68% 52% at 50% 34%, rgba(212, 184, 134, 0.08) 0%, rgba(17, 16, 14, 0) 72%),
+        repeating-linear-gradient(90deg, rgba(255, 245, 224, 0.018) 0px, rgba(255, 245, 224, 0.018) 1px, transparent 1px, transparent 18px),
         linear-gradient(180deg, #131210 0%, #0e0d0b 100%);
     }
 
@@ -152,6 +162,21 @@
       border-color: rgba(212, 184, 134, 0.35);
       background: rgba(212, 184, 134, 0.08);
     }
+
+    /* Minimal borderless language toggle next to 01 / 12 */
+    .top-lang-btn {
+      background: transparent;
+      border: none;
+      color: rgba(236, 228, 213, 0.62);
+      font-family: 'Cormorant Garamond', 'Space Mono', serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      padding: 4px 3px;
+      cursor: pointer;
+      transition: color 0.16s ease;
+    }
+    .top-lang-btn:hover { color: var(--accent); }
 
     .tpl-counter {
       font-family: 'Cormorant Garamond', 'Instrument Serif', serif;
@@ -324,9 +349,9 @@
     .thumb-item:active { transform: scale(0.96); }
 
     .thumb-frame {
-      width: 60px;
-      height: 76px;
-      border-radius: 7px;
+      width: 56px;
+      height: 84px;
+      border-radius: 6px;
       overflow: hidden;
       padding: 2px;
       border: 1.5px solid rgba(255, 255, 255, 0.10);
@@ -625,6 +650,7 @@
 </head>
 <body>
   <div class="bg-editorial-wall" aria-hidden="true"></div>
+  <canvas id="bgFlutedCanvas" aria-hidden="true"></canvas>
 
   <div class="app-shell">
     <!-- Serene Minimal Editorial Header (100% Mockup Silhouette) -->
@@ -654,7 +680,8 @@
             <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"></path>
           </svg>
         </button>
-        <span class="tpl-counter" id="tplCounter">01 / 15</span>
+        <button class="top-lang-btn" id="langBtn" title="Switch Language">KR</button>
+        <span class="tpl-counter" id="tplCounter">01 / 12</span>
         <input type="file" id="fileInput" accept="image/*" />
       </div>
     </header>
@@ -700,8 +727,7 @@
           <button class="pill-btn" data-filter="none">무보정</button>
         </div>
         <div class="pill-row" id="stampRow">
-          <button class="pill-btn" id="langBtn" type="button">KR</button>
-          <button class="pill-btn" id="ratioBtn" type="button"><span id="ratioLabel">4:5</span></button>
+          <button class="pill-btn" id="ratioBtn" type="button"><span id="ratioLabel">2:3</span></button>
           <button class="pill-btn" id="beforePipBtn" type="button">BEFORE</button>
           <button class="pill-btn active" data-stamp="">스탬프 없음</button>
           <button class="pill-btn" data-stamp="오늘의 인생샷">오늘의 인생샷</button>
@@ -798,19 +824,16 @@
     const TEMPLATES = [
       { id: 'bridgerton',   label: '레이스',      labelEn: 'Lace' },
       { id: 'editorial',    label: 'VOGUE',      labelEn: 'VOGUE' },
-      { id: 'renaissance',  label: '르네상스',    labelEn: 'Renaissance' },
+      { id: 'louvre',       label: '루브르',      labelEn: 'Louvre' },
+      { id: 'mfa',          label: '모던 미술관',  labelEn: 'MFA Modern' },
+      { id: 'orsay',        label: '오르세',      labelEn: 'Orsay' },
       { id: 'stainedglass', label: '스테인드',    labelEn: 'Glass' },
       { id: 'illuminated',  label: '수도원',      labelEn: 'Abbey' },
       { id: 'atelier',      label: '아틀리에',    labelEn: 'Atelier' },
       { id: 'receipt',      label: '영수증',      labelEn: 'Receipt' },
       { id: 'time',         label: 'TIME',       labelEn: 'TIME' },
       { id: 'polaroid',     label: '폴라로이드',  labelEn: 'Polaroid' },
-      { id: 'gallery',      label: '갤러리',      labelEn: 'Gallery' },
-      { id: 'postcard',     label: '엽서',        labelEn: 'Postcard' },
-      { id: 'newspaper',    label: '신문 1면',    labelEn: 'Times' },
-      { id: 'player',       label: '플레이어',    labelEn: 'Player' },
-      { id: 'ott',          label: 'OTT 1위',    labelEn: 'OTT' },
-      { id: 'breaking',     label: '속보',        labelEn: 'Breaking' }
+      { id: 'newspaper',    label: '신문 1면',    labelEn: 'Times' }
     ];
 
     const THEMES = {
@@ -1005,7 +1028,7 @@
       filter: 'auto',
       stamp: '',
       showBeforePip: false,
-      ratio: '4:5',
+      ratio: '2:3',
       img: null,
       hasCustomImage: false,
       aiVariants: null,
@@ -1050,7 +1073,7 @@
       const frame = document.createElement('div');
       frame.className = 'thumb-frame';
       const tc = document.createElement('canvas');
-      tc.width = 144;
+      tc.width = 120;
       tc.height = 180;
       frame.appendChild(tc);
       const lbl = document.createElement('span');
@@ -1104,7 +1127,7 @@
         themes: { classic: '클래식', rose: '로즈 블러쉬', regency: '브리저튼 블루', champagne: '샴페인 골드', cream: '크림 빈티지', crimson: '크림슨 벨벳', cobalt: '로열 네이비' },
         stamps: ['', '오늘의 인생샷', '미슐랭 3스타급', "LADY'S CHOICE", '단톡방 영구박제'],
         stampLabels: ['스탬프 없음', '오늘의 인생샷', '미슐랭 3스타급', "LADY'S CHOICE", '단톡방 영구박제'],
-        spices: { vibe: '감성 에세이', burn: '미식·비평', roast: '예능 드립' },
+        spices: { vibe: '감성 에세이', burn: '큐레이터·비평', roast: '재치 위트' },
         dice: '⚡ 랜덤',
         phHeadline: '메인 헤드라인',
         phSubline: '서브 카피',
@@ -1131,7 +1154,7 @@
         themes: { classic: 'Classic', rose: 'Rose Blush', regency: 'Regency Blue', champagne: 'Champagne', cream: 'Cream', crimson: 'Crimson', cobalt: 'Royal Navy' },
         stamps: ['', 'SHOT OF THE DAY', 'MICHELIN 3-STAR', "LADY'S CHOICE", 'HALL OF FAME'],
         stampLabels: ['No Stamp', 'SHOT OF DAY', 'MICHELIN ★', "LADY'S PICK", 'HALL OF FAME'],
-        spices: { vibe: 'Essay', burn: 'Critic', roast: 'Roast' },
+        spices: { vibe: 'Essay', burn: 'Curator', roast: 'Wit' },
         dice: '⚡ Shuffle',
         phHeadline: 'Main Headline',
         phSubline: 'Subline',
@@ -1230,7 +1253,7 @@
       const availH = Math.max(160, areaRect.height - 6);
       const availW = Math.min(areaRect.width * 0.78, areaRect.width - 54);
 
-      const targetRatio = state.ratio === '4:5' ? (4 / 5) : (9 / 16);
+      const targetRatio = state.ratio === '2:3' ? (2 / 3) : (4 / 5);
       const containerRatio = availW / availH;
       let w, h;
       if (containerRatio > targetRatio) {
@@ -1286,16 +1309,20 @@
       requestAnimationFrame(() => setTimeout(() => shutterFlash.classList.remove('flash'), 35));
     }
 
-    // Preload photorealistic RGBA PNG frame assets
+    // Preload all 6 photorealistic museum & couture RGBA PNG frames
     const FRAME_ASSETS = {
       bridgerton: null,
-      renaissance: null,
+      louvre: null,
+      mfa: null,
+      orsay: null,
       stainedglass: null,
       illuminated: null
     };
     const FRAME_PATHS = {
       bridgerton: '/frames/frame-lace.png',
-      renaissance: '/frames/frame-renaissance.png',
+      louvre: '/frames/frame-louvre.png',
+      mfa: '/frames/frame-mfa.png',
+      orsay: '/frames/frame-orsay.png',
       stainedglass: '/frames/frame-stainedglass.png',
       illuminated: '/frames/frame-abbey.png'
     };
@@ -2027,7 +2054,7 @@
 
     function render() {
       const W = 1080;
-      const H = state.ratio === '4:5' ? 1350 : 1920;
+      const H = state.ratio === '2:3' ? 1620 : 1350;
       canvas.width = W;
       canvas.height = H;
       ctx = mainCtx;
@@ -2039,8 +2066,8 @@
       if (!state.img || !peekCanvas) return;
       const idx = TEMPLATES.findIndex(t => t.id === state.template);
       const nextTpl = TEMPLATES[(idx + 1) % TEMPLATES.length].id;
-      const pw = 324;
-      const ph = state.ratio === '4:5' ? 405 : 576;
+      const pw = 280;
+      const ph = state.ratio === '2:3' ? 420 : 350;
       renderToCanvas(peekCanvas, nextTpl, pw, ph);
     }
 
@@ -2055,7 +2082,7 @@
         for (; cursor < end; cursor++) {
           const tplId = list[cursor];
           const tc = thumbCanvases.get(tplId);
-          if (tc) renderToCanvas(tc, tplId, 144, 180);
+          if (tc) renderToCanvas(tc, tplId, 120, 180);
         }
         if (cursor < list.length) {
           thumbRafId = requestAnimationFrame(step);
@@ -2069,7 +2096,7 @@
     function renderToCanvas(targetCanvas, tplId, targetW, targetH) {
       if (!state.img || !targetCanvas) return;
       const baseW = 1080;
-      const baseH = targetH / targetW > 1.5 ? 1920 : 1350;
+      const baseH = targetH / targetW >= 1.4 ? 1620 : 1350;
       targetCanvas.width = targetW;
       targetCanvas.height = targetH;
       const tctx = targetCanvas.getContext('2d');
@@ -2100,55 +2127,96 @@
         return;
       }
 
-      if (activeTpl === 'renaissance') {
-        const frameImg = FRAME_ASSETS.renaissance;
+      if (activeTpl === 'louvre') {
+        const frameImg = FRAME_ASSETS.louvre;
         if (frameImg) {
-          // Real Museum Florentine Gilded Carved Gold Picture Frame!
-          const padX = Math.round(W * 0.168);
-          const padTop = Math.round(H * 0.102);
-          const padBot = Math.round(H * 0.102);
-          const boxW = W - padX * 2;
-          const boxH = H - padTop - padBot;
-
+          // Real Musée du Louvre / Florentine Carved Gold Frame + Antique Brass Museum Plaque!
+          const padX = Math.round(W * 0.132);
+          const padTop = Math.round(H * 0.126);
+          const padBot = Math.round(H * 0.126);
           drawCoverImage(state.img, W, H, padX, padTop, padBot);
 
-          // Soft painterly museum vignette inside bottom of photo for legible serif copy
-          const botVeil = ctx.createLinearGradient(0, padTop + boxH - 320, 0, padTop + boxH);
-          botVeil.addColorStop(0, 'rgba(18, 12, 8, 0)');
-          botVeil.addColorStop(0.55, 'rgba(18, 12, 8, 0.45)');
-          botVeil.addColorStop(1, 'rgba(18, 12, 8, 0.78)');
-          ctx.fillStyle = botVeil;
-          ctx.fillRect(padX, padTop + boxH - 320, boxW, 320);
-
-          // Subtle serif gallery caption inside the frame
-          ctx.fillStyle = '#fff9ee';
-          ctx.font = '700 42px "Gowun Batang", "MaruBuri", "Cormorant Garamond", serif';
-          const usedH = wrapText(state.headline, W / 2, padTop + boxH - 134, boxW - 76, 52, 'center');
-          ctx.fillStyle = 'rgba(248, 236, 210, 0.88)';
-          ctx.font = 'italic 500 22px "Gowun Batang", "Cormorant Garamond", serif';
-          wrapText(state.subline, W / 2, padTop + boxH - 134 + usedH + 4, boxW - 86, 30, 'center');
-
-          // Composite real photorealistic carved gold frame on top
           ctx.drawImage(frameImg, 0, 0, W, H);
           if (state.theme !== 'classic' && THEMES[state.theme]?.tint) {
             ctx.fillStyle = THEMES[state.theme].tint;
             ctx.fillRect(0, 0, W, H);
           }
+
+          // Museum Antique Brass Plaque centered along lower frame molding
+          const plW = 520, plH = 96;
+          const plX = (W - plW) / 2, plY = H - plH - Math.round(H * 0.022);
+          ctx.save();
+          ctx.shadowColor = 'rgba(0,0,0,0.45)';
+          ctx.shadowBlur = 14;
+          ctx.shadowOffsetY = 4;
+          const brass = ctx.createLinearGradient(plX, plY, plX + plW, plY + plH);
+          brass.addColorStop(0, '#c8a665');
+          brass.addColorStop(0.5, '#ebd296');
+          brass.addColorStop(1, '#9f7b3a');
+          ctx.fillStyle = brass;
+          ctx.fillRect(plX, plY, plW, plH);
+          ctx.shadowBlur = 0;
+          ctx.strokeStyle = 'rgba(42,28,10,0.65)';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(plX + 5, plY + 5, plW - 10, plH - 10);
+
+          // Tiny corner brass rivets
+          [[plX + 14, plY + 14], [plX + plW - 14, plY + 14], [plX + 14, plY + plH - 14], [plX + plW - 14, plY + plH - 14]].forEach(([rx, ry]) => {
+            ctx.beginPath(); ctx.arc(rx, ry, 3.2, 0, Math.PI * 2);
+            ctx.fillStyle = '#573d14'; ctx.fill();
+          });
+
+          ctx.fillStyle = '#241707';
+          ctx.font = '700 24px "Gowun Batang", "Cormorant Garamond", serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(state.headline.slice(0, 24), W / 2, plY + 46);
+          ctx.font = '700 14px "Space Mono", monospace';
+          ctx.fillStyle = 'rgba(36, 23, 7, 0.78)';
+          ctx.fillText(`MUSÉE DU WITCUT  ·  ${state.issue}`, W / 2, plY + 74);
+          ctx.restore();
         } else {
-          ctx.fillStyle = '#221a12';
-          ctx.fillRect(0, 0, W, H);
+          ctx.fillStyle = '#221a12'; ctx.fillRect(0, 0, W, H);
           drawCoverImage(state.img, W, H, 60, 60, 60);
         }
       }
 
-      else if (activeTpl === 'bridgerton') {
-        const frameImg = FRAME_ASSETS.bridgerton;
+      else if (activeTpl === 'mfa') {
+        const frameImg = FRAME_ASSETS.mfa;
         if (frameImg) {
-          // Real Photorealistic Die-Cut Cotton Lace + 3D Crimson Wax Seal Frame!
-          // Leave canvas outer background transparent so die-cut lace floats cleanly on #11100e!
-          const padX = Math.round(W * 0.232);
-          const padTop = Math.round(H * 0.285);
-          const padBot = Math.round(H * 0.188);
+          // Real Boston MFA / MoMA Walnut Wood + 45° Beveled White Conservation Mat!
+          const padX = Math.round(W * 0.214);
+          const padTop = Math.round(H * 0.198);
+          const padBot = Math.round(H * 0.206);
+          drawCoverImage(state.img, W, H, padX, padTop, padBot);
+          ctx.drawImage(frameImg, 0, 0, W, H);
+
+          // Minimalist Museum Curator Label printed softly on lower white mat
+          const lblY = Math.round(H * 0.848);
+          ctx.fillStyle = '#1f1d1a';
+          ctx.font = '700 32px "Gowun Batang", "MaruBuri", "Cormorant Garamond", serif';
+          const usedH = wrapText(state.headline, W / 2, lblY, W * 0.62, 42, 'center');
+
+          ctx.fillStyle = 'rgba(31, 29, 26, 0.64)';
+          ctx.font = 'italic 500 19px "Gowun Batang", "Cormorant Garamond", serif';
+          wrapText(state.subline, W / 2, lblY + usedH + 2, W * 0.62, 26, 'center');
+
+          ctx.fillStyle = 'rgba(31, 29, 26, 0.44)';
+          ctx.font = '600 13px "Space Mono", monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText(`MUSEUM EDITION  ·  ${state.issue}  ·  ${state.location}`, W / 2, Math.round(H * 0.935));
+        } else {
+          ctx.fillStyle = '#f5f2ec'; ctx.fillRect(0, 0, W, H);
+          drawCoverImage(state.img, W, H, 140, 160, 260);
+        }
+      }
+
+      else if (activeTpl === 'orsay') {
+        const frameImg = FRAME_ASSETS.orsay;
+        if (frameImg) {
+          // Real Musée d'Orsay Sculpted Ivory Limestone & Corinthian Pilasters!
+          const padX = Math.round(W * 0.268);
+          const padTop = Math.round(H * 0.132);
+          const padBot = Math.round(H * 0.162);
           const boxW = W - padX * 2;
           const boxH = H - padTop - padBot;
 
@@ -2158,37 +2226,59 @@
           drawCoverImage(state.img, W, H, padX, padTop, padBot);
           ctx.restore();
 
-          // Composite photorealistic transparent lace + embossed paper + 3D wax seal on top!
+          ctx.drawImage(frameImg, 0, 0, W, H);
+          if (state.theme !== 'classic' && THEMES[state.theme]?.tint) {
+            ctx.fillStyle = THEMES[state.theme].tint;
+            ctx.fillRect(0, 0, W, H);
+          }
+
+          // Engraved Parisian Stone Plinth Typography
+          const plinthY = Math.round(H * 0.922);
+          ctx.fillStyle = '#473e34';
+          ctx.font = '700 32px "Gowun Batang", "MaruBuri", "Cormorant Garamond", serif';
+          const usedH = wrapText(state.headline, W / 2, plinthY, W * 0.56, 40, 'center');
+          ctx.fillStyle = 'rgba(71, 62, 52, 0.68)';
+          ctx.font = '600 14px "Space Mono", monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText(`MUSÉE D'ORSAY  ·  ${state.location}`, W / 2, plinthY + usedH + 8);
+        } else {
+          ctx.fillStyle = '#efe9df'; ctx.fillRect(0, 0, W, H);
+          drawCoverImage(state.img, W, H, 180, 140, 200);
+        }
+      }
+
+      else if (activeTpl === 'bridgerton') {
+        const frameImg = FRAME_ASSETS.bridgerton;
+        if (frameImg) {
+          // Real Photorealistic Tone-on-Tone Embossed Ivory Lace Die-Cut + 3D Crimson Wax Seal!
+          const padX = Math.round(W * 0.205);
+          const padTop = Math.round(H * 0.284);
+          const padBot = Math.round(H * 0.148);
+          const boxW = W - padX * 2;
+          const boxH = H - padTop - padBot;
+
+          ctx.save();
+          drawArchPath(padX, padTop, boxW, boxH);
+          ctx.clip();
+          drawCoverImage(state.img, W, H, padX, padTop, padBot);
+          ctx.restore();
+
           ctx.drawImage(frameImg, 0, 0, W, H);
 
-          // Restrained luxury typography in the blank ivory space below Royal W Crest
+          // Delicate centered editorial caption neatly tucked between Royal W Crest and arch rim
           const isDefaultDemo = !state.hasCustomImage && (state.headline === DEFAULT_COPY.ko.h || state.headline === DEFAULT_COPY.en.h);
           ctx.textAlign = 'center';
           if (isDefaultDemo) {
-            ctx.fillStyle = 'rgba(110, 94, 74, 0.85)';
-            ctx.font = '600 18px "Cormorant Garamond", "Space Mono", serif';
-            ctx.fillText('A  M O M E N T ,   B E A U T I F U L L Y   Y O U R S .', W / 2, Math.round(H * 0.198));
-
             ctx.fillStyle = '#6b5741';
-            ctx.font = '500 72px "Cormorant Garamond", "Instrument Serif", serif';
-            ctx.fillText('W I T C U T', W / 2, Math.round(H * 0.254));
+            ctx.font = '500 44px "Cormorant Garamond", "Instrument Serif", serif';
+            ctx.fillText('W I T C U T', W / 2, Math.round(H * 0.278));
           } else {
             ctx.fillStyle = '#5c4a37';
-            ctx.font = '700 36px "Gowun Batang", "MaruBuri", "Cormorant Garamond", serif';
-            const usedH = wrapText(state.headline, W / 2, Math.round(H * 0.206), W * 0.56, 44, 'center');
-            ctx.fillStyle = 'rgba(107, 87, 65, 0.82)';
-            ctx.font = 'italic 500 20px "Gowun Batang", "Cormorant Garamond", serif';
-            wrapText(state.subline, W / 2, Math.round(H * 0.206) + usedH + 2, W * 0.54, 26, 'center');
+            ctx.font = '700 30px "Gowun Batang", "MaruBuri", "Cormorant Garamond", serif';
+            ctx.fillText(state.headline.slice(0, 22), W / 2, Math.round(H * 0.275));
           }
-          // Subtle delicate hairline ornament under header text
-          ctx.strokeStyle = 'rgba(148, 126, 94, 0.55)';
-          ctx.lineWidth = 1.4;
-          const lineY = Math.round(H * 0.270);
-          ctx.beginPath(); ctx.moveTo(W / 2 - 96, lineY); ctx.lineTo(W / 2 + 96, lineY); ctx.stroke();
-          drawFleuron(W / 2, lineY, 6, 'rgba(148, 126, 94, 0.72)');
         } else {
-          ctx.fillStyle = '#f5efe4';
-          ctx.fillRect(0, 0, W, H);
+          ctx.fillStyle = '#f5efe4'; ctx.fillRect(0, 0, W, H);
           drawCoverImage(state.img, W, H, 180, 260, 220);
         }
       }
@@ -2197,9 +2287,9 @@
         const frameImg = FRAME_ASSETS.stainedglass;
         if (frameImg) {
           // Real Sunlit Sainte-Chapelle Cathedral Rose-Window Stained Glass!
-          const padX = Math.round(W * 0.218);
-          const padTop = Math.round(H * 0.160);
-          const padBot = Math.round(H * 0.150);
+          const padX = Math.round(W * 0.192);
+          const padTop = Math.round(H * 0.184);
+          const padBot = Math.round(H * 0.172);
           const boxW = W - padX * 2;
           const boxH = H - padTop - padBot;
 
@@ -2208,30 +2298,28 @@
           ctx.clip();
           drawCoverImage(state.img, W, H, padX, padTop, padBot);
 
-          const botVeil = ctx.createLinearGradient(0, padTop + boxH - 290, 0, padTop + boxH);
+          const botVeil = ctx.createLinearGradient(0, padTop + boxH - 300, 0, padTop + boxH);
           botVeil.addColorStop(0, 'rgba(20, 14, 24, 0)');
           botVeil.addColorStop(0.55, 'rgba(20, 14, 24, 0.45)');
           botVeil.addColorStop(1, 'rgba(20, 14, 24, 0.80)');
           ctx.fillStyle = botVeil;
-          ctx.fillRect(padX, padTop + boxH - 290, boxW, 290);
+          ctx.fillRect(padX, padTop + boxH - 300, boxW, 300);
 
           ctx.fillStyle = '#fff9f0';
           ctx.font = '700 38px "Gowun Batang", "MaruBuri", "Cormorant Garamond", serif';
-          const usedH = wrapText(state.headline, W / 2, padTop + boxH - 122, boxW - 60, 48, 'center');
+          const usedH = wrapText(state.headline, W / 2, padTop + boxH - 128, boxW - 56, 48, 'center');
           ctx.fillStyle = 'rgba(255, 244, 226, 0.88)';
           ctx.font = 'italic 500 21px "Gowun Batang", "Cormorant Garamond", serif';
-          wrapText(state.subline, W / 2, padTop + boxH - 122 + usedH + 4, boxW - 68, 28, 'center');
+          wrapText(state.subline, W / 2, padTop + boxH - 128 + usedH + 4, boxW - 64, 28, 'center');
           ctx.restore();
 
-          // Composite real backlit translucent stained glass on top!
           ctx.drawImage(frameImg, 0, 0, W, H);
           if (state.theme !== 'classic' && THEMES[state.theme]?.tint) {
             ctx.fillStyle = THEMES[state.theme].tint;
             ctx.fillRect(0, 0, W, H);
           }
         } else {
-          ctx.fillStyle = '#1f1826';
-          ctx.fillRect(0, 0, W, H);
+          ctx.fillStyle = '#1f1826'; ctx.fillRect(0, 0, W, H);
           drawCoverImage(state.img, W, H, 160, 180, 180);
         }
       }
@@ -3011,7 +3099,7 @@
           ctx.fillStyle = activeTheme.tint;
           ctx.fillRect(0, 0, W, H);
         }
-        if (!['time', 'renaissance', 'bridgerton', 'stainedglass', 'illuminated', 'atelier', 'gallery', 'postcard', 'polaroid', 'newspaper', 'receipt'].includes(state.template)) {
+        if (!['time', 'louvre', 'mfa', 'orsay', 'bridgerton', 'stainedglass', 'illuminated', 'atelier', 'polaroid', 'newspaper', 'receipt'].includes(state.template)) {
           ctx.strokeStyle = activeTheme.frame;
           ctx.lineWidth = 8;
           ctx.strokeRect(4, 4, W - 8, H - 8);
@@ -3108,7 +3196,7 @@
     });
 
     document.getElementById('ratioBtn').addEventListener('click', () => {
-      state.ratio = state.ratio === '4:5' ? '9:16' : '4:5';
+      state.ratio = state.ratio === '2:3' ? '4:5' : '2:3';
       document.getElementById('ratioLabel').textContent = state.ratio;
       fitStage();
       render();
@@ -3161,14 +3249,14 @@
 Observe the attached photo closely (food details, lighting, props, expressions, framing) and output ONLY JSON for the best matching template, theme, filter, cover copy, and Instagram/Threads post caption.
 Mode: ${toneDescEn}
 
-Allowed template: "renaissance", "bridgerton", "stainedglass", "illuminated", "atelier", "gallery", "postcard", "editorial", "polaroid", "player", "ott", "receipt", "newspaper", "time", "breaking"
+Allowed template: "bridgerton", "editorial", "louvre", "mfa", "orsay", "stainedglass", "illuminated", "atelier", "receipt", "time", "polaroid", "newspaper"
 Allowed filter: "auto", "mono", "film", "flash"
 Allowed theme: "classic", "rose", "regency", "champagne", "cream", "crimson", "cobalt"
 
 Rules:
-1. [HIGHEST PRIORITY SAFETY RULE] If the photo is a memorial/funeral/hospital/solemn scene or features parents/grandparents/elderly family: regardless of selected mode, NEVER joke or trivialize death/aging, avoid "breaking", and ALWAYS choose "renaissance", "bridgerton", "gallery", "editorial", "polaroid", or "player" with warm, respectful, dignified tribute copy.
+1. [HIGHEST PRIORITY SAFETY RULE] If the photo is a memorial/funeral/hospital/solemn scene or features parents/grandparents/elderly family: regardless of selected mode, NEVER joke or trivialize death/aging, and ALWAYS choose "louvre", "mfa", "bridgerton", "orsay", or "editorial" with warm, respectful, dignified tribute copy.
 2. [SHARP VISUAL OBSERVATION] Mention specific visual details actually visible in the photo so the user feels "Whoa, how did AI notice THAT?!" Never write generic filler.
-3. [TEMPLATE & THEME DIVERSITY] Do NOT default to "editorial" or "classic"! Actively match across ALL 15 curated templates & 7 luxury themes (use "renaissance", "bridgerton", "stainedglass", "illuminated", "atelier", "gallery", "postcard" with "rose", "regency", "champagne" for aesthetic/cafe/flowers/architecture/portraits/desserts; "receipt", "polaroid", "newspaper" for food/daily; "player", "ott" for scenery/mood; "breaking", "newspaper", "time" for funny/roast).${avoidTplList ? `\n   - AVOID these recently used templates unless strictly required by safety rule: ${avoidTplList}` : ''}
+3. [TEMPLATE & THEME DIVERSITY] Do NOT default to "editorial" or "classic"! Actively match across ALL 12 curated museum & Paris editorial templates & 7 luxury themes (use "bridgerton", "atelier", "orsay", "stainedglass", "illuminated" for aesthetic/cafe/flowers/architecture/portraits; "louvre", "mfa" for gallery-worthy art/travel/still-life; "receipt", "polaroid", "newspaper", "time" for food/daily/witty moments).${avoidTplList ? `\n   - AVOID these recently used templates unless strictly required by safety rule: ${avoidTplList}` : ''}
 4. For "burn" (Critic) mode on food/drinks, include a star rating in issue or subline (e.g. "★ 4.9").
 5. Never use body-shaming, hate, or mean-spirited insults on any photo.
 6. headline: Punchy English magazine headline (3 to 7 words).
@@ -3191,14 +3279,14 @@ Reply ONLY with JSON (include 2 photo-specific alt captions per mode in "variant
 첨부된 사진 속 음식 재료, 그릇, 빛, 배경 소품, 표정, 구도를 샅샅이 관찰해서 아래 모드에 가장 잘 어울리는 템플릿·테마·필터·카피·인스타 본문을 JSON으로만 출력해라.
 모드: ${toneDesc}
 
-선택 가능한 template: "renaissance", "bridgerton", "stainedglass", "illuminated", "atelier", "gallery", "postcard", "editorial", "polaroid", "player", "ott", "receipt", "newspaper", "time", "breaking"
+선택 가능한 template: "bridgerton", "editorial", "louvre", "mfa", "orsay", "stainedglass", "illuminated", "atelier", "receipt", "time", "polaroid", "newspaper"
 선택 가능한 filter: "auto", "mono", "film", "flash"
 선택 가능한 theme: "classic", "rose", "regency", "champagne", "cream", "crimson", "cobalt"
 
 규칙:
-1. [최우선 안전 규칙] 사진이 영정사진·추모·장례·병원·엄숙한 분위기이거나 부모님/조부모님/어르신이 나온 경우: 선택된 모드와 무관하게 절대 장난치거나 죽음/노화를 희화화하지 말고, "breaking" 템플릿을 피하며, 반드시 "renaissance", "bridgerton", "gallery", "editorial", "polaroid", 또는 "player"로 따뜻하고 품격 있는 존중/기억의 문구만 작성해라.
+1. [최우선 안전 규칙] 사진이 영정사진·추모·장례·병원·엄숙한 분위기이거나 부모님/조부모님/어르신이 나온 경우: 선택된 모드와 무관하게 절대 장난치거나 죽음/노화를 희화화하지 말고, 반드시 "louvre", "mfa", "bridgerton", "orsay", 또는 "editorial"로 따뜻하고 품격 있는 존중/기억의 문구만 작성해라.
 2. [소름 돋는 디테일 관찰] 사진 속에 실제로 보이는 사소한 디테일(반찬 그릇, 김이 나는 국물, 테이블 위 영수증, 창밖 빛, 가장자리 잘린 소품 등)을 정확히 언급해서 유저가 "와 AI가 이것까지 봤네?" 하고 소름 돋게 만들어라.
-3. [템플릿·테마 다양성 필수] 습관적으로 "editorial"(보그)이나 "classic"만 고르지 마라! 15종 세련된 템플릿과 7종 럭셔리 테마를 사진 분위기에 맞게 골고루 써라 (카페·꽃·디저트·여행·건축·감성·인물엔 "renaissance", "bridgerton", "stainedglass", "illuminated", "atelier", "gallery", "postcard" + "rose"/"regency"/"champagne", 음식·일상엔 "receipt"/"polaroid"/"newspaper", 풍경·무드엔 "player"/"ott", 웃긴 순간엔 "breaking"/"newspaper"/"time").${avoidTplList ? `\n   - 직전에 이미 쓴 다음 템플릿은 피하고 다른 템플릿을 골라라(안전 규칙 예외 제외): ${avoidTplList}` : ''}
+3. [템플릿·테마 다양성 필수] 습관적으로 "editorial"(보그)이나 "classic"만 고르지 마라! 12종 세계 명문 미술관·파리 에디토리얼 템플릿과 7종 테마를 골고루 써라 (카페·꽃·인물·감성엔 "bridgerton", "atelier", "orsay", "stainedglass", "illuminated", 작품 같은 풍경·정물·여행엔 "louvre", "mfa", 음식·일상·위트엔 "receipt", "polaroid", "newspaper", "time").${avoidTplList ? `\n   - 직전에 이미 쓴 다음 템플릿은 피하고 다른 템플릿을 골라라(안전 규칙 예외 제외): ${avoidTplList}` : ''}
 4. 음식/카페 사진에서 "burn"(미식·공간 비평) 모드일 때는 issue 배지나 부제에 별점(예: "★ 4.8")을 포함하고 맛/식감/온도를 생생하게 묘사해라.
 5. 외모 비하, 혐오, 상처 주는 조롱은 어떤 사진에서도 절대 금지한다.
 6. headline: 8~16자 이내의 강렬한 한국어 제목.
@@ -3751,6 +3839,117 @@ Reply ONLY with JSON (include 2 photo-specific alt captions per mode in "variant
       }, 'image/jpeg', 0.95);
     });
 
+    // Option A: Zero-Dependency Pure WebGL Architectural Fluted Glass Vertical Light Beams
+    function initFlutedGlassBg() {
+      const bgCanvas = document.getElementById('bgFlutedCanvas');
+      if (!bgCanvas) return;
+      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const gl = bgCanvas.getContext('webgl', { alpha: true, antialias: false, powerPreference: 'low-power' });
+      if (!gl) return;
+
+      const vsSrc = `
+        attribute vec2 aPos;
+        varying vec2 vUv;
+        void main() {
+          vUv = aPos * 0.5 + 0.5;
+          gl_Position = vec4(aPos, 0.0, 1.0);
+        }
+      `;
+      const fsSrc = `
+        precision mediump float;
+        varying vec2 vUv;
+        uniform float uTime;
+        uniform vec2 uRes;
+
+        void main() {
+          vec2 uv = vUv;
+          // Architectural vertical fluted/reeded glass ribs
+          float ribCount = clamp(uRes.x / 24.0, 22.0, 56.0);
+          float phase = uv.x * ribCount * 6.2831853;
+          float flute = sin(phase);
+          float fluteEdge = pow(max(0.0, cos(phase)), 5.0);
+
+          // Cylindrical lens refraction through vertical glass flutes
+          float rx = uv.x + flute * 0.011;
+
+          // 3 ultra-slow breathing vertical champagne-gold & bronze light pillars
+          float t = uTime * 0.14;
+          float beam1 = exp(-pow((rx - (0.28 + 0.24 * sin(t * 0.72))) * 4.4, 2.0));
+          float beam2 = exp(-pow((rx - (0.72 + 0.22 * cos(t * 0.54 + 1.4))) * 3.8, 2.0));
+          float beam3 = exp(-pow((rx - (0.50 + 0.30 * sin(t * 0.38 + 2.8))) * 5.2, 2.0));
+
+          // Soft vertical falloff (brighter near upper gallery skylight)
+          float vGrad = smoothstep(0.0, 0.85, uv.y) * 0.75 + 0.25;
+          float lightField = (beam1 * 0.55 + beam2 * 0.48 + beam3 * 0.36) * vGrad;
+
+          // Deep warm obsidian -> espresso bronze -> brushed champagne gold shimmer
+          vec3 obsidian  = vec3(0.058, 0.054, 0.047);
+          vec3 bronze    = vec3(0.165, 0.132, 0.092);
+          vec3 champagne = vec3(0.831, 0.722, 0.525);
+
+          vec3 col = mix(obsidian, bronze, clamp(lightField * 0.88, 0.0, 1.0));
+          // Delicate vertical specular highlight catching the fluted glass ridges
+          float ridgeSpecular = fluteEdge * (0.022 + lightField * 0.095);
+          col += champagne * ridgeSpecular;
+
+          // Subtle center-focus gallery vignette so hero card always commands attention
+          float dist = distance(uv, vec2(0.5, 0.48));
+          col *= smoothstep(1.18, 0.22, dist * 0.72);
+
+          gl_FragColor = vec4(col, 1.0);
+        }
+      `;
+
+      const compile = (type, src) => {
+        const sh = gl.createShader(type);
+        gl.shaderSource(sh, src);
+        gl.compileShader(sh);
+        return gl.getShaderParameter(sh, gl.COMPILE_STATUS) ? sh : null;
+      };
+      const vs = compile(gl.VERTEX_SHADER, vsSrc);
+      const fs = compile(gl.FRAGMENT_SHADER, fsSrc);
+      if (!vs || !fs) return;
+
+      const prog = gl.createProgram();
+      gl.attachShader(prog, vs);
+      gl.attachShader(prog, fs);
+      gl.linkProgram(prog);
+      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+
+      const buf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, -1,1, 1,-1, 1,1]), gl.STATIC_DRAW);
+
+      gl.useProgram(prog);
+      const aPos = gl.getAttribLocation(prog, 'aPos');
+      gl.enableVertexAttribArray(aPos);
+      gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
+
+      const uTime = gl.getUniformLocation(prog, 'uTime');
+      const uRes = gl.getUniformLocation(prog, 'uRes');
+
+      const resizeBg = () => {
+        const scale = Math.min(window.devicePixelRatio || 1, 1.25) * 0.65;
+        bgCanvas.width = Math.max(1, Math.floor(window.innerWidth * scale));
+        bgCanvas.height = Math.max(1, Math.floor(window.innerHeight * scale));
+        gl.viewport(0, 0, bgCanvas.width, bgCanvas.height);
+        gl.uniform2f(uRes, window.innerWidth, window.innerHeight);
+      };
+      resizeBg();
+      window.addEventListener('resize', resizeBg);
+
+      const start = performance.now();
+      const drawFrame = (now) => {
+        if (!document.hidden) {
+          gl.uniform1f(uTime, reducedMotion ? 1.5 : (now - start) * 0.001);
+          gl.drawArrays(gl.TRIANGLES, 0, 6);
+        }
+        if (!reducedMotion) requestAnimationFrame(drawFrame);
+      };
+      requestAnimationFrame(drawFrame);
+    }
+
+    initFlutedGlassBg();
     applyLanguage(state.lang);
     syncInputs();
     fitStage();
