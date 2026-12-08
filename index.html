@@ -8,11 +8,11 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="WITCUT" />
   <link rel="apple-touch-icon" sizes="180x180" href="/icon-180.png" />
-  <link rel="icon" type="image/png" href="/icon-180.png" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="manifest" href="/manifest.json" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://witcut-press.vercel.app" />
-  <meta property="og:title" content="WITCUT — 사진만 올리면 AI가 소름 돋는 멘트와 표지를 완성" />
+  <meta property="og:title" content="WITCUT — AI가 읽어주는 내 사진 한 줄" />
   <meta property="og:description" content="음식·카페·일상 사진 속 디테일을 AI가 읽어 감성 에세이·미식 비평·예능 드립으로 바꿔주는 무료 웹앱" />
   <meta property="og:image" content="https://witcut-press.vercel.app/icon-512.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -120,9 +120,18 @@
 
     .brand {
       display: flex;
-      align-items: baseline;
-      gap: 8px;
+      align-items: center;
+      gap: 7px;
       flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
     }
 
     .brand-logo {
@@ -657,6 +666,7 @@
     <!-- Serene Minimal Editorial Header (100% Mockup Silhouette) -->
     <header class="topbar">
       <div class="brand">
+        <img src="/brand-mark.png" alt="" class="brand-mark" />
         <span class="brand-logo">WITCUT</span>
       </div>
       <div class="top-actions">
@@ -719,22 +729,21 @@
           <button class="pill-btn" data-theme="crimson">크림슨 벨벳</button>
           <button class="pill-btn" data-theme="cobalt">로열 네이비</button>
         </div>
-        <div class="drawer-section-label" id="lblFilter">FILTER & FRAME</div>
+        <div class="drawer-section-label" id="lblFilter">FILTER & SEAL</div>
         <div class="pill-row" id="filterRow">
-          <button class="pill-btn active" data-filter="auto">AI 톤 보정</button>
-          <button class="pill-btn" data-filter="mono">흑백 화보</button>
-          <button class="pill-btn" data-filter="film">필름 그레인</button>
-          <button class="pill-btn" data-filter="flash">파파라치 플래시</button>
-          <button class="pill-btn" data-filter="none">무보정</button>
+          <button class="pill-btn active" data-filter="auto">아틀리에 보정</button>
+          <button class="pill-btn" data-filter="mono">모노크롬</button>
+          <button class="pill-btn" data-filter="film">아날로그 필름</button>
+          <button class="pill-btn" data-filter="flash">스튜디오 광채</button>
+          <button class="pill-btn" data-filter="none">원본</button>
         </div>
         <div class="pill-row" id="stampRow">
-          <button class="pill-btn" id="ratioBtn" type="button"><span id="ratioLabel">2:3</span></button>
-          <button class="pill-btn" id="beforePipBtn" type="button">BEFORE</button>
-          <button class="pill-btn active" data-stamp="">스탬프 없음</button>
-          <button class="pill-btn" data-stamp="오늘의 인생샷">오늘의 인생샷</button>
-          <button class="pill-btn" data-stamp="미슐랭 3스타급">미슐랭 3스타급</button>
-          <button class="pill-btn" data-stamp="LADY'S CHOICE">LADY'S CHOICE</button>
-          <button class="pill-btn" data-stamp="단톡방 영구박제">단톡방 영구박제</button>
+          <button class="pill-btn" id="ratioBtn" type="button">비율 <span id="ratioLabel">2:3</span></button>
+          <button class="pill-btn active" data-stamp="">인장 없음</button>
+          <button class="pill-btn" data-stamp="Édition Privée">Édition Privée</button>
+          <button class="pill-btn" data-stamp="Coup de Cœur">Coup de Cœur</button>
+          <button class="pill-btn" data-stamp="Atelier Paris">Atelier Paris</button>
+          <button class="pill-btn" data-stamp="Archivé 2026">Archivé 2026</button>
         </div>
       </div>
 
@@ -742,9 +751,9 @@
       <div class="popover-drawer" id="drawer-copy">
         <div class="spice-row">
           <button class="spice-btn active" data-spice="vibe">감성 에세이</button>
-          <button class="spice-btn" data-spice="burn">미식·비평</button>
-          <button class="spice-btn" data-spice="roast">예능 드립</button>
-          <button class="pill-btn" id="diceBtn" style="padding:6px 10px; font-size:11px; color:var(--accent);">⚡ 랜덤</button>
+          <button class="spice-btn" data-spice="burn">큐레이터·비평</button>
+          <button class="spice-btn" data-spice="roast">재치 위트</button>
+          <button class="pill-btn" id="diceBtn" style="padding:6px 10px; font-size:11px; color:var(--accent);">✦ 다른 문구</button>
         </div>
         <div class="copy-inputs">
           <input type="text" class="input-field" id="headlineInput" placeholder="메인 헤드라인" />
@@ -1048,7 +1057,7 @@
 
     const initialLang = detectInitialLang();
     const DEFAULT_COPY = {
-      ko: { h: "음식·일상, 소름 돋는 한 줄", s: "AI가 사진 속 디테일을 읽고 1초 만에 화보와 멘트를 완성", l: "SEOUL · 2026" },
+      ko: { h: "한 장의 사진, 한 줄의 에세이", s: "AI가 사진 속 빛과 디테일을 읽어 아틀리에 문구를 완성합니다", l: "SEOUL · 2026" },
       en: { h: "Every Photo Has A Line", s: "AI reads hidden details to craft your caption & cover in 1 sec", l: "GLOBAL · 2026" }
     };
 
@@ -1059,7 +1068,6 @@
       theme: 'classic',
       filter: 'auto',
       stamp: '',
-      showBeforePip: false,
       ratio: '2:3',
       img: null,
       hasCustomImage: false,
@@ -1172,12 +1180,13 @@
         aiMagic: 'AI 맞춤',
         aiCaptionOnly: 'AI 문구',
         save: '저장하기',
-        filters: { auto: 'AI 톤 보정', mono: '흑백 화보', film: '필름 그레인', flash: '파파라치 플래시', none: '무보정' },
+        filters: { auto: '아틀리에 보정', mono: '모노크롬', film: '아날로그 필름', flash: '스튜디오 광채', none: '원본' },
         themes: { classic: '클래식', rose: '로즈 블러쉬', regency: '브리저튼 블루', champagne: '샴페인 골드', cream: '크림 빈티지', crimson: '크림슨 벨벳', cobalt: '로열 네이비' },
-        stamps: ['', '오늘의 인생샷', '미슐랭 3스타급', "LADY'S CHOICE", '단톡방 영구박제'],
-        stampLabels: ['스탬프 없음', '오늘의 인생샷', '미슐랭 3스타급', "LADY'S CHOICE", '단톡방 영구박제'],
+        stamps: ['', 'Édition Privée', 'Coup de Cœur', 'Atelier Paris', 'Archivé 2026'],
+        stampLabels: ['인장 없음', 'Édition Privée', 'Coup de Cœur', 'Atelier Paris', 'Archivé 2026'],
         spices: { vibe: '감성 에세이', burn: '큐레이터·비평', roast: '재치 위트' },
-        dice: '⚡ 랜덤',
+        dice: '✦ 다른 문구',
+        ratioPrefix: '비율 ',
         phHeadline: '메인 헤드라인',
         phSubline: '서브 카피',
         phIssue: 'ISSUE / 별점',
@@ -1188,7 +1197,7 @@
         share: '공유하기',
         aiLoading: '분석 중...',
         aiScanning: '✨ AI가 사진 속 디테일 읽는 중...',
-        aiDone: '✨ AI 소름 멘트 완성',
+        aiDone: '✨ 아틀리에 문구 완성',
         resetPose: '구도 초기화',
         shareFallback: '이미지를 꾹 눌러 저장 후 공유하세요'
       },
@@ -1200,12 +1209,13 @@
         aiMagic: 'AI Curate',
         aiCaptionOnly: 'AI Caption',
         save: 'Save Cover',
-        filters: { auto: 'Auto Enhance', mono: 'B&W Editorial', film: 'Film Grain', flash: 'Paparazzi Flash', none: 'Original' },
+        filters: { auto: 'Atelier Tone', mono: 'Monochrome', film: 'Analog Film', flash: 'Studio Glow', none: 'Original' },
         themes: { classic: 'Classic', rose: 'Rose Blush', regency: 'Regency Blue', champagne: 'Champagne', cream: 'Cream', crimson: 'Crimson', cobalt: 'Royal Navy' },
-        stamps: ['', 'SHOT OF THE DAY', 'MICHELIN 3-STAR', "LADY'S CHOICE", 'HALL OF FAME'],
-        stampLabels: ['No Stamp', 'SHOT OF DAY', 'MICHELIN ★', "LADY'S PICK", 'HALL OF FAME'],
+        stamps: ['', 'Édition Privée', 'Coup de Cœur', 'Atelier Paris', 'Archivé 2026'],
+        stampLabels: ['No Seal', 'Édition Privée', 'Coup de Cœur', 'Atelier Paris', 'Archivé 2026'],
         spices: { vibe: 'Essay', burn: 'Curator', roast: 'Wit' },
-        dice: '⚡ Shuffle',
+        dice: '✦ Shuffle',
+        ratioPrefix: 'Ratio ',
         phHeadline: 'Main Headline',
         phSubline: 'Subline',
         phIssue: 'ISSUE / Rating',
@@ -1254,6 +1264,8 @@
         if (t.spices[btn.dataset.spice]) btn.textContent = t.spices[btn.dataset.spice];
       });
       document.getElementById('diceBtn').textContent = t.dice;
+      const ratioBtnEl = document.getElementById('ratioBtn');
+      if (ratioBtnEl) ratioBtnEl.innerHTML = `${t.ratioPrefix}<span id="ratioLabel">${state.ratio}</span>`;
       headlineInput.placeholder = t.phHeadline;
       sublineInput.placeholder = t.phSubline;
       issueInput.placeholder = t.phIssue;
@@ -1617,57 +1629,25 @@
       ctx.restore();
     }
 
-    function drawBeforePip(W, H) {
-      if (!state.showBeforePip || !state.img) return;
-      const pipW = 190, pipH = 230;
-      const px = W - pipW - 44;
-      const py = state.template === 'editorial' ? 295 : 135;
-
-      ctx.save();
-      ctx.translate(px + pipW / 2, py + pipH / 2);
-      ctx.rotate(0.06);
-      ctx.shadowColor = 'rgba(0,0,0,0.55)';
-      ctx.shadowBlur = 24;
-      ctx.fillStyle = '#f5f3ee';
-      ctx.fillRect(-pipW / 2, -pipH / 2, pipW, pipH);
-      ctx.shadowBlur = 0;
-
-      const pad = 11, imgW = pipW - pad * 2, imgH = pipH - pad - 40;
-      const imgRatio = state.img.width / state.img.height;
-      const boxRatio = imgW / imgH;
-      let sx = 0, sy = 0, sw = state.img.width, sh = state.img.height;
-      if (imgRatio > boxRatio) {
-        sw = state.img.height * boxRatio;
-        sx = (state.img.width - sw) / 2;
-      } else {
-        sh = state.img.width / boxRatio;
-        sy = (state.img.height - sh) / 2;
-      }
-      ctx.drawImage(state.img, sx, sy, sw, sh, -pipW / 2 + pad, -pipH / 2 + pad, imgW, imgH);
-      ctx.fillStyle = '#111111';
-      ctx.font = '700 16px "Space Mono", monospace';
-      ctx.textAlign = 'center';
-      ctx.fillText('BEFORE (원본)', 0, pipH / 2 - 14);
-      ctx.restore();
-    }
-
     function drawStamp(W, H) {
       if (!state.stamp) return;
       ctx.save();
-      ctx.translate(W - 215, H - 415);
-      ctx.rotate(-0.14);
-      ctx.font = '700 28px "GmarketSansBold", "Pretendard", sans-serif';
+      ctx.translate(W - 210, H - 400);
+      ctx.rotate(-0.10);
+      ctx.font = 'italic 600 28px "Cormorant Garamond", "Gowun Batang", serif';
       const tw = ctx.measureText(state.stamp).width;
-      const bw = tw + 38, bh = 54;
-      ctx.fillStyle = 'rgba(255, 59, 48, 0.16)';
+      const bw = tw + 46, bh = 52;
+      ctx.fillStyle = 'rgba(116, 30, 39, 0.14)';
       ctx.fillRect(-bw / 2, -bh / 2, bw, bh);
-      ctx.strokeStyle = '#ff3b30';
-      ctx.lineWidth = 4;
+      ctx.strokeStyle = 'rgba(138, 36, 48, 0.85)';
+      ctx.lineWidth = 2.2;
       ctx.strokeRect(-bw / 2, -bh / 2, bw, bh);
-      ctx.fillStyle = '#ff3b30';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(-bw / 2 + 5, -bh / 2 + 5, bw - 10, bh - 10);
+      ctx.fillStyle = 'rgba(148, 40, 52, 0.92)';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText(state.stamp, 0, 2);
+      ctx.fillText(state.stamp, 0, 1);
       ctx.restore();
     }
 
@@ -3541,7 +3521,6 @@
       }
 
       if (!isMini) {
-        drawBeforePip(W, H);
         drawStamp(W, H);
       }
     }
@@ -3623,15 +3602,10 @@
       });
     });
 
-    document.getElementById('beforePipBtn').addEventListener('click', (e) => {
-      state.showBeforePip = !state.showBeforePip;
-      e.currentTarget.classList.toggle('active', state.showBeforePip);
-      render();
-    });
-
     document.getElementById('ratioBtn').addEventListener('click', () => {
       state.ratio = state.ratio === '2:3' ? '4:5' : '2:3';
-      document.getElementById('ratioLabel').textContent = state.ratio;
+      const lbl = document.getElementById('ratioLabel');
+      if (lbl) lbl.textContent = state.ratio;
       fitStage();
       render();
     });
