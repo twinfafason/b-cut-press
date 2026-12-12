@@ -3,18 +3,33 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>WITCUT</title>
+  <title>WITCUT — AI가 읽어주는 내 사진 한 줄</title>
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="WITCUT" />
   <link rel="apple-touch-icon" sizes="180x180" href="/icon-180.png" />
   <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="manifest" href="/manifest.json" />
+  <meta name="description" content="음식·카페·일상 사진 속 디테일을 AI가 읽어 감성 에세이·미식 비평·예능 드립으로 바꿔주는 웹앱" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://witcut-press.vercel.app/" />
+  <link rel="alternate" hreflang="ko" href="https://witcut-press.vercel.app/" />
+  <link rel="alternate" hreflang="en" href="https://witcut-press.vercel.app/?lang=en" />
+  <link rel="alternate" hreflang="x-default" href="https://witcut-press.vercel.app/" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://witcut-press.vercel.app" />
   <meta property="og:title" content="WITCUT — AI가 읽어주는 내 사진 한 줄" />
   <meta property="og:description" content="음식·카페·일상 사진 속 디테일을 AI가 읽어 감성 에세이·미식 비평·예능 드립으로 바꿔주는 무료 웹앱" />
   <meta property="og:image" content="https://witcut-press.vercel.app/icon-512.png" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="WITCUT — AI가 읽어주는 내 사진 한 줄" />
+  <meta name="twitter:description" content="음식·카페·일상 사진 속 디테일을 AI가 읽어 감성 에세이·미식 비평·예능 드립으로 바꿔주는 웹앱" />
+  <meta name="twitter:image" content="https://witcut-press.vercel.app/icon-512.png" />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebApplication","name":"WITCUT","url":"https://witcut-press.vercel.app/","applicationCategory":"MultimediaApplication","operatingSystem":"Web","inLanguage":["ko","en"],"description":"음식·카페·일상 사진 속 디테일을 AI가 읽어 감성 에세이·미식 비평·예능 드립으로 바꿔주는 웹앱. Every photo has a line — AI reads the details in your food, cafe and everyday photos and turns them into an essay, a review, or a witty one-liner."}
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
@@ -1471,6 +1486,21 @@
       state.lang = lang === 'en' ? 'en' : 'ko';
       if (isManual) localStorage.setItem('witcut_lang_manual', state.lang);
       document.documentElement.lang = state.lang;
+      document.title = state.lang === 'en'
+        ? 'WITCUT — Every Photo Has a Line'
+        : 'WITCUT — AI가 읽어주는 내 사진 한 줄';
+      const metaDescription = document.querySelector('meta[name="description"]');
+      if (metaDescription) {
+        metaDescription.setAttribute('content', state.lang === 'en'
+          ? 'Every photo has a line. AI reads the details in your food, cafe and everyday photos and turns them into an essay, a review, or a witty one-liner.'
+          : '음식·카페·일상 사진 속 디테일을 AI가 읽어 감성 에세이·미식 비평·예능 드립으로 바꿔주는 웹앱');
+      }
+      const canonical = document.querySelector('link[rel="canonical"]');
+      if (canonical) {
+        canonical.setAttribute('href', state.lang === 'en'
+          ? 'https://witcut-press.vercel.app/?lang=en'
+          : 'https://witcut-press.vercel.app/');
+      }
       const t = I18N[state.lang];
 
       document.getElementById('langBtn').textContent = t.langBtn;

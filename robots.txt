@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://witcut-press.vercel.app/sitemap.xml
